@@ -1,5 +1,4 @@
 import { Link } from 'react-router';
-import { Check } from 'lucide-react';
 import { Curve, Dialog } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { useCourseLabels } from '../hooks/useCourseLabels.js';
@@ -13,23 +12,20 @@ function Details({ course, onClose }) {
       <div className="course-preview__body">
         <h2 id="course-preview-title">{pick(course.title)}</h2>
         <p>{pick(course.summary)}</p>
-        <p className="course-card__meta">
-          <span>{t('courses.lessons', { count: course.lessons })}</span>
-          <span>{t('courses.hours', { count: course.hours })}</span>
-          <span>{pick(course.instructor)}</span>
-        </p>
-        <h3>{t('courses.objectives')}</h3>
-        <ul className="check-list">
-          {course.objectives.map((o) => <li key={o.en}><Check size={18} aria-hidden="true" />{pick(o)}</li>)}
-        </ul>
-        <h3>{t('courses.curriculum')}</h3>
-        <ol className="course-preview__sections">
-          {course.sections.map((s) => <li key={s.en}>{pick(s)}</li>)}
-        </ol>
+        {course.sections && (
+          <>
+            <h3>{t('courses.curriculum')}</h3>
+            <ul className="course-preview__sections">
+              {course.sections.map((s) => <li key={s.en}>{pick(s)}</li>)}
+            </ul>
+          </>
+        )}
       </div>
       <div className="course-preview__foot">
         <div><strong>{price}</strong><span>{access}</span></div>
-        <Link to={to} className="btn btn-primary" onClick={onClose}>{cta}</Link>
+        {course.status === 'soon'
+          ? <p className="course-preview__soon">{t('courses.soonNote')}</p>
+          : <Link to={to} className="btn btn-primary" onClick={onClose}>{cta}</Link>}
       </div>
     </>
   );

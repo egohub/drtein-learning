@@ -23,4 +23,7 @@ export async function listCourses() {
 export const getPlans = () => plans;
 export const getSampleQuestion = () => sampleQuestion;
 export const getSampleLessons = () => sampleLessons;
-export const getLowestCoursePrice = () => Math.min(...courses.filter((c) => c.access === 'purchase').map((c) => c.price));
+export const getCoursePriceRange = () => {
+  const prices = courses.filter((c) => c.access === 'purchase').map((c) => c.price);
+  return { min: Math.min(...prices), max: Math.max(...prices) };
+};

@@ -1,116 +1,73 @@
 /**
- * Placeholder catalogue. Instructors are teaching teams, not named people, so that no real doctor
- * is shown endorsing a course that doesn't exist. Clinical text needs review before real use.
+ * Course names, descriptions, prices and availability come from the PHYSIOLOGY101 site. Anything that
+ * site doesn't state (hours, lesson counts, objectives) is left out rather than guessed.
+ * The exam question and the lesson demo below are samples and need clinical review before real use.
  */
 export const categories = [
-  { id: 'cardiology', name: { my: 'နှလုံး', en: 'Cardiology' } },
-  { id: 'emergency', name: { my: 'အရေးပေါ်', en: 'Emergency' } },
   { id: 'respiratory', name: { my: 'အသက်ရှူလမ်းကြောင်း', en: 'Respiratory' } },
-  { id: 'paediatrics', name: { my: 'ကလေး', en: 'Paediatrics' } },
-  { id: 'endocrine', name: { my: 'ဟော်မုန်းနှင့် ဆီးချို', en: 'Endocrine' } },
-  { id: 'pharmacology', name: { my: 'ဆေးဝါးဗေဒ', en: 'Pharmacology' } },
+  { id: 'cardiovascular', name: { my: 'နှလုံးသွေးကြော', en: 'Cardiovascular' } },
+  { id: 'renal', name: { my: 'ကျောက်ကပ်', en: 'Renal' } },
 ];
+
+const MODULE_PRICE = 35000;
+const MY_DIGITS = '၀၁၂၃၄၅၆၇၈၉';
+const respiratoryParts = Array.from({ length: 8 }, (_, i) => ({ my: `အပိုင်း ${MY_DIGITS[i + 1]}`, en: `Part ${i + 1}` }));
 
 export const courses = [
   {
-    id: 'c1', slug: 'ecg-essentials', category: 'cardiology', curve: 'ecg', tone: 'dark',
-    title: { my: 'ECG ဖတ်နည်း အခြေခံ', en: 'ECG Essentials' },
-    summary: { my: 'Rate, rhythm, axis မှစပြီး ST ပြောင်းလဲမှုအထိ အဆင့်လိုက် ဖတ်တတ်စေမယ့် သင်တန်း။', en: 'A step-by-step reading method, from rate, rhythm and axis to ST changes.' },
-    instructor: { my: 'နှလုံးရောဂါ သင်ကြားရေးအဖွဲ့', en: 'Cardiology teaching team' },
-    access: 'purchase', price: 60000, lessons: 18, hours: 6.5,
-    objectives: [
-      { my: 'ECG တစ်ခုကို အစီအစဉ်တကျ ဖတ်နိုင်မည်', en: 'Read any ECG in a fixed, repeatable order' },
-      { my: 'ST elevation တွေ့ရင် ထိခိုက်တဲ့ နံရံကို ခွဲခြားနိုင်မည်', en: 'Localise the affected wall from ST elevation' },
-    ],
-    sections: [
-      { my: 'ECG စာရွက်နှင့် lead များ', en: 'ECG paper and leads' },
-      { my: 'Rate, rhythm နှင့် axis', en: 'Rate, rhythm and axis' },
-      { my: 'Ischaemia နှင့် infarction', en: 'Ischaemia and infarction' },
-      { my: 'သင်တန်းပြီး စာမေးပွဲ', en: 'Final exam' },
-    ],
+    id: 'resp-full', slug: 'respiratory-physiology', category: 'respiratory', curve: 'flowVolume', tone: 'dark',
+    title: { my: 'Respiratory Physiology', en: 'Respiratory Physiology' },
+    summary: {
+      my: 'အသက်ရှူလမ်းကြောင်းဆိုင်ရာ အသေးစိတ် သင်ခန်းစာများ။ Mechanics of Breathing ပါဝင်သည်။',
+      en: 'Detailed lectures on the respiratory system, including the mechanics of breathing.',
+    },
+    access: 'purchase', price: MODULE_PRICE, status: 'available',
+    sections: [{ my: 'Lecture ၁: Mechanics of Breathing', en: 'Lecture 1: Mechanics of Breathing' }],
   },
   {
-    id: 'c2', slug: 'shock-and-resuscitation', category: 'emergency', curve: 'arterial', tone: 'light',
-    title: { my: 'Shock နှင့် အသက်ကယ်ကုသမှု', en: 'Shock and Resuscitation' },
-    summary: { my: 'Shock အမျိုးအစား ခွဲခြားခြင်းနှင့် ပထမတစ်နာရီအတွင်း ဆုံးဖြတ်ချက်များ။', en: 'Tell the types of shock apart and make the first-hour decisions.' },
-    instructor: { my: 'အရေးပေါ်ဆေးပညာ သင်ကြားရေးအဖွဲ့', en: 'Emergency medicine teaching team' },
-    access: 'subscription', price: null, lessons: 14, hours: 5,
-    objectives: [
-      { my: 'Shock အမျိုးအစား လေးမျိုးကို လူနာဘေးမှာ ခွဲခြားနိုင်မည်', en: 'Separate the four types of shock at the bedside' },
-      { my: 'အရည်သွင်းခြင်းကို တုံ့ပြန်မှုအပေါ် မူတည်ပြီး ပြန်လည်ချိန်ညှိနိုင်မည်', en: 'Adjust fluids according to the response' },
-    ],
-    sections: [
-      { my: 'Shock ကို စောစီးစွာ သိရှိခြင်း', en: 'Recognising shock early' },
-      { my: 'အမျိုးအစား လေးမျိုး', en: 'The four types' },
-      { my: 'အရည်နှင့် vasopressor', en: 'Fluids and vasopressors' },
-    ],
+    id: 'cardio-full', slug: 'cardiovascular-physiology', category: 'cardiovascular', curve: 'ecg', tone: 'dark',
+    title: { my: 'Cardiovascular Physiology', en: 'Cardiovascular Physiology' },
+    summary: {
+      my: 'နှလုံးနှင့် သွေးလည်ပတ်မှုစနစ် အခြေခံသဘောတရားများနှင့် ECG နိဒါန်း။',
+      en: 'Core principles of the heart and circulation, with an introduction to the ECG.',
+    },
+    access: 'purchase', price: MODULE_PRICE, status: 'soon',
   },
   {
-    id: 'c3', slug: 'spirometry-in-practice', category: 'respiratory', curve: 'flowVolume', tone: 'light',
-    title: { my: 'လက်တွေ့ Spirometry', en: 'Spirometry in Practice' },
-    summary: { my: 'Flow-volume loop ကို ဖတ်ပြီး obstructive နှင့် restrictive ပုံစံ ခွဲခြားနည်း။', en: 'Read the flow-volume loop and separate obstructive from restrictive patterns.' },
-    instructor: { my: 'အဆုတ်ရောဂါ သင်ကြားရေးအဖွဲ့', en: 'Respiratory teaching team' },
-    access: 'purchase', price: 45000, lessons: 11, hours: 3.5,
-    objectives: [
-      { my: 'စမ်းသပ်မှု အရည်အသွေး လက်ခံနိုင်၊ မနိုင် စစ်နိုင်မည်', en: 'Judge whether a test is good enough to interpret' },
-      { my: 'FEV1/FVC အချိုးကို မှန်ကန်စွာ အသုံးပြုနိုင်မည်', en: 'Use the FEV1/FVC ratio correctly' },
-    ],
-    sections: [
-      { my: 'စမ်းသပ်ပုံ အဆင့်ဆင့်', en: 'Performing the test' },
-      { my: 'Loop ပုံစံများ', en: 'Loop patterns' },
-      { my: 'Case လေ့ကျင့်ခန်း', en: 'Practice cases' },
-    ],
+    id: 'renal-full', slug: 'renal-physiology', category: 'renal', curve: 'titration', tone: 'dark',
+    title: { my: 'Renal Physiology', en: 'Renal Physiology' },
+    summary: {
+      my: 'ကျောက်ကပ်၏ လုပ်ငန်းဆောင်တာများ၊ GFR နှင့် Fluid-Electrolyte Balance။',
+      en: 'How the kidney works, GFR, and fluid and electrolyte balance.',
+    },
+    access: 'purchase', price: MODULE_PRICE, status: 'soon',
   },
   {
-    id: 'c4', slug: 'child-growth-monitoring', category: 'paediatrics', curve: 'growth', tone: 'dark',
-    title: { my: 'ကလေးကြီးထွားမှု စောင့်ကြည့်ခြင်း', en: 'Child Growth Monitoring' },
-    summary: { my: 'Growth chart ကို မှတ်သားပြီး စိုးရိမ်ရတဲ့ ပုံစံကို စောစီးစွာ သိနည်း။', en: 'Plot a growth chart and notice a worrying pattern early.' },
-    instructor: { my: 'ကလေးကျန်းမာရေး သင်ကြားရေးအဖွဲ့', en: 'Paediatrics teaching team' },
-    access: 'free', price: 0, lessons: 6, hours: 1.5,
-    objectives: [
-      { my: 'အလေးချိန်နှင့် အရပ်ကို chart ပေါ် မှန်ကန်စွာ မှတ်နိုင်မည်', en: 'Plot weight and height correctly' },
-      { my: 'Centile လိုင်း ဖြတ်ကျခြင်းကို သိရှိနိုင်မည်', en: 'Recognise a fall across centile lines' },
-    ],
-    sections: [
-      { my: 'တိုင်းတာနည်း', en: 'Measuring accurately' },
-      { my: 'Chart ဖတ်နည်း', en: 'Reading the chart' },
-    ],
+    id: 'resp-overview', slug: 'respiratory-overview', category: 'respiratory', curve: 'spirogram', tone: 'light',
+    title: { my: 'Respiratory Overview', en: 'Respiratory Overview' },
+    summary: {
+      my: 'အသက်ရှူလမ်းကြောင်း Physiology ကို ခြုံငုံသုံးသပ်ထားသော ဗီဒီယိုသင်ခန်းစာများ။',
+      en: 'Video lessons giving an overview of respiratory physiology.',
+    },
+    access: 'free', price: 0, status: 'available', lessons: respiratoryParts.length,
+    sections: respiratoryParts,
   },
   {
-    id: 'c5', slug: 'type-2-diabetes-care', category: 'endocrine', curve: 'glucose', tone: 'light',
-    title: { my: 'Type 2 ဆီးချို စီမံကုသခြင်း', en: 'Type 2 Diabetes Care' },
-    summary: { my: 'ရောဂါရှာဖွေခြင်း၊ ဆေးရွေးချယ်ခြင်းနှင့် နောက်ဆက်တွဲရောဂါ စစ်ဆေးခြင်း။', en: 'Diagnosis, choosing treatment and screening for complications.' },
-    instructor: { my: 'ဟော်မုန်းရောဂါ သင်ကြားရေးအဖွဲ့', en: 'Endocrine teaching team' },
-    access: 'purchase', price: 75000, lessons: 20, hours: 8,
-    objectives: [
-      { my: 'လူနာအလိုက် HbA1c ပန်းတိုင် သတ်မှတ်နိုင်မည်', en: 'Set an HbA1c target for the individual patient' },
-      { my: 'နှစ်စဉ် စစ်ဆေးရမယ့် နောက်ဆက်တွဲရောဂါများကို စီစဉ်နိုင်မည်', en: 'Plan the yearly complication checks' },
-    ],
-    sections: [
-      { my: 'ရောဂါရှာဖွေခြင်း', en: 'Making the diagnosis' },
-      { my: 'ဆေးရွေးချယ်ခြင်း', en: 'Choosing treatment' },
-      { my: 'မျက်စိ၊ ကျောက်ကပ်၊ ခြေထောက် စစ်ဆေးခြင်း', en: 'Eye, kidney and foot checks' },
-    ],
+    id: 'cardio-overview', slug: 'cardiovascular-overview', category: 'cardiovascular', curve: 'arterial', tone: 'light',
+    title: { my: 'Cardiovascular Overview', en: 'Cardiovascular Overview' },
+    summary: { my: 'Cardiovascular Physiology ကို ခြုံငုံသုံးသပ်ချက်။', en: 'An overview of cardiovascular physiology.' },
+    access: 'free', price: 0, status: 'soon',
   },
   {
-    id: 'c6', slug: 'dosing-and-steady-state', category: 'pharmacology', curve: 'dosing', tone: 'dark',
-    title: { my: 'ဆေးပမာဏနှင့် Steady State', en: 'Dosing and Steady State' },
-    summary: { my: 'Half-life, loading dose နှင့် ကျောက်ကပ်လုပ်ဆောင်မှုအလိုက် ဆေးညှိနည်း။', en: 'Half-life, loading doses and adjusting for kidney function.' },
-    instructor: { my: 'ဆေးဝါးဗေဒ သင်ကြားရေးအဖွဲ့', en: 'Pharmacology teaching team' },
-    access: 'subscription', price: null, lessons: 9, hours: 3,
-    objectives: [
-      { my: 'Steady state ရောက်မယ့်အချိန်ကို half-life မှ ခန့်မှန်းနိုင်မည်', en: 'Estimate time to steady state from the half-life' },
-      { my: 'Loading dose လိုအပ်ချိန်ကို ဆုံးဖြတ်နိုင်မည်', en: 'Decide when a loading dose is needed' },
-    ],
-    sections: [
-      { my: 'Half-life နှင့် clearance', en: 'Half-life and clearance' },
-      { my: 'Loading နှင့် maintenance dose', en: 'Loading and maintenance doses' },
-      { my: 'ကျောက်ကပ်အားနည်းသူများ', en: 'Reduced kidney function' },
-    ],
+    id: 'renal-overview', slug: 'renal-overview', category: 'renal', curve: 'autoregulation', tone: 'light',
+    title: { my: 'Renal Overview', en: 'Renal Overview' },
+    summary: { my: 'Renal Physiology ကို ခြုံငုံသုံးသပ်ချက်။', en: 'An overview of renal physiology.' },
+    access: 'free', price: 0, status: 'soon',
   },
 ];
 
-export const plans = { monthly: 25000, yearly: 240000 };
+/** Subscription prices are not decided. Set { monthly, yearly } in MMK and the pricing panel shows them. */
+export const plans = null;
 
 export const sampleQuestion = {
   id: 'q1',
@@ -132,9 +89,9 @@ export const sampleQuestion = {
   curveLabel: { my: 'Lead II ECG၊ ST segment မြင့်တက်နေသည်', en: 'Lead II ECG strip with a raised ST segment' },
 };
 
-export const sampleLessons = [
-  { id: 'l1', title: { my: 'ECG စာရွက်ကို ဖတ်နည်း', en: 'Reading ECG paper' }, duration: 420, startAt: 420 },
-  { id: 'l2', title: { my: 'Rate နှင့် rhythm တွက်နည်း', en: 'Working out rate and rhythm' }, duration: 560, startAt: 252 },
-  { id: 'l3', title: { my: 'Axis ကို အမြန်ခန့်မှန်းနည်း', en: 'Estimating the axis quickly' }, duration: 380, startAt: 0 },
-  { id: 'l4', title: { my: 'ST ပြောင်းလဲမှုများ', en: 'ST segment changes' }, duration: 640, startAt: 0 },
-];
+// Real part names, made-up lengths: the demo needs a clock to run against.
+const demoLengths = [420, 560, 380, 640, 500, 450, 610, 390];
+const demoStart = { 0: 420, 1: 252 };
+export const sampleLessons = respiratoryParts.map((title, i) => ({
+  id: `resp-overview-${i + 1}`, title, duration: demoLengths[i], startAt: demoStart[i] ?? 0,
+}));

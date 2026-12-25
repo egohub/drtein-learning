@@ -28,7 +28,7 @@ export default function LessonDemo() {
         <div className="player">
           <div className="player__main">
             <div className="player__screen">
-              <Curve name="ecg" tone="dark" />
+              <Curve name="spirogram" tone="dark" />
               <p>{pick(active.title)}</p>
             </div>
             <div className="player__bar" role="progressbar" aria-label={t('lesson.progress')} aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>

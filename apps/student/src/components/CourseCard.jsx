@@ -7,17 +7,16 @@ export default function CourseCard({ course, category, onPreview }) {
   const { price, access } = useCourseLabels(course);
   return (
     <article className="course-card">
-      <div className="course-card__art"><Curve name={course.curve} tone={course.tone} /></div>
+      <div className="course-card__art"><Curve name={course.curve} tone={course.tone} />
+        {course.status === 'soon' && <span className="course-card__badge">{t('courses.soon')}</span>}
+      </div>
       <div className="course-card__body">
         <p className="course-card__category">{pick(category.name)}</p>
         <h3>
           <button type="button" onClick={() => onPreview(course)}>{pick(course.title)}</button>
         </h3>
         <p className="course-card__summary">{pick(course.summary)}</p>
-        <p className="course-card__meta">
-          <span>{t('courses.lessons', { count: course.lessons })}</span>
-          <span>{t('courses.hours', { count: course.hours })}</span>
-        </p>
+        {course.lessons && <p className="course-card__meta">{t('courses.lessons', { count: course.lessons })}</p>}
         <div className="course-card__foot">
           <strong>{price}</strong>
           <span>{access}</span>

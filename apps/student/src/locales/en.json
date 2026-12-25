@@ -1,6 +1,6 @@
 {
   "meta": { "title": "DrTein Learning | Online medical courses for doctors" },
-  "sampleNotice": "This is a design sample. Courses, prices and questions are placeholder data.",
+  "sampleNotice": "This is a design sample. Buying and registration aren't open yet.",
   "common": { "close": "Close", "retry": "Try again", "language": "Language", "skip": "Skip to main content", "backHome": "Back to home" },
   "nav": { "label": "Main menu", "menu": "Open menu", "courses": "Courses", "lesson": "Sample lesson", "pricing": "Pricing", "payment": "How to pay", "faq": "Questions", "login": "Log in", "register": "Register" },
   "hero": {
@@ -22,7 +22,7 @@
     "title": "Courses",
     "lead": "Choose a specialty or search by name.",
     "search": "Search courses",
-    "searchPlaceholder": "For example, ECG",
+    "searchPlaceholder": "For example, Respiratory",
     "filter": "Filter by specialty",
     "all": "All",
     "count": "Courses: {count}",
@@ -33,16 +33,14 @@
     "errorTitle": "The course list didn't load",
     "errorBody": "Check your internet connection and try again.",
     "lessons": "{count} lessons",
-    "hours": "{count} hours",
-    "preview": "View details",
+    "soon": "Coming soon",
+    "soonNote": "Opening soon.",
     "free": "Free",
     "subscription": "With subscription",
     "lifetime": "Lifetime access",
     "whileActive": "Access while subscribed",
     "freeAccess": "Access with an account",
-    "objectives": "After this course you can",
     "curriculum": "Curriculum",
-    "taughtBy": "Taught by",
     "ctaFree": "Register for free",
     "ctaSubscription": "See subscription prices",
     "ctaPurchase": "See how to pay"
@@ -57,17 +55,17 @@
     "speed": "Playback speed",
     "progress": "Lesson progress",
     "watched": "{time} of {duration} watched",
-    "listTitle": "ECG Essentials",
+    "listTitle": "Respiratory Overview",
     "done": "Completed",
     "courseProgress": "{done} of {total} lessons completed",
     "reset": "Start the demo over",
-    "demoNote": "This demo runs a clock {rate} times faster than real time in place of a video."
+    "demoNote": "This demo runs a clock {rate} times faster than real time in place of a video. Lesson lengths are made up."
   },
   "pricing": {
     "title": "Two ways to buy",
     "lead": "Buy once if you want a single course. Subscribe if you plan to keep studying.",
-    "single": { "name": "Single course", "from": "From {price}", "per": "per course, paid once", "points": ["Lifetime access to the course you buy", "PDF notes and exams included", "Yours to keep even if a subscription ends"], "cta": "Choose a course" },
-    "plan": { "name": "Subscription", "period": "Billing period", "monthly": "Monthly", "yearly": "Yearly", "perMonth": "per month", "perYear": "per year", "saving": "{price} less than paying monthly", "points": ["Opens subscription-only courses", "New subscription courses while you are active", "Your progress is kept if you stop"], "cta": "Register" }
+    "single": { "name": "Single course", "from": "From {price}", "per": "per course, paid once", "points": ["Lifetime access to the course you buy", "Buy only the modules you want", "Yours to keep even if a subscription ends"], "cta": "Choose a course" },
+    "plan": { "name": "Subscription", "undecided": "Price not set yet", "undecidedNote": "Monthly and yearly plans will open later.", "period": "Billing period", "monthly": "Monthly", "yearly": "Yearly", "perMonth": "per month", "perYear": "per year", "saving": "{price} less than paying monthly", "points": ["Opens subscription-only courses", "New subscription courses while you are active", "Your progress is kept if you stop"], "cta": "Register" }
   },
   "payment": {
     "title": "Pay with KBZPay, WavePay or bank transfer",

@@ -50,42 +50,40 @@ function flowVolume() {
   return [{ d: `M40 88H290`, muted: true }, { d: `${toPath([...expiratory, ...inspiratory])}Z` }];
 }
 
-function growth() {
-  return [-2, -1, 0, 1, 2].map((z) => ({
-    d: toPath(sample(0, W, 4, (x) => [x, 140 - (34 + 62 * Math.sqrt(x / W)) * (1 + z * 0.13) + 8])),
-    muted: z !== 0,
-  }));
+/** Quiet breathing with one full breath in and out: tidal volume inside vital capacity. */
+function spirogram() {
+  const breath = (x) => 12 * Math.sin((x / 34) * 2 * Math.PI);
+  const full = (x) => gauss(x, 168, 15, 42) - gauss(x, 208, 15, 34);
+  return [
+    { d: 'M0 34H320M0 124H320', muted: true },
+    { d: toPath(sample(0, W, 1, (x) => {
+      const quiet = 1 - gauss(x, 188, 26, 1);
+      return [x, 82 - breath(x) * quiet - full(x)];
+    })) },
+  ];
 }
 
-function glucose() {
-  const curve = (base, peak, at, spread) =>
-    toPath(sample(20, 300, 4, (x) => {
-      const t = (x - 20) / 280;
-      const rise = t < at ? Math.sin((t / at) * (Math.PI / 2)) : Math.exp(-((t - at) ** 2) / spread);
-      return [x, 140 - base - peak * rise];
-    }));
-  return [{ d: curve(14, 36, 0.28, 0.12), muted: true }, { d: curve(36, 70, 0.45, 0.6) }];
+/** Renal glucose titration: filtered load, and excretion once the transport maximum is passed. */
+function titration() {
+  const softplus = (x, k) => Math.log(1 + Math.exp(x * k)) / k;
+  const filtered = (x) => 0.36 * (x - 20);
+  const excreted = (x) => 0.36 * softplus(x - 150, 0.06);
+  const line = (fn) => toPath(sample(20, 300, 2, (x) => [x, 130 - fn(x)]));
+  return [{ d: line(filtered), muted: true }, { d: line((x) => filtered(x) - excreted(x)) }, { d: line(excreted), muted: true }];
 }
 
-function dosing() {
-  const interval = 46;
-  const k = 0.018;
-  return [{ d: toPath(sample(0, W, 1, (x) => {
-    let c = 0;
-    for (let dose = 0; dose <= x; dose += interval) {
-      const t = x - dose;
-      c += Math.exp(-k * t) - Math.exp(-0.35 * t);
-    }
-    return [x, 142 - 62 * c];
-  })) }, { d: 'M0 34H320', muted: true }];
+/** GFR stays level across the autoregulated range of arterial pressure. */
+function autoregulation() {
+  const gfr = (x) => 78 * sigmoid((x - 78) / 15) + 0.03 * x + gauss(x, 330, 26, 22);
+  return [{ d: 'M112 28V132M272 28V132', muted: true }, { d: toPath(sample(20, 306, 2, (x) => [x, 130 - gfr(x)])) }];
 }
 
 export const CURVES = {
   ecg: () => [{ d: ecgPath({ widthMm: 53.4, baselineMm: 17, mm: 6 }) }],
   arterial,
   flowVolume,
-  growth,
-  glucose,
-  dosing,
+  spirogram,
+  titration,
+  autoregulation,
 };
 export const CURVE_SIZE = { width: W, height: H };
