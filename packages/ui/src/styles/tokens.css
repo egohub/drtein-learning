@@ -1,0 +1,62 @@
+:root {
+  --dt-navy: #12294d;
+  --dt-navy-deep: #0c1d38;
+  --dt-navy-soft: #24406d;
+  --dt-teal: #0b7a75;
+  --dt-teal-dark: #075e5a;
+  --dt-teal-bright: #5fd0c5;
+  --dt-teal-wash: #e4f3f1;
+  --dt-white: #ffffff;
+  --dt-surface: #f3f5f8;
+  --dt-line: #d9e0e9;
+  --dt-line-strong: #8493a8;
+  --dt-ink: #1b2a41;
+  --dt-ink-muted: #52617a;
+  --dt-danger: #b3261e;
+  --dt-danger-wash: #fcedec;
+
+  --dt-font-sans: 'Source Sans 3 Variable', 'Noto Sans Myanmar Variable', 'Myanmar Sangam MN', system-ui, sans-serif;
+  --dt-font-serif: 'Source Serif 4 Variable', 'Noto Serif Myanmar', 'Noto Sans Myanmar Variable', Georgia, serif;
+
+  /* Burmese stacks marks above and below the line, so it needs smaller sizes and more leading. */
+  --dt-leading: 1.85;
+  --dt-leading-heading: 1.65;
+  --dt-text-sm: 0.875rem;
+  --dt-text-base: 1rem;
+  --dt-text-lead: 1.0625rem;
+  --dt-h1: clamp(1.7rem, 1.15rem + 2.1vw, 2.6rem);
+  --dt-h2: clamp(1.4rem, 1.1rem + 1.2vw, 1.95rem);
+  --dt-h3: 1.125rem;
+
+  --dt-radius: 10px;
+  --dt-radius-lg: 16px;
+  --dt-section: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --dt-header: 68px;
+}
+
+:root:lang(en) {
+  --dt-leading: 1.6;
+  --dt-leading-heading: 1.18;
+  --dt-text-base: 1.0625rem;
+  --dt-text-sm: 0.9375rem;
+  --dt-text-lead: 1.1875rem;
+  --dt-h1: clamp(2.2rem, 1.5rem + 2.8vw, 3.4rem);
+  --dt-h2: clamp(1.7rem, 1.35rem + 1.4vw, 2.35rem);
+  --dt-h3: 1.25rem;
+}
+
+/* Bootstrap reads these, so its components follow the brand without a Sass build. */
+:root,
+[data-bs-theme='light'] {
+  --bs-body-font-family: var(--dt-font-sans);
+  --bs-body-font-size: var(--dt-text-base);
+  --bs-body-line-height: var(--dt-leading);
+  --bs-body-color: var(--dt-ink);
+  --bs-body-bg: var(--dt-white);
+  --bs-border-color: var(--dt-line);
+  --bs-link-color: var(--dt-teal);
+  --bs-link-color-rgb: 11, 122, 117;
+  --bs-link-hover-color: var(--dt-teal-dark);
+  --bs-link-hover-color-rgb: 7, 94, 90;
+  --bs-primary: var(--dt-navy);
+}

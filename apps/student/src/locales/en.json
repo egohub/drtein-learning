@@ -1,0 +1,99 @@
+{
+  "meta": { "title": "DrTein Learning | Online medical courses for doctors" },
+  "sampleNotice": "This is a design sample. Courses, prices and questions are placeholder data.",
+  "common": { "close": "Close", "retry": "Try again", "language": "Language", "skip": "Skip to main content", "backHome": "Back to home" },
+  "nav": { "label": "Main menu", "menu": "Open menu", "courses": "Courses", "lesson": "Sample lesson", "pricing": "Pricing", "payment": "How to pay", "faq": "Questions", "login": "Log in", "register": "Register" },
+  "hero": {
+    "title": "Medical courses you can use on your next ward round",
+    "lead": "Study with video lessons, PDF notes and exams in Burmese and English. Stop on your phone and pick up at the same point on your computer.",
+    "browse": "Browse courses",
+    "pricing": "See pricing"
+  },
+  "quiz": {
+    "title": "One patient, one question",
+    "ecgCaption": "Lead II, 25 mm/s, 10 mm/mV. Drawn for teaching.",
+    "check": "Check answer",
+    "choose": "Choose an answer.",
+    "correct": "Correct.",
+    "incorrect": "Not quite. The answer is {answer}.",
+    "again": "Try again"
+  },
+  "courses": {
+    "title": "Courses",
+    "lead": "Choose a specialty or search by name.",
+    "search": "Search courses",
+    "searchPlaceholder": "For example, ECG",
+    "filter": "Filter by specialty",
+    "all": "All",
+    "count": "Courses: {count}",
+    "loading": "Loading courses",
+    "emptyTitle": "No courses match",
+    "emptyBody": "Check the spelling, or go back to all specialties.",
+    "clear": "Show all courses",
+    "errorTitle": "The course list didn't load",
+    "errorBody": "Check your internet connection and try again.",
+    "lessons": "{count} lessons",
+    "hours": "{count} hours",
+    "preview": "View details",
+    "free": "Free",
+    "subscription": "With subscription",
+    "lifetime": "Lifetime access",
+    "whileActive": "Access while subscribed",
+    "freeAccess": "Access with an account",
+    "objectives": "After this course you can",
+    "curriculum": "Curriculum",
+    "taughtBy": "Taught by",
+    "ctaFree": "Register for free",
+    "ctaSubscription": "See subscription prices",
+    "ctaPurchase": "See how to pay"
+  },
+  "lesson": {
+    "title": "Pick up where you stopped",
+    "lead": "Press play to try it. Only the time you actually watch is counted, and your place is kept if you close the page and come back.",
+    "play": "Play",
+    "resume": "Resume from {time}",
+    "pause": "Pause",
+    "replay": "Watch again",
+    "speed": "Playback speed",
+    "progress": "Lesson progress",
+    "watched": "{time} of {duration} watched",
+    "listTitle": "ECG Essentials",
+    "done": "Completed",
+    "courseProgress": "{done} of {total} lessons completed",
+    "reset": "Start the demo over",
+    "demoNote": "This demo runs a clock {rate} times faster than real time in place of a video."
+  },
+  "pricing": {
+    "title": "Two ways to buy",
+    "lead": "Buy once if you want a single course. Subscribe if you plan to keep studying.",
+    "single": { "name": "Single course", "from": "From {price}", "per": "per course, paid once", "points": ["Lifetime access to the course you buy", "PDF notes and exams included", "Yours to keep even if a subscription ends"], "cta": "Choose a course" },
+    "plan": { "name": "Subscription", "period": "Billing period", "monthly": "Monthly", "yearly": "Yearly", "perMonth": "per month", "perYear": "per year", "saving": "{price} less than paying monthly", "points": ["Opens subscription-only courses", "New subscription courses while you are active", "Your progress is kept if you stop"], "cta": "Register" }
+  },
+  "payment": {
+    "title": "Pay with KBZPay, WavePay or bank transfer",
+    "lead": "Our staff check each receipt before a course opens.",
+    "methods": "Choose a payment method",
+    "kbzpay": "KBZPay",
+    "wavepay": "WavePay",
+    "bank": "Bank transfer",
+    "steps": {
+      "order": { "title": "Choose a course", "body": "You get an order number." },
+      "kbzpay": { "title": "Transfer with KBZPay", "body": "Pay the KBZPay account shown and put your order number in the note." },
+      "wavepay": { "title": "Transfer with WavePay", "body": "Pay the WavePay account shown and put your order number in the note." },
+      "bank": { "title": "Transfer from your bank", "body": "Pay the bank account shown and keep the transaction reference." },
+      "receipt": { "title": "Upload your receipt", "body": "Add the receipt screenshot and the transaction reference." },
+      "access": { "title": "Start once approved", "body": "The course appears in your account on approval. If a payment is rejected, you see the reason." }
+    }
+  },
+  "faq": {
+    "title": "Common questions",
+    "items": [
+      { "q": "How long can I watch a course I bought?", "a": "A course you buy individually is yours for life. Subscription-only courses stay open while your subscription is active." },
+      { "q": "Can I study on my phone?", "a": "Yes. It works in the browser on phones, tablets and computers, and your progress stays with your account." },
+      { "q": "Is the certificate CME accredited?", "a": "No. It is a certificate of completion, not official CME accreditation. Anyone will be able to verify it by its certificate number." },
+      { "q": "Can I retake an exam I didn't pass?", "a": "Yes, up to the number of attempts set for the course. You can review your answers after each attempt." }
+    ]
+  },
+  "footer": { "tagline": "Online medical courses for doctors and health professionals in Myanmar.", "learn": "Learn", "account": "Account", "instructors": "Instructors", "disclaimer": "For education only. Not medical advice for individual patients." },
+  "upcoming": { "title": "The {page} page isn't built yet", "body": "Only the home page is ready in this sample. This page comes next, once the design is approved.", "portal": "student portal", "notFoundTitle": "We can't find that page", "notFoundBody": "The address may be wrong. Start again from the home page." }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "drtein-learning",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "npm run dev -w @drtein/student",
+    "build": "npm run build -w @drtein/student",
+    "preview": "npm run preview -w @drtein/student",
+    "check:i18n": "node apps/student/scripts/check-i18n.mjs"
+  }
+}
