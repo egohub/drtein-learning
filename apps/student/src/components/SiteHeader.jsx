@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Menu } from 'lucide-react';
-import { Dialog, Logo } from '@drtein/ui';
+import { Dialog, Logo, ThemeToggle } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 
@@ -21,6 +21,7 @@ export default function SiteHeader() {
         </nav>
         <div className="site-header__actions">
           <LanguageSwitcher />
+          <ThemeToggle toDarkLabel={t('common.toDark')} toLightLabel={t('common.toLight')} />
           <Link to="/login" className="site-header__login">{t('nav.login')}</Link>
           <Link to="/register" className="btn btn-primary site-header__register">{t('nav.register')}</Link>
           <button type="button" className="dt-icon-button site-header__menu" onClick={() => setOpen(true)} aria-label={t('nav.menu')}>

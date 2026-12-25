@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="my">
+<html lang="my" data-bs-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,6 +7,11 @@
     <meta name="robots" content="noindex" />
     <meta name="description" content="မြန်မာဆရာဝန်နှင့် ကျန်းမာရေးပညာရှင်များအတွက် အွန်လိုင်းဆေးပညာသင်တန်း (ဒီဇိုင်းနမူနာ)" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <script>
+      try {
+        if (localStorage.getItem('drtein.theme') === 'dark') document.documentElement.dataset.bsTheme = 'dark';
+      } catch {}
+    </script>
     <title>DrTein Learning</title>
   </head>
   <body>

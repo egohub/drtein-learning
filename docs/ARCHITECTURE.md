@@ -19,6 +19,7 @@ Student and admin are separate apps in one repository, so admin code never ships
 | Native `<dialog>` and `<details>` | Focus handling and keyboard support come from the browser, so Bootstrap's JavaScript isn't needed |
 | Own small i18n provider | Two languages and simple placeholders don't justify a library |
 | Burmese gets its own type sizes and line heights | Its stacked marks collide at Latin leading |
+| White and black themes switch through purpose-named tokens (`--dt-bg`, `--dt-heading`, `--dt-accent`) | Components never name a raw colour for backgrounds or text, so a new screen works in both. White is the default |
 | Fonts are bundled | No request to a third party, and phones without a Burmese font still render correctly |
 
 ## Data

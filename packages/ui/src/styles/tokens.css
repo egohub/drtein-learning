@@ -15,6 +15,28 @@
   --dt-danger: #b3261e;
   --dt-danger-wash: #fcedec;
 
+  /* What each colour is for. Components use these, and only these change between themes. */
+  color-scheme: light;
+  --dt-bg: var(--dt-white);
+  --dt-raised: var(--dt-white);
+  --dt-pressed: var(--dt-white);
+  --dt-heading: var(--dt-navy);
+  --dt-on-light: var(--dt-navy);
+  --dt-accent: var(--dt-teal);
+  --dt-accent-strong: var(--dt-teal-dark);
+  --dt-selected: var(--dt-navy);
+  --dt-on-selected: var(--dt-white);
+  --dt-panel: var(--dt-navy);
+  --dt-footer: var(--dt-navy);
+  --dt-footer-line: var(--dt-navy-soft);
+  --dt-logo-tile: var(--dt-navy);
+  --dt-curve-grid: #cde5e2;
+  --dt-curve-muted: #86bab6;
+  --dt-ecg-paper: #ffffff;
+  --dt-ecg-small: #dff0ee;
+  --dt-ecg-large: #b4d9d5;
+  --dt-ecg-trace: var(--dt-navy-deep);
+
   --dt-font-sans: 'Source Sans 3 Variable', 'Noto Sans Myanmar Variable', 'Myanmar Sangam MN', system-ui, sans-serif;
   --dt-font-serif: 'Source Serif 4 Variable', 'Noto Serif Myanmar', 'Noto Sans Myanmar Variable', Georgia, serif;
 
@@ -45,18 +67,46 @@
   --dt-h3: 1.25rem;
 }
 
+/* Black theme. The navy panels stay, so the brand carries across. */
+:root[data-bs-theme='dark'] {
+  color-scheme: dark;
+  --dt-bg: #0a0a0b;
+  --dt-surface: #131315;
+  --dt-raised: #1b1b1e;
+  --dt-pressed: #3b3b42;
+  --dt-line: #303036;
+  --dt-line-strong: #777782;
+  --dt-ink: #ececef;
+  --dt-ink-muted: #adadb8;
+  --dt-heading: #ffffff;
+  --dt-accent: var(--dt-teal-bright);
+  --dt-accent-strong: #93e3da;
+  --dt-teal-wash: #10312f;
+  --dt-selected: #f2f2f4;
+  --dt-on-selected: #0a0a0b;
+  --dt-footer: #0a0a0b;
+  --dt-footer-line: #303036;
+  --dt-logo-tile: var(--dt-navy-soft);
+  --dt-curve-grid: #1b4441;
+  --dt-curve-muted: #4d8f89;
+  --dt-ecg-paper: #050c18;
+  --dt-ecg-small: #0e1f36;
+  --dt-ecg-large: #1d3a5e;
+  --dt-ecg-trace: var(--dt-teal-bright);
+}
+
 /* Bootstrap reads these, so its components follow the brand without a Sass build. */
 :root,
-[data-bs-theme='light'] {
+[data-bs-theme] {
   --bs-body-font-family: var(--dt-font-sans);
   --bs-body-font-size: var(--dt-text-base);
   --bs-body-line-height: var(--dt-leading);
   --bs-body-color: var(--dt-ink);
-  --bs-body-bg: var(--dt-white);
+  --bs-body-bg: var(--dt-bg);
   --bs-border-color: var(--dt-line);
-  --bs-link-color: var(--dt-teal);
+  --bs-link-color: var(--dt-accent);
   --bs-link-color-rgb: 11, 122, 117;
-  --bs-link-hover-color: var(--dt-teal-dark);
+  --bs-link-hover-color: var(--dt-accent-strong);
   --bs-link-hover-color-rgb: 7, 94, 90;
   --bs-primary: var(--dt-navy);
 }

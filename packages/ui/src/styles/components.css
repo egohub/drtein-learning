@@ -1,22 +1,22 @@
 .dt-logo { display: inline-flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
-.dt-logo__tile { fill: var(--dt-navy); }
+.dt-logo__tile { fill: var(--dt-logo-tile); }
 .dt-logo__trace { fill: none; stroke: var(--dt-teal-bright); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.dt-logo__name { font-family: var(--dt-font-serif); font-size: 1.2rem; font-weight: 700; color: var(--dt-navy); line-height: 1; }
+.dt-logo__name { font-family: var(--dt-font-serif); font-size: 1.2rem; font-weight: 700; color: var(--dt-heading); line-height: 1; }
 .dt-logo__name span { font-weight: 400; }
 .dt-logo--inverse .dt-logo__name { color: var(--dt-white); }
 .dt-logo--inverse .dt-logo__tile { fill: var(--dt-navy-soft); }
 
 .dt-segmented { display: inline-flex; padding: 3px; border-radius: var(--dt-radius); background: var(--dt-surface); border: 1px solid var(--dt-line); }
 .dt-segmented button { border: 0; background: transparent; color: var(--dt-ink-muted); border-radius: 7px; padding: 0.35rem 1rem; min-height: 40px; font-weight: 600; line-height: 1.6; }
-.dt-segmented button[aria-pressed='true'] { background: var(--dt-white); color: var(--dt-navy); box-shadow: 0 1px 3px rgb(18 41 77 / 18%); }
+.dt-segmented button[aria-pressed='true'] { background: var(--dt-pressed); color: var(--dt-heading); box-shadow: 0 1px 3px rgb(18 41 77 / 18%); }
 .dt-segmented--sm button { padding: 0.15rem 0.65rem; min-height: 36px; font-size: 0.875rem; }
 
-.dt-dialog { border: 0; padding: 0; background: var(--dt-white); color: var(--dt-ink); max-width: none; max-height: none; }
+.dt-dialog { border: 0; padding: 0; background: var(--dt-raised); color: var(--dt-ink); max-width: none; max-height: none; }
 .dt-dialog::backdrop { background: rgb(12 29 56 / 60%); }
 .dt-dialog--modal { width: min(680px, calc(100vw - 2rem)); max-height: min(860px, calc(100dvh - 2rem)); margin: auto; border-radius: var(--dt-radius-lg); overflow-y: auto; overscroll-behavior: contain; }
 .dt-dialog--drawer { width: min(340px, 88vw); height: 100dvh; margin: 0 0 0 auto; }
 .dt-dialog__panel { position: relative; }
-.dt-dialog__close { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; background: var(--dt-white); }
+.dt-dialog__close { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; background: var(--dt-raised); }
 body:has(dialog[open]) { overflow: hidden; }
 
 .dt-status { text-align: center; padding: 3rem 1.25rem; border: 1px dashed var(--dt-line-strong); border-radius: var(--dt-radius-lg); color: var(--dt-ink-muted); }
@@ -27,17 +27,17 @@ body:has(dialog[open]) { overflow: hidden; }
 .dt-curve__line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .dt-curve__line--muted { stroke-width: 1.5; }
 .dt-curve--light { background: var(--dt-teal-wash); }
-.dt-curve--light .dt-curve__grid { stroke: #cde5e2; }
-.dt-curve--light .dt-curve__line { stroke: var(--dt-teal); }
-.dt-curve--light .dt-curve__line--muted { stroke: #86bab6; }
-.dt-curve--dark { background: var(--dt-navy); }
+.dt-curve--light .dt-curve__grid { stroke: var(--dt-curve-grid); }
+.dt-curve--light .dt-curve__line { stroke: var(--dt-accent); }
+.dt-curve--light .dt-curve__line--muted { stroke: var(--dt-curve-muted); }
+.dt-curve--dark { background: var(--dt-panel); }
 .dt-curve--dark .dt-curve__grid { stroke: #213b64; }
 .dt-curve--dark .dt-curve__line { stroke: var(--dt-teal-bright); }
 .dt-curve--dark .dt-curve__line--muted { stroke: #5b7ba6; }
 
-.dt-ecg { display: block; width: 100%; height: auto; background: var(--dt-white); }
-.dt-ecg__small { fill: none; stroke: #dff0ee; stroke-width: 0.8; }
-.dt-ecg__large { fill: none; stroke: #b4d9d5; stroke-width: 1.1; }
-.dt-ecg__trace { fill: none; stroke: var(--dt-navy-deep); stroke-width: 1.9; stroke-linejoin: round; stroke-dasharray: 1; animation: dt-sweep 2.6s linear both; }
-.dt-ecg__lead { font: 600 13px var(--dt-font-sans); fill: var(--dt-navy); }
+.dt-ecg { display: block; width: 100%; height: auto; background: var(--dt-ecg-paper); }
+.dt-ecg__small { fill: none; stroke: var(--dt-ecg-small); stroke-width: 0.8; }
+.dt-ecg__large { fill: none; stroke: var(--dt-ecg-large); stroke-width: 1.1; }
+.dt-ecg__trace { fill: none; stroke: var(--dt-ecg-trace); stroke-width: 1.9; stroke-linejoin: round; stroke-dasharray: 1; animation: dt-sweep 2.6s linear both; }
+.dt-ecg__lead { font: 600 13px var(--dt-font-sans); fill: var(--dt-heading); }
 @keyframes dt-sweep { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
