@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router';
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
 import { useI18n } from '@drtein/i18n';
 import SiteHeader from './components/SiteHeader.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
@@ -10,8 +10,26 @@ import InstructorsPage from './pages/InstructorsPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx';
-import UpcomingPage from './pages/UpcomingPage.jsx';
-import { PLANNED_ROUTES } from './routes.js';
+import VerifyPage from './pages/VerifyPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
+import PortalLayout from './portal/PortalLayout.jsx';
+import DashboardPage from './portal/DashboardPage.jsx';
+import MyCoursesPage from './portal/MyCoursesPage.jsx';
+import MyCoursePage from './portal/MyCoursePage.jsx';
+import LessonPage from './portal/LessonPage.jsx';
+import ExamsPage from './portal/ExamsPage.jsx';
+import ExamPage from './portal/ExamPage.jsx';
+import ResultsPage from './portal/ResultsPage.jsx';
+import ResultPage from './portal/ResultPage.jsx';
+import EbooksPage from './portal/EbooksPage.jsx';
+import EbookPage from './portal/EbookPage.jsx';
+import CertificatesPage from './portal/CertificatesPage.jsx';
+import CertificatePage from './portal/CertificatePage.jsx';
+import OrdersPage from './portal/OrdersPage.jsx';
+import NewOrderPage from './portal/NewOrderPage.jsx';
+import OrderPage from './portal/OrderPage.jsx';
+import ProfilePage from './portal/ProfilePage.jsx';
+import SettingsPage from './portal/SettingsPage.jsx';
 
 function useScrollToLocation() {
   const { pathname, hash, key, state } = useLocation();
@@ -39,6 +57,16 @@ function useScrollToLocation() {
   }, [pathname, hash, key, keepScroll]);
 }
 
+function SiteLayout() {
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" tabIndex={-1}><Outlet /></main>
+      <SiteFooter />
+    </>
+  );
+}
+
 export default function App() {
   const { t } = useI18n();
   useScrollToLocation();
@@ -49,9 +77,29 @@ export default function App() {
         {t('common.skip')}
       </a>
       <p className="sample-notice">{t('sampleNotice')}</p>
-      <SiteHeader />
-      <main id="main" tabIndex={-1}>
-        <Routes>
+      <Routes>
+        <Route path="/learn" element={<PortalLayout />}>
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<DashboardPage />} />
+          <Route path="my-courses" element={<MyCoursesPage />} />
+          <Route path="course/:id" element={<MyCoursePage />} />
+          <Route path="lesson/:id" element={<LessonPage />} />
+          <Route path="exams" element={<ExamsPage />} />
+          <Route path="exams/:id" element={<ExamPage />} />
+          <Route path="results" element={<ResultsPage />} />
+          <Route path="results/:id" element={<ResultPage />} />
+          <Route path="ebooks" element={<EbooksPage />} />
+          <Route path="ebooks/:id" element={<EbookPage />} />
+          <Route path="certificates" element={<CertificatesPage />} />
+          <Route path="certificates/:number" element={<CertificatePage />} />
+          <Route path="orders" element={<OrdersPage />} />
+          <Route path="orders/new/:courseId" element={<NewOrderPage />} />
+          <Route path="orders/:id" element={<OrderPage />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+        <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/courses" element={<CoursesPage />} />
           <Route path="/courses/:slug" element={<CoursePage />} />
@@ -59,13 +107,10 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          {PLANNED_ROUTES.map(({ path, label }) => (
-            <Route key={path} path={path} element={<UpcomingPage label={label} />} />
-          ))}
-          <Route path="*" element={<UpcomingPage />} />
-        </Routes>
-      </main>
-      <SiteFooter />
+          <Route path="/verify" element={<VerifyPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
     </>
   );
 }

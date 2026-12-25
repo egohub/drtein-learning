@@ -1,4 +1,4 @@
-import { categories, courses, instructors, plans, sampleLessons, sampleQuestion } from '../mocks/courses.js';
+import { categories, courses, instructors, plans, sampleQuestion } from '../mocks/courses.js';
 
 /**
  * The only place the UI gets content from. In Phase 8 these bodies become Supabase queries and the
@@ -11,7 +11,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let failedOnce = false;
 
-async function respond() {
+export async function respond() {
   await wait(mode() === 'slow' ? 5000 : 350);
   if (mode() === 'error' && !failedOnce) {
     failedOnce = true; // The retry succeeds, so the recovery path can be tried too.
@@ -45,7 +45,6 @@ export async function listInstructors() {
 
 export const getPlans = () => plans;
 export const getSampleQuestion = () => sampleQuestion;
-export const getSampleLessons = () => sampleLessons;
 export const getCoursePriceRange = () => {
   const prices = courses.filter((c) => c.access === 'purchase').map((c) => c.price);
   return { min: Math.min(...prices), max: Math.max(...prices) };

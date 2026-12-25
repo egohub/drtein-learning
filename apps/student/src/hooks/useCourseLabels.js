@@ -9,6 +9,6 @@ export function useCourseLabels(course) {
     case 'subscription':
       return { price: t('courses.subscription'), access: t('courses.whileActive'), cta: t('courses.ctaSubscription'), to: '/#pricing' };
     default:
-      return { price: formatPrice(course.price), access: t('courses.lifetime'), cta: t('courses.ctaPurchase'), to: '/#payment' };
+      return { price: formatPrice(course.price), access: t('courses.lifetime'), cta: t('courses.ctaPurchase'), to: `/learn/orders/new/${course.id}` };
   }
 }

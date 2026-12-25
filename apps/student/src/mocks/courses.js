@@ -100,3 +100,9 @@ const demoStart = { 0: 420, 1: 252 };
 export const sampleLessons = respiratoryParts.map((title, i) => ({
   id: `resp-overview-${i + 1}`, title, duration: demoLengths[i], startAt: demoStart[i] ?? 0,
 }));
+
+/** Lessons of the courses that are open. Lengths are made up here too. */
+export const lessonsByCourse = {
+  'resp-overview': sampleLessons,
+  'resp-full': [{ id: 'resp-full-1', title: courses[0].sections[0], duration: 900, startAt: 0 }],
+};

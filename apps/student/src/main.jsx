@@ -9,6 +9,7 @@ import '@fontsource-variable/noto-sans-myanmar/index.css';
 import '@fontsource/noto-serif-myanmar/myanmar-600.css';
 import '@drtein/ui/styles.css';
 import './app.css';
+import './portal/portal.css';
 import my from './locales/my.json';
 import en from './locales/en.json';
 import App from './App.jsx';

@@ -60,7 +60,14 @@ export function I18nProvider({ messages, children }) {
       return `${formatNumber(Math.floor(s / 60))}:${formatNumber(s % 60, { minimumIntegerDigits: 2 })}`;
     };
 
-    return { lang, setLang, t, pick, formatNumber, formatPrice, formatClock };
+    /** Numeric for Burmese, because Chrome has no Burmese month names either. */
+    const formatDate = (iso) => {
+      const date = new Date(iso);
+      if (lang !== 'my') return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+      return localDigits([date.getDate(), date.getMonth() + 1, date.getFullYear()].map((n) => String(n).padStart(2, '0')).join('-'), lang);
+    };
+
+    return { lang, setLang, t, pick, formatNumber, formatPrice, formatClock, formatDate };
   }, [lang, setLang, messages]);
 
   useEffect(() => {

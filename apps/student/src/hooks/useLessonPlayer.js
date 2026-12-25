@@ -1,58 +1,36 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDemo } from '../services/demoStore.js';
+import { recordTime } from '../services/studentService.js';
 import { createPlayer } from '../services/video/index.js';
 
-const STORAGE_KEY = 'drtein.demo.progress';
-
-const initialProgress = (lessons) => Object.fromEntries(lessons.map((l) => [l.id, l.startAt]));
-
-function readProgress(lessons) {
-  const progress = initialProgress(lessons);
-  try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? {};
-    for (const l of lessons) {
-      if (Number.isFinite(stored[l.id])) progress[l.id] = Math.min(l.duration, Math.max(0, stored[l.id]));
-    }
-  } catch {
-    // Missing or unreadable progress starts from the sample values.
-  }
-  return progress;
-}
-
-/** Playback plus watched-time progress for a list of lessons. No UI in here. */
-export function useLessonPlayer(lessons) {
-  const [progress, setProgress] = useState(() => readProgress(lessons));
-  const [activeId, setActiveId] = useState(() => (lessons.find((l) => progress[l.id] < l.duration) ?? lessons[0]).id);
+/** Playback of one lesson, with the watched time saved as it plays. No UI in here. */
+export function useLessonPlayer(lesson) {
+  const time = useDemo((s) => s.position[lesson.id]) ?? 0;
+  const done = useDemo((s) => Boolean(s.done[lesson.id]));
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
   const player = useRef(null);
-
-  const active = lessons.find((l) => l.id === activeId);
-  const isDone = useCallback((l) => progress[l.id] >= l.duration, [progress]);
-
-  useEffect(() => () => player.current?.destroy(), []);
-  useEffect(() => player.current?.setRate(rate), [rate]);
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    } catch {
-      // Without storage, progress lasts for this visit only.
-    }
-  }, [progress]);
 
   const pause = useCallback(() => {
     player.current?.pause();
     setPlaying(false);
   }, []);
 
+  useEffect(() => player.current?.setRate(rate), [rate]);
+  // Changing the lesson or leaving the page stops the old one.
+  useEffect(() => () => {
+    player.current?.destroy();
+    setPlaying(false);
+  }, [lesson.id]);
+
   const play = () => {
     player.current?.destroy();
-    const startAt = isDone(active) ? 0 : progress[active.id];
     player.current = createPlayer({
-      startAt,
-      duration: active.duration,
-      onTime: (time) => {
-        setProgress((p) => ({ ...p, [active.id]: time }));
-        if (time >= active.duration) setPlaying(false);
+      startAt: time >= lesson.duration ? 0 : time,
+      duration: lesson.duration,
+      onTime: (now) => {
+        recordTime(lesson, now);
+        if (now >= lesson.duration) setPlaying(false);
       },
     });
     player.current.setRate(rate);
@@ -60,16 +38,5 @@ export function useLessonPlayer(lessons) {
     setPlaying(true);
   };
 
-  const select = (id) => {
-    pause();
-    setActiveId(id);
-  };
-
-  const reset = () => {
-    pause();
-    setProgress(initialProgress(lessons));
-    setActiveId((lessons.find((l) => l.startAt < l.duration) ?? lessons[0]).id);
-  };
-
-  return { active, progress, playing, rate, setRate, play, pause, select, reset, isDone };
+  return { time, done, playing, rate, setRate, play, pause };
 }

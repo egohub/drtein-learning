@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { Check, ChevronLeft, PlayCircle } from 'lucide-react';
 import { Curve } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
@@ -8,18 +8,43 @@ import { useCourseLabels } from '../hooks/useCourseLabels.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 import { useRequest } from '../hooks/useRequest.js';
 import { getCourse } from '../services/courseService.js';
-import UpcomingPage from './UpcomingPage.jsx';
+import { useDemo } from '../services/demoStore.js';
+import { enrolFree } from '../services/studentService.js';
+import NotFoundPage from './NotFoundPage.jsx';
+
+/** What the visitor can do next: open the course, start it for free, buy it, or wait for it. */
+function CourseAction({ course }) {
+  const { t } = useI18n();
+  const navigate = useNavigate();
+  const signedIn = useDemo((s) => s.session);
+  const owned = useDemo((s) => Boolean(s.enrolled[course.id])) && signedIn;
+  const { cta, to } = useCourseLabels(course);
+
+  if (course.status === 'soon') return <p className="course-buy__soon">{t('course.soonNote')}</p>;
+  if (owned) return <Link to={`/learn/course/${course.id}`} className="btn btn-primary">{t('course.open')}</Link>;
+  if (course.access === 'free' && signedIn) {
+    const start = () => {
+      enrolFree(course.id);
+      navigate(`/learn/course/${course.id}`);
+    };
+    return <button type="button" className="btn btn-primary" onClick={start}>{t('course.startFree')}</button>;
+  }
+  return (
+    <>
+      <Link to={to} className="btn btn-primary">{cta}</Link>
+      {course.access === 'purchase' && <Link to="/#payment" className="course-buy__how">{t('course.howToPay')}</Link>}
+    </>
+  );
+}
 
 function PurchasePanel({ course }) {
   const { t } = useI18n();
-  const { price, access, cta, to } = useCourseLabels(course);
+  const { price, access } = useCourseLabels(course);
   return (
     <aside className="course-buy" aria-label={t('course.buyLabel')}>
       <p className="price">{price}</p>
       <p className="price-note">{access}</p>
-      {course.status === 'soon'
-        ? <p className="course-buy__soon">{t('course.soonNote')}</p>
-        : <Link to={to} className="btn btn-primary">{cta}</Link>}
+      <CourseAction course={course} />
       <ul className="check-list">
         {t(`course.points.${course.access}`).map((point) => <li key={point}><Check size={18} aria-hidden="true" />{point}</li>)}
       </ul>
@@ -77,5 +102,5 @@ export default function CoursePage() {
       </section>
     );
   }
-  return data ? <CourseDetails {...data} /> : <UpcomingPage />;
+  return data ? <CourseDetails {...data} /> : <NotFoundPage />;
 }

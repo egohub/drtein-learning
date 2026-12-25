@@ -127,6 +127,7 @@ main:focus { outline: none; }
 .course-buy { align-self: start; background: var(--dt-raised); border: 1px solid var(--dt-line); border-radius: var(--dt-radius-lg); padding: 1.5rem; }
 .course-buy .price { margin: 0; }
 .course-buy .btn { width: 100%; }
+.course-buy__how { display: block; text-align: center; padding-block: 0.6rem; font-size: var(--dt-text-sm); font-weight: 600; }
 .course-buy__soon { font-weight: 600; margin: 0; }
 .course-buy .check-list { margin-top: 1.25rem; font-size: var(--dt-text-sm); }
 .curriculum { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--dt-line); }
@@ -148,6 +149,9 @@ main:focus { outline: none; }
 .auth__main h1 { font-size: var(--dt-h2); }
 .auth__lead { color: var(--dt-ink-muted); margin-bottom: 1.5rem; }
 .auth__photo { display: none; }
+.auth__demo { padding: 1.1rem 1.25rem 1.25rem; margin-bottom: 1.25rem; border-radius: var(--dt-radius-lg); background: var(--dt-surface); }
+.auth__demo p { margin-bottom: 0.75rem; }
+.auth__demo .btn { width: 100%; }
 .auth__google { width: 100%; }
 .auth__note { margin: 0; font-size: var(--dt-text-sm); }
 .auth__note:not(:empty) { margin-top: 0.5rem; }
@@ -216,9 +220,9 @@ main:focus { outline: none; }
 .faq details[open] summary svg { transform: rotate(180deg); }
 .faq details p { max-width: 40rem; color: var(--dt-ink-muted); }
 
-.upcoming { min-height: 45vh; }
-.upcoming h1 { max-width: 40rem; }
-.upcoming .btn { margin-top: 1rem; }
+.not-found { min-height: 45vh; }
+.not-found h1 { max-width: 40rem; }
+.not-found .btn { margin-top: 1rem; }
 
 /* Footer */
 .site-footer { background: var(--dt-footer); border-top: 1px solid var(--dt-footer-line); color: #dbe5f2; padding-block: 3rem 2rem; }

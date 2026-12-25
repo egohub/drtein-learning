@@ -1,0 +1,42 @@
+import { Link } from 'react-router';
+import { Award, Check, ChevronRight, Circle } from 'lucide-react';
+import { useI18n } from '@drtein/i18n';
+import { certificateNeeds } from '../services/certificateService.js';
+import { useDemo } from '../services/demoStore.js';
+import { findCourse } from '../services/studentService.js';
+import { PageHead } from './parts.jsx';
+
+const Need = ({ met, children }) => <li>{met ? <Check size={18} aria-hidden="true" /> : <Circle size={18} aria-hidden="true" />}{children}</li>;
+
+export default function CertificatesPage() {
+  const { t, pick, formatDate } = useI18n();
+  const certificates = useDemo((s) => s.certificates);
+  const enrolled = useDemo((s) => s.enrolled);
+  const done = useDemo((s) => s.done);
+  const attempts = useDemo((s) => s.attempts);
+  const waiting = Object.keys(enrolled).filter((id) => !certificates.some((c) => c.courseId === id));
+  return (
+    <>
+      <PageHead title={t('portal.nav.certificates')} lead={t('certificates.lead')} />
+      <ul className="link-list">
+        {certificates.map((c) => (
+          <li key={c.number}><Link to={`/learn/certificates/${c.number}`}><Award size={20} aria-hidden="true" /><span>{pick(findCourse(c.courseId).title)}<br /><small>{c.number} · {formatDate(c.completedAt)}</small></span><ChevronRight size={18} aria-hidden="true" /></Link></li>
+        ))}
+      </ul>
+      {waiting.map((id) => {
+        const { lessonsDone, exam, examPassed } = certificateNeeds(id, { done, attempts });
+        return (
+          <section key={id} className="box">
+            <h2>{pick(findCourse(id).title)}</h2>
+            {exam ? (
+              <ul className="needs">
+                <Need met={lessonsDone}><Link to={`/learn/course/${id}`}>{t('certificates.needLessons')}</Link></Need>
+                <Need met={examPassed}><Link to={`/learn/exams/${exam.id}`}>{t('certificates.needExam')}</Link></Need>
+              </ul>
+            ) : <p className="muted">{t('certificates.noExam')}</p>}
+          </section>
+        );
+      })}
+    </>
+  );
+}

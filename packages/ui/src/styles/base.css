@@ -27,6 +27,7 @@ p { text-wrap: pretty; }
   --bs-btn-color: var(--dt-heading); --bs-btn-border-color: var(--dt-line-strong);
   --bs-btn-hover-bg: var(--dt-selected); --bs-btn-hover-border-color: var(--dt-selected); --bs-btn-hover-color: var(--dt-on-selected);
   --bs-btn-active-bg: var(--dt-selected); --bs-btn-active-border-color: var(--dt-selected); --bs-btn-active-color: var(--dt-on-selected);
+  --bs-btn-disabled-color: var(--dt-ink-muted); --bs-btn-disabled-border-color: var(--dt-line);
 }
 .form-control { border-color: var(--dt-line-strong); border-radius: var(--dt-radius); padding: 0.6rem 0.9rem; font-size: 1rem; }
 .form-control:focus { border-color: var(--dt-accent); box-shadow: 0 0 0 3px rgb(11 122 117 / 20%); }

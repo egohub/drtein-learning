@@ -16,7 +16,8 @@ export function useForm({ initial, rules, send }) {
     value: values[name],
     error: errors[name],
     onChange: (event) => {
-      const { value } = event.target;
+      const { type, files } = event.target;
+      const value = type === 'file' ? files[0] ?? null : event.target.value;
       setValues((v) => ({ ...v, [name]: value }));
       // An error already on screen clears as soon as it's fixed. New ones wait for the submit.
       setErrors((e) => (e[name] ? { ...e, [name]: rules[name](value) } : e));
