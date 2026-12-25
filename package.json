@@ -6,8 +6,9 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "dev": "npm run dev -w @drtein/student",
-    "build": "npm run build -w @drtein/student",
+    "dev:admin": "npm run dev -w @drtein/admin",
+    "build": "npm run build -w @drtein/student && npm run build -w @drtein/admin && node scripts/assemble.mjs",
     "preview": "npm run preview -w @drtein/student",
-    "check:i18n": "node apps/student/scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs"
   }
 }

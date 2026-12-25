@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
-import { Award, BookOpen, CircleUserRound, ClipboardCheck, ClipboardList, CloudOff, GraduationCap, House, LogOut, Menu, ReceiptText, Settings } from 'lucide-react';
-import { Dialog, Logo, StatusMessage, ThemeToggle } from '@drtein/ui';
+import { Award, BookOpen, CircleUserRound, ClipboardCheck, ClipboardList, CloudOff, GraduationCap, House, Lock, LogOut, Menu, ReceiptText, Settings } from 'lucide-react';
+import { useDemo } from '@drtein/demo';
+import { Dialog, LanguageSwitcher, Logo, StatusMessage, ThemeToggle, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import LanguageSwitcher from '../components/LanguageSwitcher.jsx';
-import { useRequest } from '../hooks/useRequest.js';
-import { useDemo } from '../services/demoStore.js';
 import { endSession, loadPortal } from '../services/studentService.js';
 
 const PAGES = [
@@ -40,6 +38,7 @@ function PortalNav({ onNavigate }) {
 export default function PortalLayout() {
   const { t } = useI18n();
   const signedIn = useDemo((s) => s.session);
+  const suspended = useDemo((s) => s.suspended);
   const { pathname } = useLocation();
   const { status, retry } = useRequest(loadPortal);
   const [open, setOpen] = useState(false);
@@ -62,7 +61,7 @@ export default function PortalLayout() {
       <main id="main" tabIndex={-1} className="portal__main">
         {status === 'loading' && <div className="portal__loading" role="status" aria-label={t('portal.loading')}><span /><span /><span /></div>}
         {status === 'error' && <StatusMessage role="alert" icon={CloudOff} title={t('portal.errorTitle')} body={t('courses.errorBody')} actionLabel={t('common.retry')} onAction={retry} />}
-        {status === 'ready' && <Outlet />}
+        {status === 'ready' && (suspended ? <StatusMessage icon={Lock} title={t('portal.suspended')} body={t('portal.suspendedBody')} /> : <Outlet />)}
       </main>
       <nav className="portal__tabs" aria-label={t('portal.quickMenu')}>
         {PAGES.filter((p) => p.tab).map(({ page, icon: Icon }) => (

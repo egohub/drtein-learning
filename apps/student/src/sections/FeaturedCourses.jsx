@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
+import { useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { CourseGrid, CourseRequestState } from '../components/CourseGrid.jsx';
-import { useRequest } from '../hooks/useRequest.js';
 import { listCourses } from '../services/courseService.js';
 
 /** The full modules. The free overviews are one step away, on the courses page. */

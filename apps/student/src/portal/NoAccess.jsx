@@ -1,7 +1,6 @@
 import { Lock } from 'lucide-react';
+import { Empty, usePageTitle } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { usePageTitle } from '../hooks/usePageTitle.js';
-import { Empty } from './parts.jsx';
 
 /** Shown in place of a course the student hasn't got. The backend has to refuse it as well. */
 export default function NoAccess({ course }) {

@@ -1,5 +1,5 @@
+import { usePageTitle } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { usePageTitle } from '../hooks/usePageTitle.js';
 import { useReveal } from '../hooks/useReveal.js';
 import Hero from '../sections/Hero.jsx';
 import FeaturedCourses from '../sections/FeaturedCourses.jsx';

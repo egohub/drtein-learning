@@ -1,17 +1,18 @@
 import { Link } from 'react-router';
 import { ChevronLeft } from 'lucide-react';
-import { useI18n } from '@drtein/i18n';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 
-/** Heading of every portal page. `back` is { to, label }. */
-export function PageHead({ title, lead, back }) {
-  const { t } = useI18n();
-  usePageTitle(t('meta.title'), title);
+/** Heading of every signed-in page. `back` is { to, label }. `children` are the page's main actions. */
+export function PageHead({ title, lead, back, children }) {
+  usePageTitle(title, title);
   return (
     <div className="page-head">
-      {back && <Link to={back.to} className="back-link"><ChevronLeft size={18} aria-hidden="true" />{back.label}</Link>}
-      <h1>{title}</h1>
-      {lead && <p>{lead}</p>}
+      <div>
+        {back && <Link to={back.to} className="back-link"><ChevronLeft size={18} aria-hidden="true" />{back.label}</Link>}
+        <h1>{title}</h1>
+        {lead && <p>{lead}</p>}
+      </div>
+      {children}
     </div>
   );
 }

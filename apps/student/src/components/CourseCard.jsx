@@ -17,7 +17,7 @@ export default function CourseCard({ course, headingLevel: Heading = 'h3' }) {
           <Link to={`/courses/${course.slug}`}>{pick(course.title)}</Link>
         </Heading>
         <p className="course-card__summary">{pick(course.summary)}</p>
-        {course.lessons && <p className="course-card__meta">{t('courses.lessons', { count: course.lessons })}</p>}
+        {course.lessons > 0 && <p className="course-card__meta">{t('courses.lessons', { count: course.lessons })}</p>}
         <div className="course-card__foot">
           <strong>{price}</strong>
           <span>{access}</span>

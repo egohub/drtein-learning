@@ -47,7 +47,7 @@
     "ctaPurchase": "Buy this course"
   },
   "featured": {"title": "Course modules", "lead": "Buy one module at a time and keep it for life.", "all": "See all courses", "free": "Free courses"},
-  "course": {"open": "Open the course", "startFree": "Start for free", "howToPay": "See how to pay", "back": "All courses", "buyLabel": "Price and access", "taughtBy": "Taught by", "soonNote": "This course opens soon. You can't buy it yet.", "curriculumPending": "The lesson list will appear when the course opens.", "related": "More in {specialty}", "points": {"purchase": ["Pay once, watch for life", "Pay by KBZPay, WavePay or bank transfer", "The course opens once we confirm your receipt"], "free": ["Watch with any account", "No payment needed"], "subscription": ["Watch while your subscription is active", "Your progress stays if it ends"]}},
+  "course": {"objectives": "What you'll learn", "start": "Start the course", "open": "Open the course", "startFree": "Start for free", "howToPay": "See how to pay", "back": "All courses", "buyLabel": "Price and access", "taughtBy": "Taught by", "soonNote": "This course opens soon. You can't buy it yet.", "curriculumPending": "The lesson list will appear when the course opens.", "related": "More in {specialty}", "points": {"purchase": ["Pay once, watch for life", "Pay by KBZPay, WavePay or bank transfer", "The course opens once we confirm your receipt"], "free": ["Watch with any account", "No payment needed"], "subscription": ["Watch while your subscription is active", "Your progress stays if it ends"]}},
   "instructors": {"lead": "Who teaches the courses, and what they teach.", "bioPending": "Biography, degrees and photo still to be added.", "teaches": "Courses taught"},
   "auth": {
     "google": "Continue with Google",
@@ -66,7 +66,7 @@
     "login": {"demo": "Enter as the sample student", "demoNote": "Try the student portal without typing anything.", "title": "Log in", "lead": "Pick up the lesson where you stopped.", "forgot": "Forgot your password?", "noAccount": "No account yet?"},
     "register": {"title": "Create an account", "lead": "Any account can watch the free courses.", "haveAccount": "Already have an account?", "doneBody": "We'll send a confirmation link to {email}. Your account opens when you click it.", "existing": "If this email already has an account, we'll send a login link instead of opening a second one."},
     "forgot": {"title": "Reset your password", "lead": "Enter the email you registered with and we'll send a link to choose a new password.", "send": "Send the link", "doneBody": "If {email} has an account, a link to choose a new password will arrive there.", "back": "Back to log in"},
-    "errors": {"receiptMissing": "Choose a photo of the receipt.", "receiptType": "Choose an image file.", "receiptSize": "That image is too large. Choose one under 5 MB.", "referenceMissing": "Enter the transaction number.", "referenceUsed": "Another order already uses that transaction number.", "orderNotAllowed": "This order can't go ahead. Check your list of orders.", "numberMissing": "Enter the certificate number.", "certificateUnknown": "No certificate has that number. Check it and try again.", "nameMissing": "Enter your name.", "emailMissing": "Enter your email.", "emailInvalid": "That email doesn't look right. Example: name@example.com", "passwordMissing": "Enter your password.", "passwordShort": "Use at least 8 characters.", "credentials": "The email or password is wrong. Check them, or reset your password.", "network": "We couldn't connect. Check your internet connection and try again."}
+    "errors": {"couponUnknown": "That coupon can't be used for this course.", "couponExpired": "That coupon has expired.", "couponUsedUp": "That coupon has been used up.", "certificateRevoked": "This certificate was cancelled.", "receiptMissing": "Choose a photo of the receipt.", "receiptType": "Choose an image file.", "receiptSize": "That image is too large. Choose one under 5 MB.", "referenceMissing": "Enter the transaction number.", "referenceUsed": "Another order already uses that transaction number.", "orderNotAllowed": "This order can't go ahead. Check your list of orders.", "numberMissing": "Enter the certificate number.", "certificateUnknown": "No certificate has that number. Check it and try again.", "nameMissing": "Enter your name.", "emailMissing": "Enter your email.", "emailInvalid": "That email doesn't look right. Example: name@example.com", "passwordMissing": "Enter your password.", "passwordShort": "Use at least 8 characters.", "credentials": "The email or password is wrong. Check them, or reset your password.", "network": "We couldn't connect. Check your internet connection and try again."}
   },
   "lesson": {
     "title": "Pick up where you stopped",
@@ -118,6 +118,8 @@
   "photos": { "group": "Three young doctors studying together at a laptop in a library", "phone": "A young doctor watching a lesson on her phone during a break", "lungs": "Two young doctors discussing a model of the lungs" },
   "footer": { "photoNote": "Photos on this page are AI-generated and don't show real doctors.", "tagline": "Online medical courses for doctors and health professionals in Myanmar.", "learn": "Learn", "account": "Account", "instructors": "Instructors", "disclaimer": "For education only. Not medical advice for individual patients." },
   "portal": {
+    "suspended": "This account is suspended",
+    "suspendedBody": "Contact DrTein Learning to have it opened again.",
     "menu": "Portal menu",
     "quickMenu": "Quick menu",
     "more": "More",
@@ -129,6 +131,7 @@
     "tabs": {"dashboard": "Dashboard", "my-courses": "Courses", "exams": "Exams", "certificates": "Certificates"}
   },
   "dashboard": {
+    "planUntil": "Active until {date}.",
     "hello": "Hello, {name}",
     "start": "Start the lesson",
     "lessonsDone": "Lessons completed",
@@ -218,6 +221,8 @@
     "equations": "Equations"
   },
   "certificates": {
+    "revoked": "Cancelled",
+    "revokedNote": "This certificate was cancelled. Contact DrTein Learning if you have questions.",
     "lead": "Finish every lesson and pass the exam, and your certificate is made for you.",
     "needLessons": "Finish every lesson",
     "needExam": "Pass the exam",
@@ -238,6 +243,12 @@
     "sample": "This sample can only check certificates made in this browser."
   },
   "orders": {
+    "coupon": "Coupon code",
+    "couponHint": "Only if you have one.",
+    "accountName": "Account name",
+    "accountNumber": "Account number",
+    "openAdmin": "Check it in the admin app",
+    "reasons": {"unclear": "The photo isn't clear. Please send a new one.", "amount": "The amount transferred doesn't match.", "reference": "The transaction number doesn't match.", "missing": "We can't find this transfer in our account."},
     "lead": "What you've bought and where each payment stands.",
     "empty": "No orders yet",
     "newTitle": "Order a course",
@@ -250,15 +261,13 @@
     "reference": "Transaction number",
     "referenceHint": "Type anything you like for this sample.",
     "receipt": "Photo of the receipt",
-    "receiptHint": "An image up to {size} MB. This sample doesn't send it anywhere.",
+    "receiptHint": "An image up to {size} MB. In this sample it stays in this browser.",
     "preview": "The receipt you chose",
     "send": "Send the receipt",
     "history": "Order history",
-    "adminNote": "Sample only: make the staff decision yourself.",
-    "approve": "Approve",
-    "reject": "Reject",
+    "adminNote": "Sample only: open the admin dashboard and approve this receipt as a member of staff.",
     "status": {"awaiting": "Waiting for payment", "checking": "Being checked", "approved": "Approved", "rejected": "Rejected"},
-    "message": {"awaiting": "Make the transfer, then send the receipt below.", "checking": "Our staff are checking your receipt. The course opens as soon as it's approved.", "approved": "Your payment is confirmed and the course is open.", "rejected": "We couldn't approve the receipt. Sample reason: the photo isn't clear. Please send a new one."}
+    "message": {"awaiting": "Make the transfer, then send the receipt below.", "checking": "Our staff are checking your receipt. The course opens as soon as it's approved.", "approved": "Your payment is confirmed and the course is open.", "rejected": "We couldn't approve the receipt."}
   },
   "profile": {
     "emailHint": "A sample address. Changing it comes with the real account system.",

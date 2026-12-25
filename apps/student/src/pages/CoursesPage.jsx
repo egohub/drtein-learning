@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { SearchX } from 'lucide-react';
-import { SegmentedControl, StatusMessage } from '@drtein/ui';
+import { SegmentedControl, StatusMessage, usePageTitle, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { CourseGrid, CourseRequestState } from '../components/CourseGrid.jsx';
-import { usePageTitle } from '../hooks/usePageTitle.js';
-import { useRequest } from '../hooks/useRequest.js';
 import { listCourses } from '../services/courseService.js';
 
 const PRICES = ['all', 'free', 'paid'];

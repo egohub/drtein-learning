@@ -1,0 +1,555 @@
+{
+  "sampleNotice": "This is a sample admin app. Your changes stay in this browser.",
+  "common": {
+    "toDark": "Switch to black",
+    "toLight": "Switch to white",
+    "close": "Close",
+    "retry": "Try again",
+    "language": "Language",
+    "skip": "Skip to main content",
+    "loading": "Loading",
+    "loadFailed": "This page didn't load",
+    "loadFailedBody": "Check your connection and try again.",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteTitle": "Delete {name}?",
+    "deleteBody": "You can't undo this.",
+    "optional": "optional",
+    "choose": "Choose one",
+    "search": "Search",
+    "all": "All",
+    "none": "None yet",
+    "found": "{count} shown",
+    "showMore": "Show more",
+    "noMatch": "Nothing matches",
+    "clear": "Clear the search",
+    "lang": {
+      "my": "Burmese",
+      "en": "English"
+    }
+  },
+  "layout": {
+    "admin": "Admin",
+    "menu": "Admin menu",
+    "quickMenu": "Quick menu",
+    "more": "More",
+    "studentSite": "Open the student site",
+    "logout": "Log out",
+    "noAccess": "You can't open this page",
+    "noAccessBody": "The {role} role doesn't include it. Ask the owner if you need it."
+  },
+  "groups": {
+    "sales": "Sales",
+    "teaching": "Teaching",
+    "exams": "Exams",
+    "people": "Students",
+    "manage": "Management"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "payments": "Payments to check",
+    "orders": "Orders",
+    "subscriptions": "Subscriptions",
+    "coupons": "Coupons",
+    "courses": "Courses",
+    "lessons": "Sections and lessons",
+    "ebooks": "eBooks",
+    "categories": "Categories",
+    "instructors": "Instructors",
+    "questions": "Question bank",
+    "exams": "Exams",
+    "students": "Students",
+    "certificates": "Certificates",
+    "reports": "Reports",
+    "log": "Activity log",
+    "staff": "Staff and permissions",
+    "settings": "Settings"
+  },
+  "tabs": {
+    "dashboard": "Dashboard",
+    "payments": "Payments",
+    "courses": "Courses",
+    "students": "Students",
+    "questions": "Questions",
+    "certificates": "Certificates",
+    "orders": "Orders",
+    "lessons": "Lessons",
+    "reports": "Reports"
+  },
+  "leads": {
+    "payments": "Receipts that students have sent. The longest wait comes first.",
+    "orders": "Every order and where its payment stands.",
+    "subscriptions": "Monthly and yearly prices, and who is subscribed.",
+    "coupons": "Discount codes that students can enter when they order.",
+    "courses": "Changes here show on the student site straight away.",
+    "lessons": "Put the lessons in teaching order.",
+    "ebooks": "Reading material and the course it comes with.",
+    "categories": "How courses and questions are grouped.",
+    "instructors": "Shown on the instructors page of the student site.",
+    "questions": "Exams draw their questions at random from here.",
+    "exams": "Set the number of questions, the time and the passing score.",
+    "students": "The one marked “this browser” is whoever is trying the sample here. The others are made up.",
+    "certificates": "Checking a cancelled certificate says that it was cancelled.",
+    "reports": "Only approved payments count as income.",
+    "log": "Who changed what, and when.",
+    "staff": "Decide what each member of staff can do."
+  },
+  "add": {
+    "courses": "New course",
+    "lessons": "Add a lesson",
+    "sections": "Add a section",
+    "ebooks": "New eBook",
+    "categories": "New category",
+    "topics": "New topic",
+    "instructors": "New instructor",
+    "questions": "New question",
+    "exams": "New exam",
+    "coupons": "New coupon",
+    "staff": "New staff member"
+  },
+  "empty": {
+    "orders": "No orders yet",
+    "coupons": "No coupons yet",
+    "courses": "No courses yet",
+    "ebooks": "No eBooks yet",
+    "instructors": "No instructors yet",
+    "questions": "No questions yet",
+    "exams": "No exams yet",
+    "students": "No students yet",
+    "certificates": "No certificates yet",
+    "staff": "No staff yet"
+  },
+  "columns": {
+    "order": "Order",
+    "student": "Student",
+    "course": "Course",
+    "method": "Method",
+    "date": "Date",
+    "amount": "Amount",
+    "status": "Status",
+    "coupon": "Coupon",
+    "reference": "Transaction number",
+    "reason": "Reason for rejecting",
+    "title": "Title",
+    "category": "Category",
+    "lessons": "Lessons",
+    "price": "Price",
+    "plan": "Plan",
+    "ends": "Ends",
+    "actions": "Actions",
+    "code": "Code",
+    "discount": "Discount",
+    "used": "Used",
+    "expires": "Expires",
+    "name": "Name",
+    "degrees": "Degrees",
+    "bio": "Biography",
+    "courses": "Courses",
+    "question": "Question",
+    "topic": "Topic",
+    "type": "Type",
+    "questions": "Questions",
+    "attempts": "Attempts",
+    "passRate": "Pass rate",
+    "joined": "Joined",
+    "email": "Email",
+    "number": "Number",
+    "role": "Role",
+    "month": "Month",
+    "income": "Income",
+    "sales": "Sales",
+    "approved": "Approved on"
+  },
+  "filters": {
+    "status": "Status",
+    "method": "Method",
+    "category": "Category",
+    "topic": "Topic",
+    "type": "Type",
+    "course": "Course"
+  },
+  "status": {
+    "available": "Open",
+    "soon": "Coming soon",
+    "draft": "Draft",
+    "active": "Active",
+    "retired": "Retired",
+    "suspended": "Suspended",
+    "awaiting": "Waiting for payment",
+    "checking": "To check",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "expired": "Expired",
+    "off": "Off",
+    "valid": "Valid",
+    "cancelled": "Cancelled"
+  },
+  "methods": {
+    "kbzpay": "KBZPay",
+    "wavepay": "WavePay",
+    "bank": "Bank transfer"
+  },
+  "plans": {
+    "monthly": "Monthly",
+    "yearly": "Yearly"
+  },
+  "access": {
+    "purchase": "Buy once, keep for life",
+    "free": "Free",
+    "subscription": "Subscription only"
+  },
+  "types": {
+    "single": "One answer",
+    "multiple": "Several answers",
+    "boolean": "True or false",
+    "short": "Short answer"
+  },
+  "truth": {
+    "true": "True",
+    "false": "False"
+  },
+  "kinds": {
+    "percent": "Percentage",
+    "fixed": "Fixed amount"
+  },
+  "onOff": {
+    "yes": "On",
+    "no": "Off"
+  },
+  "curves": {
+    "ecg": "ECG",
+    "arterial": "Arterial pressure",
+    "flowVolume": "Flow-volume loop",
+    "spirogram": "Spirogram",
+    "titration": "Titration curve",
+    "autoregulation": "Autoregulation curve"
+  },
+  "reasons": {
+    "unclear": "The photo isn't clear",
+    "amount": "The amount doesn't match",
+    "reference": "The transaction number doesn't match",
+    "missing": "The transfer isn't in our account"
+  },
+  "roles": {
+    "owner": "Owner",
+    "editor": "Content editor",
+    "finance": "Finance",
+    "support": "Student support"
+  },
+  "roleNotes": {
+    "owner": "can do everything",
+    "editor": "courses, questions and exams",
+    "finance": "payments and reports",
+    "support": "students and certificates"
+  },
+  "permissions": {
+    "payments": "Payments, subscriptions, coupons",
+    "content": "Courses, questions, exams",
+    "students": "Students and certificates",
+    "reports": "Reports and activity log",
+    "settings": "Staff and settings"
+  },
+  "people": {
+    "live": "{name} (this browser)",
+    "sample": "Sample Student"
+  },
+  "login": {
+    "title": "Open the admin app",
+    "lead": "Try it as a member of staff. Each role sees a different menu.",
+    "choose": "Who do you want to be?",
+    "enter": "Enter",
+    "note": "The sample needs no password. The real one will open only with a staff account."
+  },
+  "dashboard": {
+    "hello": "Hello, {name}",
+    "all": "See all",
+    "income": "Income this month",
+    "newStudents": "New students",
+    "students": "All students",
+    "passRate": "Exam pass rate"
+  },
+  "payments": {
+    "waiting": "Payments to check: {count}",
+    "none": "Nothing left to check"
+  },
+  "order": {
+    "title": "Order {id}",
+    "decide": "Decide",
+    "checks": [
+      "Look for the money in your own account.",
+      "Check that the amount and transaction number match."
+    ],
+    "approve": "Approve and open the course",
+    "reject": "Reject",
+    "confirmReject": "Reject this receipt",
+    "reason": "Reason",
+    "reasonHint": "The student sees this and can send a new receipt.",
+    "receipt": "Receipt",
+    "receiptAlt": "Receipt for order {id}",
+    "noImage": "This sample order has no photo.",
+    "noReceipt": "No receipt sent yet.",
+    "sameReference": "Another order uses the same transaction number:",
+    "history": "Order history",
+    "next": "Check the next one"
+  },
+  "subscriptions": {
+    "prices": "Prices (MMK)",
+    "undecided": "No prices yet. They appear on the student site once you save them.",
+    "people": "Subscribers",
+    "empty": "No subscribers yet. You can add a subscription from a student's page.",
+    "emptyShort": "No subscribers yet.",
+    "add": {
+      "monthly": "Add a month",
+      "yearly": "Add a year",
+      "monthlyFor": "Add a month for {name}",
+      "yearlyFor": "Add a year for {name}"
+    },
+    "end": "End it",
+    "endTitle": "End the subscription of {name}?",
+    "endBody": "Courses opened by the subscription close at once. Courses the student bought stay open."
+  },
+  "coupons": {
+    "allCourses": "Every course on sale",
+    "never": "Never",
+    "usedOf": "{used} of {max}"
+  },
+  "courses": {
+    "toLessons": "Edit this course's lessons"
+  },
+  "lessons": {
+    "empty": "This course has no sections yet. Add the first one below.",
+    "up": "Move {name} up",
+    "down": "Move {name} down",
+    "edit": "Edit {name}",
+    "locked": {
+      "sections": "Delete the lessons in this section before the section itself.",
+      "lessons": "An open course needs at least one lesson."
+    }
+  },
+  "categories": {
+    "courses": "Course categories",
+    "topics": "Question topics",
+    "used": "used {count} times"
+  },
+  "instructors": {
+    "missing": "Missing",
+    "written": "Written"
+  },
+  "questions": {
+    "options": "Answer options",
+    "optionsHint": {
+      "single": "Mark the one right answer.",
+      "multiple": "Mark every right answer."
+    },
+    "right": "Right answer",
+    "optionNumber": "option {number}",
+    "optionIn": {
+      "my": "Option {number} (Burmese)",
+      "en": "Option {number} (English)"
+    },
+    "addOption": "Add an option",
+    "removeOption": "Remove option {number}"
+  },
+  "exams": {
+    "drawn": "{count} of {total}",
+    "bank": "Choose the questions",
+    "chosen": "{count} chosen."
+  },
+  "students": {
+    "since": "since {date}",
+    "suspend": "Suspend",
+    "suspendTitle": "Suspend {name}?",
+    "suspendBody": "The student can't open any lessons until you reopen the account. Nothing is lost.",
+    "reopen": "Reopen the account",
+    "isSuspended": "This account is suspended.",
+    "lessons": "{done} of {total} lessons done",
+    "remove": "Remove",
+    "removeTitle": "Remove {course} from {name}?",
+    "removeBody": "If the student bought this course, they lose their lifetime access.",
+    "give": "Open a course",
+    "giveButton": "Open it",
+    "planUntil": "{plan}, until {date}",
+    "noPlan": "No subscription.",
+    "results": "Exam results",
+    "noResults": "No exams taken yet."
+  },
+  "certificates": {
+    "cancel": "Cancel it",
+    "cancelTitle": "Cancel certificate {number}?",
+    "cancelBody": "Anyone who checks it will see that it was cancelled.",
+    "restore": "Restore",
+    "restoreTitle": "Restore certificate {number}?",
+    "restoreBody": "The certificate becomes valid again."
+  },
+  "reports": {
+    "period": "Period",
+    "months": "{count} months",
+    "income": "Total income",
+    "monthly": "Income by month",
+    "thousands": "Thousands of MMK",
+    "asTable": "Show as a table",
+    "download": "Download sales (CSV)",
+    "nothing": "Nothing in this period.",
+    "byMethod": "By payment method",
+    "byCourse": "By course",
+    "completion": "Lessons completed (to date)",
+    "students": "{count} students",
+    "hardest": "Questions most often missed",
+    "asked": "answered {count} times"
+  },
+  "log": {
+    "empty": "Nothing has been changed yet.",
+    "added": "Added {target}",
+    "changed": "Changed {target}",
+    "deleted": "Deleted {target}",
+    "plansChanged": "Changed the subscription prices",
+    "accountsChanged": "Changed the payment accounts",
+    "approved": "Approved order {target}",
+    "rejected": "Rejected order {target}",
+    "suspended": "Suspended {target}",
+    "reopened": "Reopened the account of {target}",
+    "accessGiven": "Opened a course: {target}",
+    "accessRemoved": "Removed a course: {target}",
+    "subscriptionExtended": "Extended the subscription of {target}",
+    "subscriptionEnded": "Ended the subscription of {target}",
+    "certificateCancelled": "Cancelled certificate {target}",
+    "certificateRestored": "Restored certificate {target}",
+    "staffAdded": "Added staff member {target}",
+    "staffChanged": "Changed staff member {target}",
+    "permissionsChanged": "Changed the permissions"
+  },
+  "staff": {
+    "permissions": "What each role can do",
+    "permissionsNote": "Each tick is saved at once. The owner can always do everything.",
+    "inviteNote": "The sample adds the person to the list but doesn't send an invitation."
+  },
+  "settings": {
+    "accounts": "Accounts that receive payments",
+    "accountsNote": "Students see these when they order. This is a sample, so don't enter a real account number.",
+    "theme": "Colours",
+    "light": "White",
+    "dark": "Black",
+    "reset": "Start the sample again",
+    "resetNote": "Undoes every change in both the admin app and the student site.",
+    "resetButton": "Start again",
+    "resetTitle": "Reset all the sample data?",
+    "resetBody": "Your changes, orders and results will be gone."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "It may have been deleted, or the link is wrong."
+  },
+  "done": {
+    "saved": "Saved",
+    "deleted": "Deleted",
+    "approved": "Approved, and the course is open",
+    "rejected": "Rejected",
+    "suspended": "Account suspended",
+    "reopened": "Account reopened",
+    "accessGiven": "Course opened",
+    "extended": "Subscription extended",
+    "ended": "Subscription ended",
+    "reset": "Sample data reset"
+  },
+  "fields": {
+    "title": "Title",
+    "summary": "Description",
+    "objectives": "Learning objectives",
+    "category": "Category",
+    "instructorId": "Instructor",
+    "access": "How students get it",
+    "price": "Price (MMK)",
+    "slug": "Link name",
+    "status": "Status",
+    "curve": "Picture on the card",
+    "length": "Video length",
+    "videoId": "Video ID",
+    "courseId": "Course",
+    "body": "Text",
+    "name": "Name",
+    "degrees": "Degrees",
+    "bio": "Biography",
+    "type": "Type of question",
+    "topic": "Topic",
+    "stem": "Question",
+    "truth": "Right answer",
+    "accepted": "Accepted answers",
+    "explanation": "Explanation",
+    "count": "Questions per attempt",
+    "minutes": "Time (minutes)",
+    "passPercent": "Passing score (%)",
+    "maxAttempts": "Attempts allowed",
+    "code": "Coupon code",
+    "kind": "Kind of discount",
+    "percent": "Percentage off",
+    "fixed": "Amount off (MMK)",
+    "expiresAt": "Last day",
+    "maxUses": "Most times it can be used",
+    "active": "On or off",
+    "monthly": "One month",
+    "yearly": "One year",
+    "email": "Email",
+    "role": "Role",
+    "kbzpayName": "KBZPay account name",
+    "kbzpayNumber": "KBZPay number",
+    "wavepayName": "WavePay account name",
+    "wavepayNumber": "WavePay number",
+    "bankName": "Bank and account name",
+    "bankNumber": "Bank account number"
+  },
+  "hints": {
+    "yearly": "Must cost less than twelve months.",
+    "code": "3 to 20 letters and numbers, such as WELCOME10.",
+    "objectives": "One on each line.",
+    "slug": "Used in the address, such as cardiac-physiology.",
+    "courseStatus": "Students can't see a draft. An open course needs at least one lesson.",
+    "length": "Minutes and seconds, such as 12:30.",
+    "videoId": "Fill this in once a video service is chosen.",
+    "body": "Leave an empty line between paragraphs.",
+    "bodyWithTables": "This eBook already has tables. Text you write here is added to them.",
+    "degrees": "Such as MBBS.",
+    "accepted": "One on each line. Capitals and Burmese or English digits don't matter.",
+    "questionStatus": "A retired question isn't asked again. Past results keep it.",
+    "count": "Drawn at random from the questions you choose."
+  },
+  "errors": {
+    "required": "Fill this in.",
+    "range": "Enter a number from {min} to {max}.",
+    "yearlyTooHigh": "It must be less than twelve times the monthly price.",
+    "codeFormat": "Use 3 to 20 letters and numbers.",
+    "discountTooHigh": "It must be less than the price of the course.",
+    "slugFormat": "Use letters, numbers and single hyphens.",
+    "clock": "Enter minutes and seconds, such as 12:30.",
+    "noRightAnswer": "Mark the right answer.",
+    "bankTooSmall": "Choose at least as many questions as each attempt asks.",
+    "emailFormat": "This doesn't look like an email address.",
+    "network": "It wasn't saved. Check your connection and try again.",
+    "noPermission": "Your role can't do this.",
+    "slugTaken": "Another course uses this link name.",
+    "codeTaken": "This code already exists.",
+    "courseNeedsLesson": "Add a lesson before you open this course. For now, save it as a draft.",
+    "examExists": "This course already has an open exam.",
+    "inUse": "This is in use, so it can't be deleted.",
+    "alreadyDecided": "This order has already been decided.",
+    "referenceUsed": "An order with this transaction number is already approved, so this one can't be.",
+    "alreadyOwned": "The student already has this course.",
+    "emailTaken": "Another member of staff has this email.",
+    "lastOwner": "There must be at least one active owner."
+  },
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ]
+}

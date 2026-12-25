@@ -1,14 +1,14 @@
 import { Link } from 'react-router';
 import { BookOpen, ChevronRight } from 'lucide-react';
+import { hasAccess, useDemo } from '@drtein/demo';
+import { Empty, PageHead } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { useDemo } from '../services/demoStore.js';
 import { getEbooks } from '../services/studentService.js';
-import { Empty, PageHead } from './parts.jsx';
 
 export default function EbooksPage() {
   const { t, pick } = useI18n();
-  const enrolled = useDemo((s) => s.enrolled);
-  const mine = getEbooks().filter((b) => enrolled[b.courseId]);
+  const state = useDemo((s) => s);
+  const mine = getEbooks().filter((b) => hasAccess(state, b.courseId));
   return (
     <>
       <PageHead title={t('portal.nav.ebooks')} lead={t('ebooks.lead')} />

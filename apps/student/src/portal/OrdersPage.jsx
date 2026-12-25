@@ -1,9 +1,9 @@
 import { Link } from 'react-router';
 import { ReceiptText } from 'lucide-react';
+import { useDemo } from '@drtein/demo';
+import { Empty, PageHead, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { useDemo } from '../services/demoStore.js';
 import { findCourse } from '../services/studentService.js';
-import { Empty, PageHead, Tag } from './parts.jsx';
 
 export const STATUS_TONES = { awaiting: 'wait', checking: 'wait', approved: 'good', rejected: 'bad' };
 

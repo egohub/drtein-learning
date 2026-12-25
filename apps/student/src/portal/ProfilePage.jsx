@@ -1,11 +1,10 @@
+import { useDemo } from '@drtein/demo';
+import { PageHead, useForm } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { FormFailure } from '../components/AuthPage.jsx';
 import Field from '../components/Field.jsx';
-import { useForm } from '../hooks/useForm.js';
-import { useDemo } from '../services/demoStore.js';
 import { saveName } from '../services/studentService.js';
 import { checkName } from '../services/validation.js';
-import { PageHead } from './parts.jsx';
 
 const SAMPLE_EMAIL = 'sample.student@example.com';
 

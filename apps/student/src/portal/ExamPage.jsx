@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Clock } from 'lucide-react';
-import { Dialog } from '@drtein/ui';
+import { hasAccess, useDemo } from '@drtein/demo';
+import { Dialog, PageHead } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
-import { useDemo } from '../services/demoStore.js';
 import { attemptsLeft, findExam, isAnswered, questionsOf, saveAnswer, startExam, submitExam } from '../services/examService.js';
 import { findCourse } from '../services/studentService.js';
 import NoAccess from './NoAccess.jsx';
-import { PageHead } from './parts.jsx';
 import QuestionInput from './QuestionInput.jsx';
 
 function Intro({ exam }) {
@@ -116,7 +115,7 @@ function Running({ exam, attempt }) {
 export default function ExamPage() {
   const exam = findExam(useParams().id);
   const running = useDemo((s) => s.exam);
-  const owned = useDemo((s) => Boolean(exam && s.enrolled[exam.courseId]));
+  const owned = useDemo((s) => Boolean(exam && hasAccess(s, exam.courseId)));
   if (!exam) return <NotFoundPage />;
   if (!owned) return <NoAccess course={findCourse(exam.courseId)} />;
   return running?.examId === exam.id ? <Running exam={exam} attempt={running} /> : <Intro exam={exam} />;

@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { useCatalog, useDemo } from '@drtein/demo';
+import { PageHead, Tag, useForm } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { FormFailure } from '../components/AuthPage.jsx';
 import Field from '../components/Field.jsx';
-import { useForm } from '../hooks/useForm.js';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
-import { useDemo } from '../services/demoStore.js';
-import { RECEIPT_MAX_MB, decideOrder, submitReceipt } from '../services/orderService.js';
+import { RECEIPT_MAX_MB, submitReceipt } from '../services/orderService.js';
 import { findCourse } from '../services/studentService.js';
 import { required } from '../services/validation.js';
 import { STATUS_TONES } from './OrdersPage.jsx';
-import { PageHead, Tag } from './parts.jsx';
 
 const checkReceipt = (file) => {
   if (!file) return 'receiptMissing';
@@ -35,7 +34,7 @@ function ReceiptForm({ order }) {
   const { values, field, status, failure, formProps } = useForm({
     initial: { reference: '', receipt: null },
     rules,
-    send: ({ reference, receipt }) => submitReceipt(order.id, { reference, fileName: receipt.name }),
+    send: ({ reference, receipt }) => submitReceipt(order.id, { reference, file: receipt }),
   });
   const { value, ...receipt } = field('receipt');
   return (
@@ -53,6 +52,7 @@ export default function OrderPage() {
   const { t, pick, formatPrice, formatDate } = useI18n();
   const { id } = useParams();
   const order = useDemo((s) => s.orders.find((o) => o.id === id));
+  const account = useCatalog((c) => c.accounts[order?.method]);
   if (!order) return <NotFoundPage />;
   const course = findCourse(order.courseId);
   const canSend = order.status === 'awaiting' || order.status === 'rejected';
@@ -62,9 +62,10 @@ export default function OrderPage() {
       <PageHead title={t('orders.title', { id })} back={{ to: '/learn/orders', label: t('portal.nav.orders') }} />
       <div className="box">
         <Tag tone={STATUS_TONES[order.status]}>{t(`orders.status.${order.status}`)}</Tag>
-        <p className="order-message" role="status">{t(`orders.message.${order.status}`)}</p>
+        <p className="order-message" role="status">{t(`orders.message.${order.status}`)}{order.status === 'rejected' && ` ${t(`orders.reasons.${order.reason ?? 'unclear'}`)}`}</p>
         <dl className="order-sum">
           <div><dt>{pick(course.title)}</dt><dd>{formatPrice(order.amount)}</dd></div>
+          {order.coupon && <div><dt>{t('orders.coupon')}</dt><dd>{order.coupon}</dd></div>}
           <div><dt>{t('orders.method')}</dt><dd>{t(`payment.${order.method}`)}</dd></div>
           {order.reference && <div><dt>{t('orders.reference')}</dt><dd>{order.reference}</dd></div>}
           {order.fileName && <div><dt>{t('orders.receipt')}</dt><dd>{order.fileName}</dd></div>}
@@ -77,7 +78,13 @@ export default function OrderPage() {
           <section className="box">
             <h2>{t(`payment.steps.${order.method}.title`)}</h2>
             <p>{t(`payment.steps.${order.method}.body`)}</p>
-            <p className="notice">{t('orders.noAccount')}</p>
+            {account?.number && (
+              <dl className="order-sum">
+                <div><dt>{t('orders.accountName')}</dt><dd>{account.name}</dd></div>
+                <div><dt>{t('orders.accountNumber')}</dt><dd>{account.number}</dd></div>
+              </dl>
+            )}
+            <p className="notice">{account?.number ? t('orders.noMoney') : t('orders.noAccount')}</p>
           </section>
           <section className="box">
             <h2>{t('payment.steps.receipt.title')}</h2>
@@ -90,8 +97,7 @@ export default function OrderPage() {
         <section className="notice admin-stand-in">
           <p>{t('orders.adminNote')}</p>
           <div>
-            <button type="button" className="btn btn-primary" onClick={() => decideOrder(id, true)}>{t('orders.approve')}</button>
-            <button type="button" className="btn btn-outline-primary" onClick={() => decideOrder(id, false)}>{t('orders.reject')}</button>
+            <a className="btn btn-primary" href={`${import.meta.env.BASE_URL}admin/orders/${id}`} target="_blank" rel="noopener">{t('orders.openAdmin')}</a>
           </div>
         </section>
       )}

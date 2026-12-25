@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
+import { usePageTitle } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { usePageTitle } from '../hooks/usePageTitle.js';
 
 export default function NotFoundPage() {
   const { t } = useI18n();

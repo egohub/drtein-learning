@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
+import { useForm, usePageTitle } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import Certificate from '../components/Certificate.jsx';
 import Field from '../components/Field.jsx';
 import { FormFailure } from '../components/AuthPage.jsx';
-import { useForm } from '../hooks/useForm.js';
-import { usePageTitle } from '../hooks/usePageTitle.js';
 import { verifyCertificate } from '../services/certificateService.js';
 import { required } from '../services/validation.js';
 
@@ -24,6 +23,7 @@ export default function VerifyPage() {
       setFound(null);
       const certificate = await verifyCertificate(number);
       if (!certificate) throw Object.assign(new Error('certificateUnknown'), { code: 'certificateUnknown' });
+      if (certificate.revokedAt) throw Object.assign(new Error('certificateRevoked'), { code: 'certificateRevoked' });
       setFound(certificate);
     },
   });

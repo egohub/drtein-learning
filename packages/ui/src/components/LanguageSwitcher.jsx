@@ -1,4 +1,4 @@
-import { SegmentedControl } from '@drtein/ui';
+import SegmentedControl from './SegmentedControl.jsx';
 import { useI18n } from '@drtein/i18n';
 
 // Each language is named in itself, so these two labels are the same in every translation.

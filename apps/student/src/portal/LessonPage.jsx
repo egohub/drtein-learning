@@ -1,13 +1,13 @@
 import { Link, useNavigate, useParams } from 'react-router';
+import { hasAccess, useDemo } from '@drtein/demo';
+import { PageHead } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import LessonPlayer from '../components/LessonPlayer.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 import { certificateNeeds } from '../services/certificateService.js';
-import { useDemo } from '../services/demoStore.js';
 import { findCourseOfLesson, getLessons } from '../services/studentService.js';
 import { DEMO_CLOCK } from '../services/video/index.js';
 import NoAccess from './NoAccess.jsx';
-import { PageHead } from './parts.jsx';
 
 /** After a finished lesson: the next lesson, then the exam, then back to the course. */
 function NextStep({ course, lessons, lesson }) {
@@ -34,7 +34,7 @@ export default function LessonPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const course = findCourseOfLesson(id);
-  const owned = useDemo((s) => Boolean(course && s.enrolled[course.id]));
+  const owned = useDemo((s) => Boolean(course && hasAccess(s, course.id)));
   if (!course) return <NotFoundPage />;
   if (!owned) return <NoAccess course={course} />;
 

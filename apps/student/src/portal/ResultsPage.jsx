@@ -1,9 +1,9 @@
 import { Link } from 'react-router';
 import { ClipboardCheck } from 'lucide-react';
+import { useDemo } from '@drtein/demo';
+import { Empty, PageHead, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { useDemo } from '../services/demoStore.js';
 import { findExam } from '../services/examService.js';
-import { Empty, PageHead, Tag } from './parts.jsx';
 
 export default function ResultsPage() {
   const { t, pick, formatDate, formatNumber } = useI18n();

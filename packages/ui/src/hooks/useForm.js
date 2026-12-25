@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 
 /**
- * Form state for the account pages. `rules` maps each field to a function that returns an error key or
+ * Form state for short forms. `rules` maps each field to a function that returns an error key or
  * null. `send` runs only when every field passes; if it throws, `failure` holds the error's code.
  */
 export function useForm({ initial, rules, send }) {

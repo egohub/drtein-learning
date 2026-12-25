@@ -1,11 +1,11 @@
 import { Link } from 'react-router';
 import { ChevronRight, Play } from 'lucide-react';
-import { Curve } from '@drtein/ui';
+import { accessibleIds, isRunning, useDemo } from '@drtein/demo';
+import { Curve, PageHead, Progress } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { useDemo } from '../services/demoStore.js';
+import { getPlans } from '../services/courseService.js';
 import { courseProgress, findCourse, getLessons } from '../services/studentService.js';
 import CourseProgressList from './CourseProgressList.jsx';
-import { PageHead, Progress } from './parts.jsx';
 
 function ContinueCard({ course, done }) {
   const { t, pick, formatClock } = useI18n();
@@ -46,16 +46,20 @@ function Activity() {
 }
 
 export default function DashboardPage() {
-  const { t, formatNumber } = useI18n();
+  const { t, formatNumber, formatDate } = useI18n();
   const name = useDemo((s) => s.name) || t('portal.sampleName');
-  const enrolled = useDemo((s) => s.enrolled);
+  const state = useDemo((s) => s);
   const done = useDemo((s) => s.done);
   const attempts = useDemo((s) => s.attempts);
   const certificates = useDemo((s) => s.certificates);
   const orders = useDemo((s) => s.orders);
 
-  const ids = Object.keys(enrolled);
-  const current = ids.find((id) => courseProgress(id, done).percent < 100);
+  const ids = accessibleIds(state);
+  const current = ids.find((id) => {
+    const { total, finished } = courseProgress(id, done);
+    return finished < total;
+  });
+  const subscribed = isRunning(state.subscription);
   const latest = attempts[0];
   const facts = [
     { to: '/learn/my-courses', label: t('dashboard.lessonsDone'), value: formatNumber(Object.keys(done).length) },
@@ -82,8 +86,8 @@ export default function DashboardPage() {
         <Activity />
         <section>
           <h2>{t('pricing.plan.name')}</h2>
-          <p>{t('dashboard.noPlan')}</p>
-          <p className="muted">{t('pricing.plan.undecidedNote')}</p>
+          <p>{subscribed ? t('dashboard.planUntil', { date: formatDate(state.subscription.endsAt) }) : t('dashboard.noPlan')}</p>
+          {!subscribed && !getPlans() && <p className="muted">{t('pricing.plan.undecidedNote')}</p>}
         </section>
       </div>
     </>

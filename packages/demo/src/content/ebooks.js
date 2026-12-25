@@ -1,7 +1,7 @@
 /** Written for this sample, not supplied by the instructor. Needs the same review as the exam questions. */
 export const ebooks = [
   {
-    id: 'respiratory-values', courseId: 'resp-overview',
+    id: 'respiratory-values', courseId: 'resp-overview', status: 'available',
     title: { my: 'Lung volumes နှင့် ညီမျှခြင်းများ', en: 'Lung volumes and equations' },
     summary: { my: 'လူကြီးတစ်ဦးရဲ့ ခန့်မှန်းတန်ဖိုးများနဲ့ မကြာခဏ သုံးရတဲ့ ညီမျှခြင်း ၄ ခု။', en: 'Approximate adult values and four equations you will use often.' },
     volumes: [

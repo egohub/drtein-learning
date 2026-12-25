@@ -1,9 +1,8 @@
 import { Link } from 'react-router';
 import { UserRound } from 'lucide-react';
+import { usePageTitle, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { CourseRequestState } from '../components/CourseGrid.jsx';
-import { usePageTitle } from '../hooks/usePageTitle.js';
-import { useRequest } from '../hooks/useRequest.js';
 import { listInstructors } from '../services/courseService.js';
 
 export default function InstructorsPage() {
@@ -23,6 +22,7 @@ export default function InstructorsPage() {
             <div className="instructor__photo"><UserRound size={56} strokeWidth={1.5} aria-hidden="true" /></div>
             <div>
               <h2>{pick(person.name)}</h2>
+              {person.degrees && <p className="instructor__degrees">{person.degrees}</p>}
               <p>{person.bio ? pick(person.bio) : t('instructors.bioPending')}</p>
               <h3>{t('instructors.teaches')}</h3>
               <ul className="instructor__courses">

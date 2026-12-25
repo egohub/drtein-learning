@@ -1,13 +1,13 @@
 import { Link } from 'react-router';
 import { GraduationCap } from 'lucide-react';
+import { accessibleIds, useDemo } from '@drtein/demo';
+import { Empty, PageHead } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { useDemo } from '../services/demoStore.js';
 import CourseProgressList from './CourseProgressList.jsx';
-import { Empty, PageHead } from './parts.jsx';
 
 export default function MyCoursesPage() {
   const { t } = useI18n();
-  const ids = Object.keys(useDemo((s) => s.enrolled));
+  const ids = accessibleIds(useDemo((s) => s));
   return (
     <>
       <PageHead title={t('portal.nav.my-courses')} lead={t('myCourses.lead')} />

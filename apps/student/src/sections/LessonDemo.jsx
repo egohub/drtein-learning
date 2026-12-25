@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { RotateCcw } from 'lucide-react';
+import { getState } from '@drtein/demo';
 import { useI18n } from '@drtein/i18n';
 import LessonPlayer from '../components/LessonPlayer.jsx';
-import { getState } from '../services/demoStore.js';
 import { courseProgress, findCourse, getLessons, resetProgress } from '../services/studentService.js';
 import { DEMO_CLOCK } from '../services/video/index.js';
 

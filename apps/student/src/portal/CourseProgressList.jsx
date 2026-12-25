@@ -1,9 +1,8 @@
 import { Link } from 'react-router';
-import { Curve } from '@drtein/ui';
+import { useDemo } from '@drtein/demo';
+import { Curve, Progress } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { useDemo } from '../services/demoStore.js';
 import { courseProgress, findCourse } from '../services/studentService.js';
-import { Progress } from './parts.jsx';
 
 export default function CourseProgressList({ ids, headingLevel: Heading = 'h2' }) {
   const { t, pick } = useI18n();

@@ -1,18 +1,18 @@
 import { Link, useParams } from 'react-router';
 import { Award, BookOpen, ChevronRight, CircleCheck, CirclePlay, ClipboardList } from 'lucide-react';
+import { hasAccess, useDemo } from '@drtein/demo';
+import { PageHead, Progress } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 import { certificateNeeds } from '../services/certificateService.js';
-import { useDemo } from '../services/demoStore.js';
-import { courseProgress, findCourse, getEbooks, getLessons } from '../services/studentService.js';
+import { courseProgress, findCourse, getEbooks, getSections } from '../services/studentService.js';
 import NoAccess from './NoAccess.jsx';
-import { PageHead, Progress } from './parts.jsx';
 
 export default function MyCoursePage() {
   const { t, pick, formatClock } = useI18n();
   const { id } = useParams();
   const course = findCourse(id);
-  const owned = useDemo((s) => Boolean(s.enrolled[id]));
+  const owned = useDemo((s) => hasAccess(s, id));
   const done = useDemo((s) => s.done);
   const attempts = useDemo((s) => s.attempts);
   const certificate = useDemo((s) => s.certificates.find((c) => c.courseId === id));
@@ -35,11 +35,15 @@ export default function MyCoursePage() {
           <p>{t('lesson.courseProgress', { total, done: finished })}</p>
           <Progress percent={percent} label={t('lesson.progress')} />
         </div>
-        <Link to={`/learn/lesson/${next.id}`} className="btn btn-primary">{percent === 100 ? t('lesson.replay') : t('myCourses.continue')}</Link>
+        {next && <Link to={`/learn/lesson/${next.id}`} className="btn btn-primary">{percent === 100 ? t('lesson.replay') : t('myCourses.continue')}</Link>}
       </div>
       <h2>{t('courses.curriculum')}</h2>
-      <ul className="link-list">
-        {getLessons(id).map((l) => (
+      {total === 0 && <p>{t('course.curriculumPending')}</p>}
+      {getSections(id).map((section, _, all) => (
+        <section key={section.id}>
+          {all.length > 1 && <h3>{pick(section.title)}</h3>}
+          <ul className="link-list">
+        {section.lessons.map((l) => (
           <li key={l.id}>
             <Link to={`/learn/lesson/${l.id}`}>
               {done[l.id] ? <CircleCheck size={20} aria-hidden="true" /> : <CirclePlay size={20} aria-hidden="true" />}
@@ -48,7 +52,9 @@ export default function MyCoursePage() {
             </Link>
           </li>
         ))}
-      </ul>
+          </ul>
+        </section>
+      ))}
       {more.length > 0 && (
         <>
           <h2>{t('myCourses.also')}</h2>

@@ -1,17 +1,17 @@
 import { Link, useParams } from 'react-router';
 import { CircleCheck, CircleX } from 'lucide-react';
+import { useDemo } from '@drtein/demo';
+import { PageHead, Progress } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
-import { useDemo } from '../services/demoStore.js';
 import { attemptsLeft, findExam, isAnswered, reviewOf, topicScores } from '../services/examService.js';
-import { PageHead, Progress } from './parts.jsx';
 
 function Review({ question, number }) {
   const { t, pick } = useI18n();
   const { type, given, right } = question;
   const label = (id) => {
     if (type === 'boolean') return t(`exams.${id}`);
-    return type === 'short' ? id : pick(question.options.find((o) => o.id === id).text);
+    return type === 'short' ? id : pick(question.options.find((o) => o.id === id)?.text) ?? id;
   };
   const list = (value) => [value].flat().map(label).join(', ');
   const correct = type === 'short' ? question.answer[0] : question.answer;

@@ -1,8 +1,8 @@
 import { CircleCheck, CirclePlay, Pause, Play } from 'lucide-react';
+import { useDemo } from '@drtein/demo';
 import { Curve, SegmentedControl } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { useLessonPlayer } from '../hooks/useLessonPlayer.js';
-import { useDemo } from '../services/demoStore.js';
 
 const RATES = [1, 1.5, 2];
 

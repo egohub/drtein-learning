@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
+import { useForm } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import AuthPage, { AuthResult, FormFailure, GoogleButton } from '../components/AuthPage.jsx';
 import Field from '../components/Field.jsx';
-import { useForm } from '../hooks/useForm.js';
 import { signUp } from '../services/authService.js';
 import { PASSWORD_MIN, checkEmail, checkName, checkNewPassword } from '../services/validation.js';
 

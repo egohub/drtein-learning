@@ -1,8 +1,7 @@
-import { courses, lessonsByCourse } from '../mocks/courses.js';
-import { ebooks } from '../mocks/ebooks.js';
+import { findCourseOfLesson, getCatalog, getLessons, initialProgress, lessonsDone, respond, update, withActivity } from '@drtein/demo';
 import { issueCertificate } from './certificateService.js';
-import { respond } from './courseService.js';
-import { initialProgress, update, withActivity } from './demoStore.js';
+
+export { findCourse, findCourseOfLesson, getLessons, getSections } from '@drtein/demo';
 
 /** First load of the portal. In Phase 8 this fetches the student's rows. */
 export const loadPortal = () => respond().then(() => true);
@@ -14,15 +13,13 @@ export const saveName = async (name) => {
   update(() => ({ name: name.trim() }));
 };
 
-export const findCourse = (id) => courses.find((c) => c.id === id);
-export const getLessons = (courseId) => lessonsByCourse[courseId] ?? [];
-export const findCourseOfLesson = (lessonId) =>
-  findCourse(Object.keys(lessonsByCourse).find((id) => lessonsByCourse[id].some((l) => l.id === lessonId)));
-export const getEbooks = () => ebooks;
+export const getEbooks = () => getCatalog().ebooks.filter((b) => b.status === 'available');
 
-export function enrolFree(courseId) {
-  update((s) => (s.enrolled[courseId] ? {} : {
-    enrolled: { ...s.enrolled, [courseId]: new Date().toISOString() },
+/** A free course is the student's for good. A subscription course is open while the subscription runs. */
+export function startCourse({ id: courseId, access }) {
+  const place = access === 'subscription' ? 'viaPlan' : 'enrolled';
+  update((s) => (s[place][courseId] ? {} : {
+    [place]: { ...s[place], [courseId]: new Date().toISOString() },
     activity: withActivity(s, { type: 'enrolled', courseId }),
   }));
 }
@@ -32,6 +29,7 @@ export function recordTime(lesson, time) {
   update((s) => ({ position: { ...s.position, [lesson.id]: time } }));
   if (time < lesson.duration) return;
   const course = findCourseOfLesson(lesson.id);
+  if (!course) return; // An admin deleted the lesson while it was playing.
   update((s) => (s.done[lesson.id] ? {} : {
     done: { ...s.done, [lesson.id]: new Date().toISOString() },
     activity: withActivity(s, { type: 'lessonDone', courseId: course.id, lessonId: lesson.id }),
@@ -44,7 +42,7 @@ export const resetProgress = () => update((s) => ({ position: { ...s.position, .
 /** Lessons finished, and the one to open next. */
 export function courseProgress(courseId, done) {
   const lessons = getLessons(courseId);
-  const finished = lessons.filter((l) => done[l.id]).length;
+  const finished = lessonsDone(courseId, done);
   return {
     total: lessons.length,
     finished,

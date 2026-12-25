@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useDemo } from '../services/demoStore.js';
+import { useDemo } from '@drtein/demo';
 import { recordTime } from '../services/studentService.js';
 import { createPlayer } from '../services/video/index.js';
 

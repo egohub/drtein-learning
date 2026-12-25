@@ -15,7 +15,7 @@ export default function Pricing() {
   const { t, formatPrice } = useI18n();
   const [period, setPeriod] = useState('yearly');
   const plans = getPlans();
-  const { min, max } = getCoursePriceRange();
+  const range = getCoursePriceRange();
 
   return (
     <section id="pricing" className="section section--surface">
@@ -27,7 +27,7 @@ export default function Pricing() {
         <div className="pricing">
           <div className="price-panel">
             <h3>{t('pricing.single.name')}</h3>
-            <p className="price">{min === max ? formatPrice(min) : t('pricing.single.from', { price: formatPrice(min) })}</p>
+            {range && <p className="price">{range.min === range.max ? formatPrice(range.min) : t('pricing.single.from', { price: formatPrice(range.min) })}</p>}
             <p className="price-note">{t('pricing.single.per')}</p>
             <Points items={t('pricing.single.points')} />
             <Link to="/courses" className="btn btn-outline-primary">{t('pricing.single.cta')}</Link>

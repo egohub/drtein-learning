@@ -21,8 +21,7 @@ export const courses = [
       my: 'အသက်ရှူလမ်းကြောင်းဆိုင်ရာ အသေးစိတ် သင်ခန်းစာများ။ Mechanics of Breathing ပါဝင်သည်။',
       en: 'Detailed lectures on the respiratory system, including the mechanics of breathing.',
     },
-    access: 'purchase', price: MODULE_PRICE, status: 'available',
-    sections: [{ my: 'Lecture ၁: Mechanics of Breathing', en: 'Lecture 1: Mechanics of Breathing' }],
+    instructorId: 'drtein', access: 'purchase', price: MODULE_PRICE, status: 'available',
   },
   {
     id: 'cardio-full', slug: 'cardiovascular-physiology', category: 'cardiovascular', curve: 'ecg', tone: 'dark',
@@ -31,7 +30,7 @@ export const courses = [
       my: 'နှလုံးနှင့် သွေးလည်ပတ်မှုစနစ် အခြေခံသဘောတရားများနှင့် ECG နိဒါန်း။',
       en: 'Core principles of the heart and circulation, with an introduction to the ECG.',
     },
-    access: 'purchase', price: MODULE_PRICE, status: 'soon',
+    instructorId: 'drtein', access: 'purchase', price: MODULE_PRICE, status: 'soon',
   },
   {
     id: 'renal-full', slug: 'renal-physiology', category: 'renal', curve: 'titration', tone: 'dark',
@@ -40,7 +39,7 @@ export const courses = [
       my: 'ကျောက်ကပ်၏ လုပ်ငန်းဆောင်တာများ၊ GFR နှင့် Fluid-Electrolyte Balance။',
       en: 'How the kidney works, GFR, and fluid and electrolyte balance.',
     },
-    access: 'purchase', price: MODULE_PRICE, status: 'soon',
+    instructorId: 'drtein', access: 'purchase', price: MODULE_PRICE, status: 'soon',
   },
   {
     id: 'resp-overview', slug: 'respiratory-overview', category: 'respiratory', curve: 'spirogram', tone: 'light',
@@ -49,26 +48,25 @@ export const courses = [
       my: 'အသက်ရှူလမ်းကြောင်း Physiology ကို ခြုံငုံသုံးသပ်ထားသော ဗီဒီယိုသင်ခန်းစာများ။',
       en: 'Video lessons giving an overview of respiratory physiology.',
     },
-    access: 'free', price: 0, status: 'available', lessons: respiratoryParts.length,
-    sections: respiratoryParts,
+    instructorId: 'drtein', access: 'free', price: 0, status: 'available',
   },
   {
     id: 'cardio-overview', slug: 'cardiovascular-overview', category: 'cardiovascular', curve: 'arterial', tone: 'light',
     title: { my: 'Cardiovascular Overview', en: 'Cardiovascular Overview' },
     summary: { my: 'Cardiovascular Physiology ကို ခြုံငုံသုံးသပ်ချက်။', en: 'An overview of cardiovascular physiology.' },
-    access: 'free', price: 0, status: 'soon',
+    instructorId: 'drtein', access: 'free', price: 0, status: 'soon',
   },
   {
     id: 'renal-overview', slug: 'renal-overview', category: 'renal', curve: 'autoregulation', tone: 'light',
     title: { my: 'Renal Overview', en: 'Renal Overview' },
     summary: { my: 'Renal Physiology ကို ခြုံငုံသုံးသပ်ချက်။', en: 'An overview of renal physiology.' },
-    access: 'free', price: 0, status: 'soon',
+    instructorId: 'drtein', access: 'free', price: 0, status: 'soon',
   },
 ];
 
 /** Name only: the biography, degrees and photo have to come from the instructor. */
 export const instructors = [
-  { id: 'drtein', name: { my: 'DrTein', en: 'DrTein' }, courses: courses.map((c) => c.id) },
+  { id: 'drtein', name: { my: 'DrTein', en: 'DrTein' } },
 ];
 
 /** Subscription prices are not decided. Set { monthly, yearly } in MMK and the pricing panel shows them. */
@@ -94,15 +92,15 @@ export const sampleQuestion = {
   curveLabel: { my: 'Lead II ECG၊ ST segment မြင့်တက်နေသည်', en: 'Lead II ECG strip with a raised ST segment' },
 };
 
-// Real part names, made-up lengths: the demo needs a clock to run against.
-const demoLengths = [420, 560, 380, 640, 500, 450, 610, 390];
-const demoStart = { 0: 420, 1: 252 };
-export const sampleLessons = respiratoryParts.map((title, i) => ({
-  id: `resp-overview-${i + 1}`, title, duration: demoLengths[i], startAt: demoStart[i] ?? 0,
-}));
+const videoLessons = { my: 'ဗီဒီယိုသင်ခန်းစာများ', en: 'Video lessons' };
+export const sections = [
+  { id: 'resp-overview-s1', courseId: 'resp-overview', title: videoLessons },
+  { id: 'resp-full-s1', courseId: 'resp-full', title: videoLessons },
+];
 
-/** Lessons of the courses that are open. Lengths are made up here too. */
-export const lessonsByCourse = {
-  'resp-overview': sampleLessons,
-  'resp-full': [{ id: 'resp-full-1', title: courses[0].sections[0], duration: 900, startAt: 0 }],
-};
+// Real lesson names, made-up lengths: the demo needs a clock to run against.
+const demoLengths = [420, 560, 380, 640, 500, 450, 610, 390];
+export const lessons = [
+  ...respiratoryParts.map((title, i) => ({ id: `resp-overview-${i + 1}`, sectionId: 'resp-overview-s1', title, duration: demoLengths[i] })),
+  { id: 'resp-full-1', sectionId: 'resp-full-s1', title: { my: 'Lecture ၁: Mechanics of Breathing', en: 'Lecture 1: Mechanics of Breathing' }, duration: 900 },
+];

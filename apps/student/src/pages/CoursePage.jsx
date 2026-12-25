@@ -1,15 +1,13 @@
 import { useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Check, ChevronLeft, PlayCircle } from 'lucide-react';
-import { Curve } from '@drtein/ui';
+import { hasAccess, isRunning, useDemo } from '@drtein/demo';
+import { Curve, usePageTitle, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { CourseGrid, CourseRequestState } from '../components/CourseGrid.jsx';
 import { useCourseLabels } from '../hooks/useCourseLabels.js';
-import { usePageTitle } from '../hooks/usePageTitle.js';
-import { useRequest } from '../hooks/useRequest.js';
 import { getCourse } from '../services/courseService.js';
-import { useDemo } from '../services/demoStore.js';
-import { enrolFree } from '../services/studentService.js';
+import { startCourse } from '../services/studentService.js';
 import NotFoundPage from './NotFoundPage.jsx';
 
 /** What the visitor can do next: open the course, start it for free, buy it, or wait for it. */
@@ -17,17 +15,18 @@ function CourseAction({ course }) {
   const { t } = useI18n();
   const navigate = useNavigate();
   const signedIn = useDemo((s) => s.session);
-  const owned = useDemo((s) => Boolean(s.enrolled[course.id])) && signedIn;
+  const owned = useDemo((s) => hasAccess(s, course.id)) && signedIn;
+  const subscribed = useDemo((s) => isRunning(s.subscription)) && signedIn;
   const { cta, to } = useCourseLabels(course);
 
-  if (course.status === 'soon') return <p className="course-buy__soon">{t('course.soonNote')}</p>;
   if (owned) return <Link to={`/learn/course/${course.id}`} className="btn btn-primary">{t('course.open')}</Link>;
-  if (course.access === 'free' && signedIn) {
+  if (course.status === 'soon') return <p className="course-buy__soon">{t('course.soonNote')}</p>;
+  if ((course.access === 'free' && signedIn) || (course.access === 'subscription' && subscribed)) {
     const start = () => {
-      enrolFree(course.id);
+      startCourse(course);
       navigate(`/learn/course/${course.id}`);
     };
-    return <button type="button" className="btn btn-primary" onClick={start}>{t('course.startFree')}</button>;
+    return <button type="button" className="btn btn-primary" onClick={start}>{t(course.access === 'free' ? 'course.startFree' : 'course.start')}</button>;
   }
   return (
     <>
@@ -70,12 +69,23 @@ function CourseDetails({ course, instructor, related }) {
             <PurchasePanel course={course} />
             <div className="course-detail__body">
               <div className="course-detail__art"><Curve name={course.curve} tone={course.tone} /></div>
+              {course.objectives?.en && (
+                <>
+                  <h2>{t('course.objectives')}</h2>
+                  <ul className="check-list course-detail__objectives">
+                    {pick(course.objectives).split('\n').filter(Boolean).map((o) => <li key={o}><Check size={18} aria-hidden="true" />{o}</li>)}
+                  </ul>
+                </>
+              )}
               <h2>{t('courses.curriculum')}</h2>
-              {course.sections ? (
-                <ol className="curriculum">
-                  {course.sections.map((s) => <li key={s.en}><PlayCircle size={20} aria-hidden="true" />{pick(s)}</li>)}
-                </ol>
-              ) : <p className="lead-text">{t('course.curriculumPending')}</p>}
+              {course.lessons > 0 ? course.sections.map((s) => (
+                <div key={s.id}>
+                  {course.sections.length > 1 && <h3 className="curriculum__section">{pick(s.title)}</h3>}
+                  <ol className="curriculum">
+                    {s.lessons.map((l) => <li key={l.id}><PlayCircle size={20} aria-hidden="true" />{pick(l.title)}</li>)}
+                  </ol>
+                </div>
+              )) : <p className="lead-text">{t('course.curriculumPending')}</p>}
             </div>
           </div>
         </div>

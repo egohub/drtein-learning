@@ -1,16 +1,16 @@
 import { Link } from 'react-router';
 import { ClipboardList } from 'lucide-react';
+import { hasAccess, useDemo } from '@drtein/demo';
+import { Empty, PageHead, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { useDemo } from '../services/demoStore.js';
 import { attemptsLeft, listExams } from '../services/examService.js';
-import { Empty, PageHead, Tag } from './parts.jsx';
 
 export default function ExamsPage() {
   const { t, pick } = useI18n();
-  const enrolled = useDemo((s) => s.enrolled);
+  const state = useDemo((s) => s);
   const attempts = useDemo((s) => s.attempts);
   const running = useDemo((s) => s.exam);
-  const mine = listExams().filter((e) => enrolled[e.courseId]);
+  const mine = listExams().filter((e) => hasAccess(state, e.courseId));
   return (
     <>
       <PageHead title={t('portal.nav.exams')} lead={t('exams.lead')} />

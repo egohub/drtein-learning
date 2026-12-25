@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Menu } from 'lucide-react';
-import { Dialog, Logo, ThemeToggle } from '@drtein/ui';
+import { useDemo } from '@drtein/demo';
+import { Dialog, LanguageSwitcher, Logo, ThemeToggle } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { useDemo } from '../services/demoStore.js';
-import LanguageSwitcher from './LanguageSwitcher.jsx';
 
 const LINKS = [
   { to: '/courses', label: 'nav.courses' },

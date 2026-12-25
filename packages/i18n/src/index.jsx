@@ -67,7 +67,12 @@ export function I18nProvider({ messages, children }) {
       return localDigits([date.getDate(), date.getMonth() + 1, date.getFullYear()].map((n) => String(n).padStart(2, '0')).join('-'), lang);
     };
 
-    return { lang, setLang, t, pick, formatNumber, formatPrice, formatClock, formatDate };
+    const formatTime = (iso) => {
+      const date = new Date(iso);
+      return localDigits(`${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`, lang);
+    };
+
+    return { lang, setLang, t, pick, formatNumber, formatPrice, formatClock, formatDate, formatTime };
   }, [lang, setLang, messages]);
 
   useEffect(() => {

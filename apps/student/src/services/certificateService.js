@@ -1,11 +1,8 @@
-import { lessonsByCourse } from '../mocks/courses.js';
-import { exams } from '../mocks/exams.js';
-import { getState, update, withActivity } from './demoStore.js';
-import { respond } from './courseService.js';
+import { examOf, getLessons, getState, respond, update, withActivity } from '@drtein/demo';
 
 export function certificateNeeds(courseId, { done, attempts }) {
-  const lessons = lessonsByCourse[courseId] ?? [];
-  const exam = exams.find((e) => e.courseId === courseId);
+  const lessons = getLessons(courseId);
+  const exam = examOf(courseId);
   return {
     lessonsDone: lessons.length > 0 && lessons.every((l) => done[l.id]),
     exam,

@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { Dialog, SegmentedControl, setTheme, useTheme } from '@drtein/ui';
+import { resetDemo } from '@drtein/demo';
+import { Dialog, LanguageSwitcher, PageHead, SegmentedControl, setTheme, useTheme } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import LanguageSwitcher from '../components/LanguageSwitcher.jsx';
-import { resetDemo } from '../services/demoStore.js';
 import { endSession } from '../services/studentService.js';
-import { PageHead } from './parts.jsx';
 
 export default function SettingsPage() {
   const { t } = useI18n();

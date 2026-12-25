@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { usePageTitle } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { usePageTitle } from '../hooks/usePageTitle.js';
 import Photo from './Photo.jsx';
 
 /** Shared frame of the account pages: the form, or the result that replaces it, beside a photo. */

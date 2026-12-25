@@ -1,10 +1,10 @@
 import { Link, Navigate, useLocation } from 'react-router';
+import { useDemo } from '@drtein/demo';
+import { useForm } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import AuthPage, { FormFailure, GoogleButton } from '../components/AuthPage.jsx';
 import Field from '../components/Field.jsx';
-import { useForm } from '../hooks/useForm.js';
 import { signIn } from '../services/authService.js';
-import { useDemo } from '../services/demoStore.js';
 import { startSession } from '../services/studentService.js';
 import { checkEmail, checkPassword } from '../services/validation.js';
 
