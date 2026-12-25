@@ -28,7 +28,6 @@ main:focus { outline: none; }
 .portal__main h2 { font-size: var(--dt-h3); }
 .portal__main > h2 { margin: 2.25rem 0 0.75rem; }
 .portal__main section > h2 { margin-bottom: 0.75rem; }
-.portal__drawer { padding: 4rem 1rem 1.5rem; }
 .portal__tabs { position: fixed; inset: auto 0 0; z-index: 10; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--dt-bg); border-top: 1px solid var(--dt-line); padding-bottom: env(safe-area-inset-bottom); }
 .portal__tabs a, .portal__tabs button { display: grid; justify-items: center; align-content: center; gap: 0.1rem; min-height: 62px; padding: 0.3rem 0.1rem; border: 0; background: none; color: var(--dt-ink-muted); text-decoration: none; font-size: 0.75rem; font-weight: 500; line-height: 1.6; white-space: nowrap; }
 .portal__tabs .active { color: var(--dt-accent); font-weight: 700; }
@@ -41,6 +40,8 @@ main:focus { outline: none; }
 .portal-nav a:hover, .portal-nav button:hover { background: var(--dt-surface); }
 .portal-nav .active { background: var(--dt-teal-wash); color: var(--dt-accent-strong); font-weight: 700; }
 .portal-nav svg { flex: none; }
+.dt-sheet .portal-nav { grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr)); gap: 0.25rem; }
+.dt-sheet .portal-nav > p { grid-column: 1 / -1; }
 .portal-nav--end { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--dt-line); }
 
 /* Shared pieces */

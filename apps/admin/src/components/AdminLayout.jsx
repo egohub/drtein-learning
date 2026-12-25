@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { Award, BookOpen, ChartColumn, ClipboardList, CloudOff, ExternalLink, FileQuestion, GraduationCap, History, House, ListVideo, Lock, LogOut, Menu, ReceiptText, Repeat, Settings, ShieldCheck, Tags, TicketPercent, UserRound, Users, Wallet } from 'lucide-react';
 import { signOut, useStudent } from '@drtein/data';
-import { Dialog, LanguageSwitcher, Logo, StatusMessage, ThemeToggle, useRequest } from '@drtein/ui';
+import { Sheet, LanguageSwitcher, Logo, StatusMessage, ThemeToggle, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { PAGES } from '../pages.js';
 import { useCan, useUser } from '../services/adminStore.js';
@@ -141,12 +141,9 @@ function Admin({ user }) {
         {tabs.map((page) => <PageLink key={page} page={page} short waiting={waiting} />)}
         <button type="button" onClick={() => setOpen(true)}><Menu size={22} aria-hidden="true" />{t('layout.more')}</button>
       </nav>
-      <Dialog open={open} onClose={close} variant="drawer" labelledBy="menu-title" closeLabel={t('common.close')}>
-        <div className="portal__drawer">
-          <h2 id="menu-title" className="visually-hidden">{t('layout.menu')}</h2>
-          <AdminNav pages={pages} waiting={waiting} onNavigate={close} />
-        </div>
-      </Dialog>
+      <Sheet open={open} onClose={close} title={t('layout.menu')} titleId="menu-title" closeLabel={t('common.close')}>
+        <AdminNav pages={pages} waiting={waiting} onNavigate={close} />
+      </Sheet>
     </div>
   );
 }

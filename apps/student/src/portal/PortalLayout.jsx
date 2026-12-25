@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { Award, BookOpen, CircleUserRound, ClipboardCheck, ClipboardList, CloudOff, GraduationCap, House, Lock, LogOut, Menu, ReceiptText, Settings } from 'lucide-react';
 import { signOut, useStudent } from '@drtein/data';
-import { Dialog, LanguageSwitcher, Logo, StatusMessage, ThemeToggle, useRequest } from '@drtein/ui';
+import { Sheet, LanguageSwitcher, Logo, StatusMessage, ThemeToggle, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { loadPortal } from '../services/studentService.js';
 
@@ -73,12 +73,9 @@ function Portal() {
         ))}
         <button type="button" onClick={() => setOpen(true)}><Menu size={22} aria-hidden="true" />{t('portal.more')}</button>
       </nav>
-      <Dialog open={open} onClose={close} variant="drawer" labelledBy="portal-menu-title" closeLabel={t('common.close')}>
-        <div className="portal__drawer">
-          <h2 id="portal-menu-title" className="visually-hidden">{t('portal.menu')}</h2>
-          <PortalNav onNavigate={close} />
-        </div>
-      </Dialog>
+      <Sheet open={open} onClose={close} title={t('portal.menu')} titleId="portal-menu-title" closeLabel={t('common.close')}>
+        <PortalNav onNavigate={close} />
+      </Sheet>
     </div>
   );
 }

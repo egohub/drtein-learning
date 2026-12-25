@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
 /** Native <dialog>: focus trapping, Escape and the inert background come from the browser. */
-export default function Dialog({ open, onClose, labelledBy, closeLabel, variant = 'modal', children }) {
+export default function Dialog({ open, onClose, labelledBy, closeLabel, children }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -14,7 +14,7 @@ export default function Dialog({ open, onClose, labelledBy, closeLabel, variant 
   return (
     <dialog
       ref={ref}
-      className={`dt-dialog dt-dialog--${variant}`}
+      className="dt-dialog dt-dialog--modal"
       aria-labelledby={labelledBy}
       onClose={onClose}
       onClick={(event) => event.target === ref.current && onClose()}

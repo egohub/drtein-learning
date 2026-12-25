@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { Menu } from 'lucide-react';
 import { useStudent } from '@drtein/data';
-import { Dialog, LanguageSwitcher, Logo, ThemeToggle } from '@drtein/ui';
+import { Sheet, LanguageSwitcher, Logo, ThemeToggle } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 
 const LINKS = [
@@ -39,9 +39,8 @@ export default function SiteHeader() {
           </button>
         </div>
       </div>
-      <Dialog open={open} onClose={close} variant="drawer" labelledBy="menu-title" closeLabel={t('common.close')}>
-        <div className="drawer">
-          <h2 id="menu-title" className="visually-hidden">{t('nav.label')}</h2>
+      <Sheet open={open} onClose={close} title={t('nav.label')} titleId="menu-title" closeLabel={t('common.close')}>
+        <div className="site-menu">
           <nav aria-label={t('nav.label')}>
             {LINKS.map(({ to, label }) => <Link key={to} to={to} onClick={close}>{t(label)}</Link>)}
             <Link to="/instructors" onClick={close}>{t('footer.instructors')}</Link>
@@ -55,7 +54,7 @@ export default function SiteHeader() {
               </>
             )}
         </div>
-      </Dialog>
+      </Sheet>
     </header>
   );
 }
