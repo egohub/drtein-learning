@@ -1,6 +1,6 @@
 import { useParams } from 'react-router';
 import { Plus, Trash2 } from 'lucide-react';
-import { useCatalog } from '@drtein/demo';
+import { useCatalog } from '@drtein/data';
 import { Field, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import EditPage from '../components/EditPage.jsx';

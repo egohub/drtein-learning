@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Check } from 'lucide-react';
+import { loadCatalog, useCatalog } from '@drtein/data';
 import { SegmentedControl } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { getCoursePriceRange, getPlans } from '../services/courseService.js';
+import { priceRange } from '../services/courseService.js';
 
 const Points = ({ items }) => (
   <ul className="check-list">
@@ -14,8 +15,10 @@ const Points = ({ items }) => (
 export default function Pricing() {
   const { t, formatPrice } = useI18n();
   const [period, setPeriod] = useState('yearly');
-  const plans = getPlans();
-  const range = getCoursePriceRange();
+  const plans = useCatalog((c) => c.plans);
+  const range = priceRange(useCatalog((c) => c.courses));
+  // The course list above shows the error if this fails.
+  useEffect(() => { loadCatalog('public').catch(() => {}); }, []);
 
   return (
     <section id="pricing" className="section section--surface">

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { Award, BookOpen, CircleUserRound, ClipboardCheck, ClipboardList, CloudOff, GraduationCap, House, Lock, LogOut, Menu, ReceiptText, Settings } from 'lucide-react';
-import { useDemo } from '@drtein/demo';
+import { signOut, useStudent } from '@drtein/data';
 import { Dialog, LanguageSwitcher, Logo, StatusMessage, ThemeToggle, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { endSession, loadPortal } from '../services/studentService.js';
+import { loadPortal } from '../services/studentService.js';
 
 const PAGES = [
   { page: 'dashboard', icon: House, tab: true },
@@ -29,7 +29,7 @@ function PortalNav({ onNavigate }) {
       </nav>
       <div className="portal-nav portal-nav--end">
         <Link to="/courses" onClick={onNavigate}>{t('hero.browse')}</Link>
-        <button type="button" onClick={endSession}><LogOut size={20} aria-hidden="true" />{t('portal.logout')}</button>
+        <button type="button" onClick={signOut}><LogOut size={20} aria-hidden="true" />{t('portal.logout')}</button>
       </div>
     </>
   );
@@ -37,14 +37,18 @@ function PortalNav({ onNavigate }) {
 
 export default function PortalLayout() {
   const { t } = useI18n();
-  const signedIn = useDemo((s) => s.session);
-  const suspended = useDemo((s) => s.suspended);
+  const session = useStudent((s) => s.session);
   const { pathname } = useLocation();
+  if (session === undefined) return <div className="portal__loading" role="status" aria-label={t('portal.loading')}><span /><span /><span /></div>;
+  return session ? <Portal /> : <Navigate to="/login" replace state={{ from: pathname }} />;
+}
+
+function Portal() {
+  const { t } = useI18n();
+  const suspended = useStudent((s) => s.suspended);
   const { status, retry } = useRequest(loadPortal);
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-
-  if (!signedIn) return <Navigate to="/login" replace state={{ from: pathname }} />;
 
   return (
     <div className="portal">

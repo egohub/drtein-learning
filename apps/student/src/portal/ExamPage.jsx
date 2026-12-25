@@ -1,19 +1,36 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Clock } from 'lucide-react';
-import { hasAccess, useDemo } from '@drtein/demo';
+import { hasAccess, useStudent } from '@drtein/data';
 import { Dialog, PageHead } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
+import { FormFailure } from '../components/AuthPage.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
-import { attemptsLeft, findExam, isAnswered, questionsOf, saveAnswer, startExam, submitExam } from '../services/examService.js';
+import { attemptsLeft, findExam, isAnswered, saveAnswer, startExam, submitExam } from '../services/examService.js';
 import { findCourse } from '../services/studentService.js';
 import NoAccess from './NoAccess.jsx';
 import QuestionInput from './QuestionInput.jsx';
 
+/** Runs one request at a time and keeps its error. */
+function useSend() {
+  const [state, setState] = useState({ sending: false, failure: null });
+  const send = async (request) => {
+    if (state.sending) return;
+    setState({ sending: true, failure: null });
+    try {
+      await request();
+    } catch (error) {
+      setState({ sending: false, failure: error.code ?? 'network' });
+    }
+  };
+  return { ...state, send };
+}
+
 function Intro({ exam }) {
   const { t, pick } = useI18n();
-  const attempts = useDemo((s) => s.attempts);
+  const attempts = useStudent((s) => s.attempts);
   const left = attemptsLeft(exam, attempts);
+  const { sending, failure, send } = useSend();
   return (
     <>
       <PageHead title={pick(exam.title)} back={{ to: '/learn/exams', label: t('portal.nav.exams') }} />
@@ -26,8 +43,9 @@ function Intro({ exam }) {
         </ul>
         <p>{t('exams.left', { count: left })}</p>
         {left > 0
-          ? <button type="button" className="btn btn-primary" onClick={() => startExam(exam.id)}>{t('exams.start')}</button>
+          ? <button type="button" className="btn btn-primary" onClick={() => send(() => startExam(exam.id))} aria-disabled={sending}>{sending ? t('auth.sending') : t('exams.start')}</button>
           : <Link to="/learn/results" className="btn btn-primary">{t('exams.toResults')}</Link>}
+        <FormFailure code={failure} />
       </div>
       <p className="fine-print">{t('exams.sampleNote')}</p>
     </>
@@ -61,13 +79,18 @@ function Running({ exam, attempt }) {
   const [index, setIndex] = useState(0);
   const [confirming, setConfirming] = useState(false);
   const heading = useRef(null);
-  const questions = useMemo(() => questionsOf(attempt.items), [attempt.items]);
+  const { questions } = attempt;
+  const { sending, failure, send } = useSend();
 
-  const finish = () => {
-    const id = submitExam();
+  const finish = () => send(async () => {
+    const id = await submitExam();
     if (id) navigate(`/learn/results/${id}`, { replace: true });
-  };
-  const seconds = useSecondsLeft(attempt.deadline, finish);
+  });
+  // When the time runs out, the dialog shows that the answers are on their way, or why they aren't.
+  const seconds = useSecondsLeft(attempt.deadline, () => {
+    setConfirming(true);
+    finish();
+  });
   const question = questions[index];
   const missing = questions.filter((q) => !isAnswered(attempt.answers[q.id])).length;
   const last = index === questions.length - 1;
@@ -102,9 +125,10 @@ function Running({ exam, attempt }) {
         <div className="confirm">
           <h2 id="submit-title">{t('exams.confirmTitle')}</h2>
           <p>{missing ? t('exams.confirmMissing', { count: missing }) : t('exams.confirmBody')}</p>
+          <FormFailure code={failure} />
           <div className="confirm__actions">
             <button type="button" className="btn btn-outline-primary" onClick={() => setConfirming(false)}>{t('exams.keepGoing')}</button>
-            <button type="button" className="btn btn-primary" onClick={finish}>{t('exams.submit')}</button>
+            <button type="button" className="btn btn-primary" onClick={finish} aria-disabled={sending}>{sending ? t('auth.sending') : t('exams.submit')}</button>
           </div>
         </div>
       </Dialog>
@@ -114,8 +138,8 @@ function Running({ exam, attempt }) {
 
 export default function ExamPage() {
   const exam = findExam(useParams().id);
-  const running = useDemo((s) => s.exam);
-  const owned = useDemo((s) => Boolean(exam && hasAccess(s, exam.courseId)));
+  const running = useStudent((s) => s.exam);
+  const owned = useStudent((s) => Boolean(exam && hasAccess(s, exam.courseId)));
   if (!exam) return <NotFoundPage />;
   if (!owned) return <NoAccess course={findCourse(exam.courseId)} />;
   return running?.examId === exam.id ? <Running exam={exam} attempt={running} /> : <Intro exam={exam} />;

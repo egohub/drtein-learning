@@ -1,4 +1,4 @@
-import { useCatalog } from '@drtein/demo';
+import { useCatalog } from '@drtein/data';
 import { useI18n } from '@drtein/i18n';
 import EditPage from '../components/EditPage.jsx';
 import ListPage from '../components/ListPage.jsx';

@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { Printer } from 'lucide-react';
-import { useDemo } from '@drtein/demo';
+import { useStudent } from '@drtein/data';
 import { PageHead } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import Certificate from '../components/Certificate.jsx';
@@ -9,7 +9,7 @@ import NotFoundPage from '../pages/NotFoundPage.jsx';
 export default function CertificatePage() {
   const { t } = useI18n();
   const { number } = useParams();
-  const certificate = useDemo((s) => s.certificates.find((c) => c.number === number));
+  const certificate = useStudent((s) => s.certificates.find((c) => c.number === number));
   if (!certificate) return <NotFoundPage />;
   return (
     <>

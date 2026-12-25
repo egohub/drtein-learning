@@ -1,18 +1,17 @@
 import { CircleCheck } from 'lucide-react';
-import { PAYMENT_METHODS, findCourse } from '@drtein/demo';
+import { PAYMENT_METHODS, findCourse } from '@drtein/data';
 import { Empty, PageHead, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import ListPage from '../components/ListPage.jsx';
 import OrderLinks from '../components/OrderLinks.jsx';
-import { STATUS_TONES, useOptions, usePersonName } from '../components/labels.js';
+import { STATUS_TONES, useOptions, personName } from '../components/labels.js';
 import { placedAt, usePeople } from '../services/peopleService.js';
 
 export function OrdersPage() {
   const { t, pick, formatPrice, formatDate } = useI18n();
   const { orders, students } = usePeople();
   const { options } = useOptions();
-  const nameOf = usePersonName();
-  const person = (o) => nameOf(students.find((s) => s.id === o.studentId));
+  const person = (o) => personName(students.find((s) => s.id === o.studentId));
   return (
     <ListPage
       page="orders" rows={orders} rowTo={(o) => `/orders/${o.id}`}

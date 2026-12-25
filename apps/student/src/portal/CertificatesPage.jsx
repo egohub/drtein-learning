@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Award, Check, ChevronRight, Circle } from 'lucide-react';
-import { accessibleIds, useDemo } from '@drtein/demo';
+import { accessibleIds, useStudent } from '@drtein/data';
 import { PageHead } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { certificateNeeds } from '../services/certificateService.js';
@@ -10,10 +10,10 @@ const Need = ({ met, children }) => <li>{met ? <Check size={18} aria-hidden="tru
 
 export default function CertificatesPage() {
   const { t, pick, formatDate } = useI18n();
-  const certificates = useDemo((s) => s.certificates);
-  const state = useDemo((s) => s);
-  const done = useDemo((s) => s.done);
-  const attempts = useDemo((s) => s.attempts);
+  const certificates = useStudent((s) => s.certificates);
+  const state = useStudent((s) => s);
+  const done = useStudent((s) => s.done);
+  const attempts = useStudent((s) => s.attempts);
   const waiting = accessibleIds(state).filter((id) => !certificates.some((c) => c.courseId === id));
   return (
     <>

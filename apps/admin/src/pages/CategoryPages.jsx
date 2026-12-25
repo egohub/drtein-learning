@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ChevronRight, Plus } from 'lucide-react';
-import { useCatalog } from '@drtein/demo';
+import { useCatalog } from '@drtein/data';
 import { PageHead } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import EditPage from '../components/EditPage.jsx';

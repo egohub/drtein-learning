@@ -1,84 +1,70 @@
-import { getCatalog, getState, normaliseShort, update, withActivity } from '@drtein/demo';
-import { issueCertificate } from './certificateService.js';
+import { call, getCatalog, getState, loadStudent, update } from '@drtein/data';
 
-/**
- * Drawing, timing and grading of exams. All of it must move to the server in Phase 8: here the answers
- * ship with the page. `questionsOf` leaves them out, so the exam screen can't show them by accident.
- */
-const shuffle = (list) => {
-  const out = [...list];
-  for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-};
-const byId = (id) => getCatalog().questions.find((q) => q.id === id);
-
+/** The database draws, times and marks every exam. The page only shows the questions and sends answers. */
 export const listExams = () => getCatalog().exams.filter((e) => e.status === 'available');
 export const findExam = (id) => getCatalog().exams.find((e) => e.id === id);
 export const attemptsLeft = (exam, attempts) => exam.maxAttempts - attempts.filter((a) => a.examId === exam.id).length;
-
-export function startExam(examId) {
-  const exam = findExam(examId);
-  const { exam: running, attempts } = getState();
-  if (running || attemptsLeft(exam, attempts) <= 0) return;
-  const startedAt = Date.now();
-  update(() => ({
-    exam: {
-      id: String(startedAt), examId, startedAt, deadline: startedAt + exam.minutes * 60000, answers: {},
-      items: shuffle(exam.bank.filter((id) => byId(id)?.status === 'active')).slice(0, exam.count).map((id) => ({ id, options: shuffle((byId(id).options ?? []).map((o) => o.id)) })),
-    },
-  }));
-}
-
-export const questionsOf = (items) =>
-  items.map(({ id, options }) => {
-    const { stem, type, options: all } = byId(id);
-    return { id, stem, type, options: options.map((o) => all.find((x) => x.id === o)).filter(Boolean) };
-  });
-
 export const isAnswered = (value) => (Array.isArray(value) ? value.length > 0 : Boolean(value?.trim()));
-export const saveAnswer = (questionId, value) =>
-  update((s) => (s.exam ? { exam: { ...s.exam, answers: { ...s.exam.answers, [questionId]: value } } } : {}));
 
-export function isRight(question, value) {
-  if (!isAnswered(value)) return false;
-  if (question.type === 'short') return question.answer.map(normaliseShort).includes(normaliseShort(value));
-  if (question.type === 'multiple') return value.length === question.answer.length && value.every((v) => question.answer.includes(v));
-  return value === question.answer;
+export async function startExam(examId) {
+  await call('start_exam', { exam: examId });
+  await loadStudent();
 }
 
-/** Grades the running exam once. Returns the attempt's id, or null when nothing is running. */
-export function submitExam() {
-  const { exam: running } = getState();
-  if (!running) return null;
-  const exam = findExam(running.examId);
-  const right = running.items.filter(({ id }) => isRight(byId(id), running.answers[id])).map(({ id }) => id);
-  const percent = Math.round((right.length / running.items.length) * 100);
-  const passed = percent >= exam.passPercent;
-  const attempt = { ...running, right, percent, passed, submittedAt: new Date(Math.min(Date.now(), running.deadline)).toISOString() };
-  update((s) => ({
-    exam: null,
-    attempts: [attempt, ...s.attempts],
-    activity: withActivity(s, { type: passed ? 'examPassed' : 'examFailed', courseId: exam.courseId }),
-  }));
-  issueCertificate(exam.courseId);
-  return attempt.id;
+/** Answers wait here until the server has them, so a lost connection doesn't lose one. */
+let unsaved = {};
+let timer;
+let saving = Promise.resolve();
+
+async function sendAnswers(attempt) {
+  clearTimeout(timer);
+  const batch = unsaved;
+  unsaved = {};
+  try {
+    for (const [question, value] of Object.entries(batch)) {
+      await call('save_answer', { attempt, question, value });
+      delete batch[question];
+    }
+  } catch (error) {
+    if (error.code === 'examOver') return; // The time is up, so there is nothing left to save.
+    unsaved = { ...batch, ...unsaved };
+    throw error;
+  }
+}
+const flush = (attempt) => {
+  saving = saving.catch(() => {}).then(() => sendAnswers(attempt));
+  return saving;
+};
+
+export function saveAnswer(question, value) {
+  const { exam } = getState();
+  if (!exam) return;
+  update(() => ({ exam: { ...exam, answers: { ...exam.answers, [question]: value } } }));
+  unsaved[question] = value;
+  clearTimeout(timer);
+  timer = setTimeout(() => flush(exam.id).catch(() => {}), 300);
 }
 
-/** Full questions with answers. Only for attempts that have been handed in. */
-export const reviewOf = (attempt) =>
-  attempt.items.map(({ id, options }) => {
-    const q = byId(id);
-    return { ...q, options: options.map((o) => q.options.find((x) => x.id === o)).filter(Boolean), given: attempt.answers[id], right: attempt.right.includes(id) };
-  });
+/** Hands in the running exam. Returns the attempt's id, or null when nothing is running. */
+export async function submitExam() {
+  const { exam } = getState();
+  if (!exam) return null;
+  await flush(exam.id);
+  await call('submit_exam', { attempt: exam.id });
+  unsaved = {};
+  await loadStudent();
+  return exam.id;
+}
 
-export function topicScores(attempt) {
+/** The questions with their answers. The database gives them only for an exam that has been handed in. */
+export const loadPaper = async (attemptId) => (await call('exam_paper', { attempt: attemptId })).questions;
+
+export const reviewOf = (attempt, paper) => paper.map((q) => ({ ...q, given: attempt.answers[q.id], right: attempt.right.includes(q.id) }));
+
+export function topicScores(attempt, paper) {
   const scores = {};
-  for (const { id } of attempt.items) {
-    const { topic } = byId(id);
-    scores[topic] ??= { id: topic, name: getCatalog().topics.find((x) => x.id === topic).name, right: 0, total: 0 };
+  for (const { id, topic } of paper) {
+    scores[topic] ??= { id: topic, name: getCatalog().topics.find((x) => x.id === topic)?.name, right: 0, total: 0 };
     scores[topic].total += 1;
     if (attempt.right.includes(id)) scores[topic].right += 1;
   }

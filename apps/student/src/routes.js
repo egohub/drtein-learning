@@ -1,11 +1,11 @@
-import { courses, ebooks, exams, lessons, sections } from '@drtein/demo/content';
+import { courses, ebooks, exams, lessons, sections } from '@drtein/data/content';
 
 /**
  * Every address known at build time. The build gives each one its own index.html so a refresh works on
  * GitHub Pages. Orders, results and certificates are made in the browser, so 404.html covers those.
  */
 export const STATIC_ROUTES = [
-  '/courses', '/instructors', '/login', '/register', '/forgot-password', '/verify',
+  '/courses', '/instructors', '/login', '/register', '/forgot-password', '/reset-password', '/verify',
   ...courses.map((c) => `/courses/${c.slug}`),
   ...['dashboard', 'my-courses', 'exams', 'results', 'ebooks', 'certificates', 'orders', 'profile', 'settings'].map((page) => `/learn/${page}`),
   ...sections.map((s) => `/learn/course/${s.courseId}`),

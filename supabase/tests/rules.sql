@@ -62,7 +62,7 @@ select t.no('second receipt while checking', $$select public.submit_receipt(t.my
 select t.no('student approves', $$select public.decide_order(t.my(), true)$$, 'noPermission');
 
 select t.be('bob');
-select t.ok('others see nothing', (select count(*) = 0 from public.orders) and (select count(*) = 0 from public.order_events) and (select count(*) = 0 from storage.objects) and (select count(*) = 0 from public.enrollments));
+select t.ok('others see nothing', (select count(*) = 0 from public.orders) and (select count(*) = 0 from public.order_events) and (select count(*) = 0 from storage.objects) and (select count(*) = 0 from public.enrollments) and (select count(*) = 0 from public.course_progress));
 select public.create_order('resp-full', 'kbzpay');
 insert into storage.objects (bucket_id, name) values ('receipts', t.path(t.my()));
 select public.submit_receipt(t.my(), 'A1', t.path(t.my()));
@@ -94,13 +94,14 @@ select t.no('lesson of a course not owned', $$select t.be('bob'); select public.
 select t.be('ann');
 select public.record_progress(id, 0) from public.lessons where id like 'resp-overview%';
 select t.ok('watched lessons finish', (select bool_and(public.record_progress(id, 100000)) from public.lessons where id like 'resp-overview%'));
+select t.ok('progress counted', (select finished = (select count(*) from public.lessons where id like 'resp-overview%') from public.course_progress));
 select t.ok('no certificate before the exam', (select count(*) = 0 from public.certificates));
 
 -- Exam
 create table t.exam (id uuid); grant all on t.exam to public;
 insert into t.exam select public.start_exam('resp-overview-exam');
 select t.ok('starting again returns the same exam', public.start_exam('resp-overview-exam') = (select id from t.exam));
-select t.ok('six questions, no answers', jsonb_array_length(public.exam_paper(id)) = 6 and public.exam_paper(id)::text not like '%"answer"%' and public.exam_paper(id)::text not like '%"explanation"%') from t.exam;
+select t.ok('six questions, no answers', jsonb_array_length(public.exam_paper(id) -> 'questions') = 6 and (public.exam_paper(id) ->> 'secondsLeft')::numeric between 500 and 600 and public.exam_paper(id)::text not like '%"answer"%' and public.exam_paper(id)::text not like '%"explanation"%') from t.exam;
 select t.be('bob');
 select t.ok('paper of someone else', public.exam_paper(id) is null) from t.exam;
 select t.no('answer for someone else', $$select public.save_answer((select id from t.exam), 'rq1', '"a"')$$, 'examOver');

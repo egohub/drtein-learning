@@ -1,9 +1,10 @@
-import { useCatalog } from '@drtein/demo';
+import { useCatalog } from '@drtein/data';
 import { Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import EditPage from '../components/EditPage.jsx';
 import ListPage from '../components/ListPage.jsx';
 import { STATUS_TONES, useOptions } from '../components/labels.js';
+import { usePeople } from '../services/peopleService.js';
 
 const isPast = (date) => Boolean(date) && new Date(`${date}T23:59:59`) < new Date();
 const statusOf = (c) => {
@@ -16,6 +17,8 @@ export function CouponsPage() {
   const { options } = useOptions();
   const coupons = useCatalog((c) => c.coupons);
   const courses = useCatalog((c) => c.courses);
+  const { orders } = usePeople();
+  const used = (c) => orders.filter((o) => o.coupon === c.code && ['checking', 'approved'].includes(o.status)).length;
   return (
     <ListPage
       page="coupons" rows={coupons} newTo="/coupons/new" rowTo={(c) => `/coupons/${c.id}`} searchText={(c) => c.code}
@@ -24,7 +27,7 @@ export function CouponsPage() {
         { key: 'code', cell: (c) => c.code },
         { key: 'discount', cell: (c) => (c.kind === 'percent' ? `${formatNumber(c.amount)}%` : formatPrice(c.amount)) },
         { key: 'course', cell: (c) => (c.courseId ? pick(courses.find((x) => x.id === c.courseId).title) : t('coupons.allCourses')) },
-        { key: 'used', cell: (c) => (c.maxUses ? t('coupons.usedOf', { used: c.used, max: c.maxUses }) : formatNumber(c.used)) },
+        { key: 'used', cell: (c) => (c.maxUses ? t('coupons.usedOf', { used: used(c), max: c.maxUses }) : formatNumber(used(c))) },
         { key: 'expires', cell: (c) => (c.expiresAt ? formatDate(c.expiresAt) : t('coupons.never')) },
         { key: 'status', cell: (c) => <Tag tone={STATUS_TONES[statusOf(c)]}>{t(`status.${statusOf(c)}`)}</Tag> },
       ]}
@@ -40,7 +43,7 @@ export function CouponEditPage() {
   return (
     <EditPage
       table="coupons" nameOf={(c) => c.code} deletable
-      blank={{ kind: 'percent', courseId: '', active: 'yes', used: 0 }}
+      blank={{ kind: 'percent', courseId: '', active: 'yes' }}
       toForm={(c) => ({ ...c, percent: isPercent(c) ? c.amount : '', fixed: isPercent(c) ? '' : c.amount, active: c.active === false ? 'no' : 'yes' })}
       toRecord={({ percent, fixed, ...c }) => ({ ...c, code: c.code.toUpperCase(), active: c.active === 'yes', amount: isPercent(c) ? percent : fixed })}
       fields={[

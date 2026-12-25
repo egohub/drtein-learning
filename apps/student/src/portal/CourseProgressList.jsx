@@ -1,12 +1,12 @@
 import { Link } from 'react-router';
-import { useDemo } from '@drtein/demo';
+import { useStudent } from '@drtein/data';
 import { Curve, Progress } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { courseProgress, findCourse } from '../services/studentService.js';
 
 export default function CourseProgressList({ ids, headingLevel: Heading = 'h2' }) {
   const { t, pick } = useI18n();
-  const done = useDemo((s) => s.done);
+  const done = useStudent((s) => s.done);
   return (
     <ul className="my-courses">
       {ids.map((id) => {

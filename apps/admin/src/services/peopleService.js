@@ -1,133 +1,71 @@
-import { useMemo } from 'react';
-import { findCourse, getState, lessonsDone, respond, update, updateCatalog, useCatalog, useDemo, withActivity } from '@drtein/demo';
-import { fail, getAdmin, requirePermission, updateAdmin, useAdmin, writeLog } from './adminStore.js';
+import { ORDER_COLUMNS, call, loadCatalog, rows, toOrder } from '@drtein/data';
+import { getAdmin, loadLog, loadStaff, refresh, updateAdmin, useAdmin } from './adminStore.js';
 
-/** The student whose data the student site keeps in this browser. The others are made up. */
-export const LIVE = 'live';
-const LIVE_EMAIL = 'sample.student@example.com';
-
-const byNewest = (list, date) => list.sort((a, b) => new Date(date(b)) - new Date(date(a)));
-export const placedAt = (order) => order.history[0].at;
+export const placedAt = (order) => order.createdAt;
 export const decidedAt = (order) => order.history.at(-1).at;
 
-function mergePeople(admin, live) {
-  const progress = Object.fromEntries([...Object.keys(live.enrolled), ...Object.keys(live.viaPlan)].map((id) => [id, lessonsDone(id, live.done)]));
-  const { name, suspended, enrolled, viaPlan, subscription } = live;
-  const joinedAt = live.activity.at(-1)?.at ?? new Date().toISOString();
-  const mine = (list) => list.map((r) => ({ ...r, studentId: LIVE }));
-  return {
-    students: byNewest([{ id: LIVE, name, email: LIVE_EMAIL, joinedAt, suspended, enrolled, viaPlan, subscription, progress }, ...admin.students], (s) => s.joinedAt),
-    orders: byNewest([...mine(live.orders), ...admin.orders], placedAt),
-    attempts: byNewest([
-      ...mine(live.attempts).map((a) => ({ ...a, items: a.items.map((i) => i.id), wrong: a.items.map((i) => i.id).filter((id) => !a.right.includes(id)) })),
-      ...admin.attempts,
-    ], (a) => a.submittedAt),
-    certificates: byNewest([...mine(live.certificates), ...admin.certificates], (c) => c.completedAt),
+const withStudent = ({ userId, ...row }) => ({ ...row, studentId: userId });
+const newest = (order, more) => ({ order, ascending: false, ...more });
+
+/** Students, orders, results and certificates. The database leaves out what the role may not see. */
+export async function loadPeople() {
+  const [profiles, enrollments, subscriptions, progress, orders, attempts, certificates] = await Promise.all([
+    rows('profiles', newest('joined_at')),
+    rows('enrollments', { order: ['user_id', 'course_id'] }),
+    rows('subscriptions', { order: 'user_id' }),
+    rows('course_progress', { order: ['user_id', 'course_id'] }),
+    rows('orders', newest('created_at', { select: ORDER_COLUMNS })),
+    rows('attempts', newest('submitted_at', { select: 'id, user_id, exam_id, submitted_at, asked, right_ids, percent, passed', filter: (q) => q.not('submitted_at', 'is', null) })),
+    rows('certificates', newest('completed_at')),
+  ]);
+  const byStudent = (list, value) => {
+    const found = {};
+    for (const r of list) (found[r.userId] ??= {})[r.courseId] = value(r);
+    return found;
   };
+  const enrolled = byStudent(enrollments.filter((e) => !e.viaPlan), (e) => e.createdAt);
+  const viaPlan = byStudent(enrollments.filter((e) => e.viaPlan), (e) => e.createdAt);
+  const finished = byStudent(progress, (p) => p.finished);
+  const plans = Object.fromEntries(subscriptions.map((s) => [s.userId, s]));
+  updateAdmin(() => ({
+    students: profiles.map((p) => ({ ...p, enrolled: enrolled[p.id] ?? {}, viaPlan: viaPlan[p.id] ?? {}, progress: finished[p.id] ?? {}, subscription: plans[p.id] ?? null })),
+    orders: orders.map(toOrder).map(withStudent),
+    attempts: attempts.map(({ rightIds, asked, ...a }) => withStudent({ ...a, items: asked, wrong: asked.filter((id) => !rightIds.includes(id)) })),
+    certificates: certificates.map(withStudent),
+  }));
 }
 
-export function usePeople() {
-  const admin = useAdmin((s) => s);
-  const live = useDemo((s) => s);
-  const lessons = useCatalog((c) => c.lessons);
-  // The lesson list decides how many of the finished lessons still count.
-  return useMemo(() => mergePeople(admin, live), [admin, live, lessons]);
+/** Everything the app shows, or nothing more than the staff list for someone who isn't active staff. */
+export async function loadAdmin() {
+  await loadStaff();
+  const { staff, userId } = getAdmin();
+  if (staff.some((m) => m.id === userId && m.active)) await Promise.all([loadCatalog('staff', true), loadPeople(), loadLog()]);
 }
 
-const nameOf = (id) => (id === LIVE ? getState().name || LIVE_EMAIL : getAdmin().students.find((s) => s.id === id)?.name);
-const allOrders = () => mergePeople(getAdmin(), getState()).orders;
-
-/** Writes to whichever store holds the student's rows. `change` gets the student and returns new fields. */
-function patchStudent(id, change) {
-  if (id === LIVE) update(change);
-  else updateAdmin((s) => ({ students: s.students.map((p) => (p.id === id ? { ...p, ...change(p) } : p)) }));
-}
+export const usePeople = () => useAdmin((s) => s);
 
 /** Other orders that carry the same transaction number. */
 export const sameReference = (order, orders) => (order.reference ? orders.filter((o) => o.id !== order.id && o.reference === order.reference) : []);
 
-/**
- * Approves or rejects one receipt. The state is read again after the wait, so a second click or a second
- * member of staff can't decide an order twice. The backend has to do this in one transaction.
- */
+const change = (name) => async (args) => {
+  await call(name, args);
+  await refresh(loadPeople);
+};
+const [decide, suspend, give, remove, extend, end, revoke] = ['decide_order', 'set_suspended', 'give_course', 'remove_course', 'extend_subscription', 'end_subscription', 'set_revoked'].map(change);
+
+/** The database decides an order once only, even if two members of staff press at the same moment. */
 export async function decideOrder(id, approve, reason) {
-  requirePermission('payments');
-  await respond();
-  const orders = allOrders();
-  const order = orders.find((o) => o.id === id);
-  if (order?.status !== 'checking') throw fail('alreadyDecided');
-  const student = mergePeople(getAdmin(), getState()).students.find((s) => s.id === order.studentId);
-  if (approve && sameReference(order, orders).some((o) => o.status === 'approved')) throw fail('referenceUsed');
-  if (approve && student.enrolled[order.courseId]) throw fail('alreadyOwned');
-
-  const status = approve ? 'approved' : 'rejected';
-  const at = new Date().toISOString();
-  const decide = (o) => (o.id === id ? { ...o, status, reason: approve ? undefined : reason, history: [...o.history, { status, at, by: getAdmin().userId }] } : o);
-  if (order.studentId === LIVE) update((s) => ({ orders: s.orders.map(decide) }));
-  else updateAdmin((s) => ({ orders: s.orders.map(decide) }));
-  if (approve) {
-    patchStudent(order.studentId, (s) => ({
-      enrolled: { ...s.enrolled, [order.courseId]: at },
-      ...(order.studentId === LIVE ? { activity: withActivity(s, { type: 'approved', courseId: order.courseId }) } : {}),
-    }));
-    if (order.coupon) updateCatalog((c) => ({ coupons: c.coupons.map((k) => (k.code === order.coupon ? { ...k, used: k.used + 1 } : k)) }));
+  try {
+    await decide({ order_id: id, approve, reject_reason: reason });
+  } catch (error) {
+    if (error.code === 'alreadyDecided') await refresh(loadPeople);
+    throw error;
   }
-  writeLog(status, id);
 }
-
-export async function setSuspended(id, suspended) {
-  requirePermission('students');
-  await respond();
-  patchStudent(id, () => ({ suspended }));
-  writeLog(suspended ? 'suspended' : 'reopened', nameOf(id));
-}
-
-export async function giveCourse(id, courseId) {
-  requirePermission('students');
-  await respond();
-  patchStudent(id, (s) => ({ enrolled: { ...s.enrolled, [courseId]: new Date().toISOString() } }));
-  writeLog('accessGiven', `${nameOf(id)}, ${findCourse(courseId).title.en}`);
-}
-
-export async function removeCourse(id, courseId) {
-  requirePermission('students');
-  await respond();
-  patchStudent(id, (s) => {
-    const { [courseId]: _, ...enrolled } = s.enrolled;
-    return { enrolled };
-  });
-  writeLog('accessRemoved', `${nameOf(id)}, ${findCourse(courseId).title.en}`);
-}
-
-/** Adds a month or a year, after the time that's left if the subscription is still running. */
-export async function extendSubscription(id, plan) {
-  requirePermission('payments');
-  await respond();
-  patchStudent(id, ({ subscription }) => {
-    const now = new Date();
-    const running = subscription && new Date(subscription.endsAt) > now;
-    const ends = running ? new Date(subscription.endsAt) : now;
-    const day = ends.getDate();
-    ends.setMonth(ends.getMonth() + (plan === 'yearly' ? 12 : 1));
-    if (ends.getDate() !== day) ends.setDate(0); // 31 January plus a month is the end of February.
-    return { subscription: { plan, startedAt: running ? subscription.startedAt : new Date().toISOString(), endsAt: ends.toISOString() } };
-  });
-  writeLog('subscriptionExtended', nameOf(id));
-}
-
-export async function endSubscription(id) {
-  requirePermission('payments');
-  await respond();
-  patchStudent(id, (s) => ({ subscription: { ...s.subscription, endsAt: new Date().toISOString() } }));
-  writeLog('subscriptionEnded', nameOf(id));
-}
-
+export const setSuspended = (student, stop) => suspend({ student, stop });
+export const giveCourse = (student, course) => give({ student, course });
+export const removeCourse = (student, course) => remove({ student, course });
+export const extendSubscription = (student, plan) => extend({ student, wanted_plan: plan });
+export const endSubscription = (student) => end({ student });
 /** A cancelled certificate keeps its number, so a check can say that it was cancelled. */
-export async function setRevoked(certificate, revoked) {
-  requirePermission('students');
-  await respond();
-  const change = (list) => list.map((c) => (c.number === certificate.number ? { ...c, revokedAt: revoked ? new Date().toISOString() : undefined } : c));
-  if (certificate.studentId === LIVE) update((s) => ({ certificates: change(s.certificates) }));
-  else updateAdmin((s) => ({ certificates: change(s.certificates) }));
-  writeLog(revoked ? 'certificateCancelled' : 'certificateRestored', certificate.number);
-}
+export const setRevoked = (certificate, stop) => revoke({ certificate_number: certificate.number, revoke: stop });

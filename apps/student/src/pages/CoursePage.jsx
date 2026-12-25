@@ -1,10 +1,11 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Check, ChevronLeft, PlayCircle } from 'lucide-react';
-import { hasAccess, isRunning, useDemo } from '@drtein/demo';
+import { hasAccess, isRunning, useStudent } from '@drtein/data';
 import { Curve, usePageTitle, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { CourseGrid, CourseRequestState } from '../components/CourseGrid.jsx';
+import { FormFailure } from '../components/AuthPage.jsx';
 import { useCourseLabels } from '../hooks/useCourseLabels.js';
 import { getCourse } from '../services/courseService.js';
 import { startCourse } from '../services/studentService.js';
@@ -14,19 +15,31 @@ import NotFoundPage from './NotFoundPage.jsx';
 function CourseAction({ course }) {
   const { t } = useI18n();
   const navigate = useNavigate();
-  const signedIn = useDemo((s) => s.session);
-  const owned = useDemo((s) => hasAccess(s, course.id)) && signedIn;
-  const subscribed = useDemo((s) => isRunning(s.subscription)) && signedIn;
+  const signedIn = useStudent((s) => s.session);
+  const owned = useStudent((s) => hasAccess(s, course.id)) && signedIn;
+  const subscribed = useStudent((s) => isRunning(s.subscription)) && signedIn;
   const { cta, to } = useCourseLabels(course);
+  const [state, setState] = useState({ sending: false, failure: null });
 
   if (owned) return <Link to={`/learn/course/${course.id}`} className="btn btn-primary">{t('course.open')}</Link>;
   if (course.status === 'soon') return <p className="course-buy__soon">{t('course.soonNote')}</p>;
   if ((course.access === 'free' && signedIn) || (course.access === 'subscription' && subscribed)) {
-    const start = () => {
-      startCourse(course);
-      navigate(`/learn/course/${course.id}`);
+    const start = async () => {
+      if (state.sending) return;
+      setState({ sending: true, failure: null });
+      try {
+        await startCourse(course);
+        navigate(`/learn/course/${course.id}`);
+      } catch (error) {
+        setState({ sending: false, failure: error.code ?? 'network' });
+      }
     };
-    return <button type="button" className="btn btn-primary" onClick={start}>{t(course.access === 'free' ? 'course.startFree' : 'course.start')}</button>;
+    return (
+      <>
+        <button type="button" className="btn btn-primary" onClick={start} aria-disabled={state.sending}>{state.sending ? t('auth.sending') : t(course.access === 'free' ? 'course.startFree' : 'course.start')}</button>
+        <FormFailure code={state.failure} />
+      </>
+    );
   }
   return (
     <>

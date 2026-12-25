@@ -19,6 +19,12 @@ create function private.has_access(course text) returns boolean language sql sta
       and (not e.via_plan or exists (select 1 from public.subscriptions s where s.user_id = e.user_id and s.ends_at > now()))
   )
 $$;
+/* Anything that names the course keeps it readable, so an old order or certificate can still show its title. */
+create function private.is_mine(course text) returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.enrollments e where e.user_id = (select auth.uid()) and e.course_id = course)
+    or exists (select 1 from public.orders o where o.user_id = (select auth.uid()) and o.course_id = course)
+    or exists (select 1 from public.certificates c where c.user_id = (select auth.uid()) and c.course_id = course)
+$$;
 create function private.course_of_lesson(lesson text) returns text language sql stable security definer set search_path = '' as $$
   select s.course_id from public.lessons l join public.sections s on s.id = l.section_id where l.id = lesson
 $$;
@@ -46,7 +52,7 @@ create policy read on public.categories for select using (true);
 create policy read on public.instructors for select using (true);
 create policy read on public.plans for select using (true);
 create policy read on public.topics for select to authenticated using (true);
-create policy read on public.courses for select using (status <> 'draft' or (select private.can('content')) or private.has_access(id));
+create policy read on public.courses for select using (status <> 'draft' or (select private.is_staff()) or private.is_mine(id));
 create policy read on public.sections for select using (exists (select 1 from public.courses c where c.id = course_id));
 create policy read on public.lessons for select using (exists (select 1 from public.sections s where s.id = section_id));
 create policy read on public.ebooks for select to authenticated using (status = 'available' or (select private.can('content')));
@@ -81,7 +87,8 @@ revoke delete on public.courses, public.questions, public.exams from authenticat
 grant select on public.profiles, public.staff, public.role_permissions, public.orders, public.order_events, public.enrollments, public.subscriptions,
   public.lesson_progress, public.attempts, public.certificates, public.activity, public.audit_log to authenticated;
 grant update (name) on public.profiles to authenticated;
-create policy read on public.profiles for select to authenticated using (id = (select auth.uid()) or (select private.can('students')) or (select private.can('payments')) or (select private.can('reports')));
+create policy read on public.profiles for select to authenticated using (id = (select auth.uid()) or (select private.can('students')) or (select private.can('payments')) or (select private.can('reports'))
+  or ((select private.can('settings')) and exists (select 1 from public.staff s where s.user_id = id)));
 create policy rename on public.profiles for update to authenticated using (id = (select auth.uid())) with check (id = (select auth.uid()));
 create policy read on public.staff for select to authenticated using ((select private.is_staff()));
 create policy read on public.role_permissions for select to authenticated using ((select private.is_staff()));
@@ -94,6 +101,14 @@ create policy read on public.attempts for select to authenticated using (user_id
 create policy read on public.certificates for select to authenticated using (user_id = (select auth.uid()) or (select private.can('students')));
 create policy read on public.activity for select to authenticated using (user_id = (select auth.uid()));
 create policy read on public.audit_log for select to authenticated using ((select private.can('reports')));
+
+-- Lessons finished for each student and course. The reader's own rights decide which rows count.
+create view public.course_progress with (security_invoker = true) as
+  select p.user_id, s.course_id, count(*)::int as finished
+  from public.lesson_progress p join public.lessons l on l.id = p.lesson_id join public.sections s on s.id = l.section_id
+  where p.done_at is not null group by p.user_id, s.course_id;
+revoke all on public.course_progress from anon, authenticated;
+grant select on public.course_progress to authenticated;
 
 -- Receipts: a private bucket. Files are named <student>/<order>/<anything>.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('receipts', 'receipts', false, 5242880, array['image/jpeg', 'image/png', 'image/webp', 'image/heic']);

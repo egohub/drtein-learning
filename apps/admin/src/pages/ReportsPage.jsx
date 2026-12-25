@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Download } from 'lucide-react';
-import { findCourse, getLessons, useCatalog } from '@drtein/demo';
+import { findCourse, getLessons, useCatalog } from '@drtein/data';
 import { PageHead, Progress, SegmentedControl } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import MonthlyIncome from '../components/MonthlyIncome.jsx';
-import { usePersonName } from '../components/labels.js';
+import { personName } from '../components/labels.js';
 import { decidedAt, usePeople } from '../services/peopleService.js';
 import { completion, downloadCsv, incomeReport, isWithin, lastMonths, passRate, questionDifficulty } from '../services/reportService.js';
 
@@ -30,7 +30,6 @@ export default function ReportsPage() {
   const [period, setPeriod] = useState(6);
   const people = usePeople();
   const catalog = useCatalog((c) => c);
-  const personName = usePersonName();
 
   const months = lastMonths(period);
   const span = { start: months[0].start, end: months.at(-1).end };

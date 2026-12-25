@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ImageOff, TriangleAlert } from 'lucide-react';
-import { REJECT_REASONS, findCourse, readReceipt } from '@drtein/demo';
-import { Field, PageHead, Tag } from '@drtein/ui';
+import { REJECT_REASONS, findCourse, receiptUrl } from '@drtein/data';
+import { Field, PageHead, Tag, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { Failure, useAction } from '../components/actions.jsx';
-import { STATUS_TONES, useOptions, usePersonName } from '../components/labels.js';
+import { STATUS_TONES, useOptions, personName } from '../components/labels.js';
 import { useAdmin, useCan } from '../services/adminStore.js';
 import { decideOrder, sameReference, usePeople } from '../services/peopleService.js';
 import NotFoundPage from './NotFoundPage.jsx';
@@ -43,13 +43,16 @@ function Decision({ order }) {
 
 function Receipt({ order }) {
   const { t } = useI18n();
-  const image = readReceipt(order.id);
+  const path = order.receiptPath;
+  const { status, data: image, retry } = useRequest(useCallback(async () => (path ? receiptUrl(path) : null), [path]));
   return (
     <section>
       <h2>{t('order.receipt')}</h2>
-      {image
+      {status === 'loading' && <p className="receipt receipt--none" role="status">{t('common.loading')}</p>}
+      {status === 'error' && <p className="receipt receipt--none" role="alert">{t('order.imageFailed')} <button type="button" className="text-button" onClick={retry}>{t('common.retry')}</button></p>}
+      {status === 'ready' && (image
         ? <img src={image} alt={t('order.receiptAlt', { id: order.id })} className="receipt" />
-        : <p className="receipt receipt--none"><ImageOff size={24} aria-hidden="true" />{order.reference ? t('order.noImage') : t('order.noReceipt')}</p>}
+        : <p className="receipt receipt--none"><ImageOff size={24} aria-hidden="true" />{t('order.noReceipt')}</p>)}
     </section>
   );
 }
@@ -60,7 +63,6 @@ export default function OrderPage() {
   const { orders, students } = usePeople();
   const staff = useAdmin((s) => s.staff);
   const can = useCan();
-  const nameOf = usePersonName();
   const order = orders.find((o) => o.id === id);
   if (!order) return <NotFoundPage />;
 
@@ -68,7 +70,7 @@ export default function OrderPage() {
   const twins = sameReference(order, orders);
   const next = orders.filter((o) => o.status === 'checking' && o.id !== id).at(-1);
   const facts = [
-    ['student', can('students') ? <Link to={`/students/${student.id}`}>{nameOf(student)}</Link> : nameOf(student)],
+    ['student', can('students') ? <Link to={`/students/${student.id}`}>{personName(student)}</Link> : personName(student)],
     ['course', pick(findCourse(order.courseId).title)],
     ['amount', formatPrice(order.amount)],
     ...(order.coupon ? [['coupon', order.coupon]] : []),

@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { Award, BookOpen, ChevronRight, CircleCheck, CirclePlay, ClipboardList } from 'lucide-react';
-import { hasAccess, useDemo } from '@drtein/demo';
+import { hasAccess, useStudent } from '@drtein/data';
 import { PageHead, Progress } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
@@ -12,10 +12,10 @@ export default function MyCoursePage() {
   const { t, pick, formatClock } = useI18n();
   const { id } = useParams();
   const course = findCourse(id);
-  const owned = useDemo((s) => hasAccess(s, id));
-  const done = useDemo((s) => s.done);
-  const attempts = useDemo((s) => s.attempts);
-  const certificate = useDemo((s) => s.certificates.find((c) => c.courseId === id));
+  const owned = useStudent((s) => hasAccess(s, id));
+  const done = useStudent((s) => s.done);
+  const attempts = useStudent((s) => s.attempts);
+  const certificate = useStudent((s) => s.certificates.find((c) => c.courseId === id));
   if (!course) return <NotFoundPage />;
   if (!owned) return <NoAccess course={course} />;
 

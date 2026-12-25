@@ -1,45 +1,43 @@
-import { createStore } from '@drtein/demo';
-import { samplePeople, sampleStaff } from '../mocks/people.js';
+import { createStore, getState, loadCatalog, rows, run, supabase } from '@drtein/data';
 
-/** What only the admin app knows. The sample student and the course catalogue live in @drtein/demo. */
-const initial = () => ({
-  userId: null,
-  staff: sampleStaff,
-  /** The owner can do everything, so it isn't listed. */
-  permissions: { editor: ['content'], finance: ['payments', 'reports'], support: ['students'] },
-  ...samplePeople(),
-  log: [],
-});
+/** What only the admin app loads. The course catalogue lives in @drtein/data. */
+const initial = () => ({ userId: null, staff: [], permissions: { editor: [], finance: [], support: [] }, students: [], orders: [], attempts: [], certificates: [], log: [] });
 
-const store = createStore('drtein.demo.admin', initial);
+const store = createStore(initial);
 export const getAdmin = store.get;
 export const useAdmin = store.use;
 export const updateAdmin = store.update;
-export const resetAdmin = () => store.update((s) => ({ ...initial(), userId: s.userId }));
 
-export const signIn = (userId) => updateAdmin(() => ({ userId }));
-export const signOut = () => updateAdmin(() => ({ userId: null }));
+// Nothing of one person's work stays on the page for the next.
+supabase.auth.onAuthStateChange((event, session) => {
+  if (getAdmin().userId && getAdmin().userId !== session?.user.id) store.update(initial);
+});
 
 const currentUser = (s) => s.staff.find((m) => m.id === s.userId && m.active) ?? null;
+/** The signed-in member of staff, or null for anyone else. */
 export const useUser = () => useAdmin(currentUser);
 
-const allows = (s, permission) => {
-  const user = currentUser(s);
-  if (!user) return false;
-  return !permission || user.role === 'owner' || (s.permissions[user.role] ?? []).includes(permission);
-};
+/** Hides what a role can't use. The database enforces the same rules on every read and write. */
 export const useCan = () => {
-  const state = useAdmin((s) => s);
-  return (permission) => allows(state, permission);
+  const { permissions } = useAdmin((s) => s);
+  const user = useUser();
+  return (permission) => Boolean(user) && (!permission || user.role === 'owner' || permissions[user.role].includes(permission));
 };
 
-export const fail = (code) => Object.assign(new Error(code), { code });
-
-/** Every write starts here. The page hides what a role can't use, but only the backend can enforce it. */
-export function requirePermission(permission) {
-  if (!allows(getAdmin(), permission)) throw fail('noPermission');
+export async function loadStaff() {
+  const { userId } = getState();
+  const [staff, granted] = await Promise.all([rows('staff', { select: '*, profiles(email)', order: 'name' }), run(supabase.from('role_permissions').select())]);
+  updateAdmin(() => ({
+    userId,
+    staff: staff.map(({ userId: id, profiles, ...member }) => ({ ...member, id, email: profiles?.email ?? '' })),
+    permissions: Object.fromEntries(['editor', 'finance', 'support'].map((role) => [role, granted.filter((g) => g.role === role).map((g) => g.permission)])),
+  }));
+}
+export async function loadLog() {
+  const log = await run(supabase.from('audit_log').select('id, at, by:by_name, action, target').order('id', { ascending: false }).limit(300));
+  updateAdmin(() => ({ log }));
 }
 
-/** `target` is a title ({ my, en }) or a plain name. */
-export const writeLog = (action, target) =>
-  updateAdmin((s) => ({ log: [{ at: new Date().toISOString(), by: s.userId, action, target }, ...s.log].slice(0, 300) }));
+/** Shows a saved change. If only this part fails, the change is still saved, and the next refresh shows it. */
+export const refresh = (...loads) => Promise.all([...loads, loadLog].map((load) => load())).catch(() => {});
+export const refreshCatalog = () => loadCatalog('staff', true);

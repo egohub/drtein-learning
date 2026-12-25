@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Menu } from 'lucide-react';
-import { useDemo } from '@drtein/demo';
+import { useStudent } from '@drtein/data';
 import { Dialog, LanguageSwitcher, Logo, ThemeToggle } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 
@@ -13,7 +13,7 @@ const LINKS = [
 export default function SiteHeader() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
-  const signedIn = useDemo((s) => s.session);
+  const signedIn = useStudent((s) => s.session);
   const close = () => setOpen(false);
 
   return (

@@ -1,12 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { Award, BookOpen, ChartColumn, ClipboardList, CloudOff, ExternalLink, FileQuestion, GraduationCap, History, House, ListVideo, Lock, LogOut, Menu, ReceiptText, Repeat, Settings, ShieldCheck, Tags, TicketPercent, UserRound, Users, Wallet } from 'lucide-react';
-import { respond } from '@drtein/demo';
+import { signOut, useStudent } from '@drtein/data';
 import { Dialog, LanguageSwitcher, Logo, StatusMessage, ThemeToggle, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { PAGES } from '../pages.js';
-import { signOut, useCan, useUser } from '../services/adminStore.js';
-import { usePeople } from '../services/peopleService.js';
+import { useCan, useUser } from '../services/adminStore.js';
+import { loadAdmin, usePeople } from '../services/peopleService.js';
 
 const ICONS = {
   '': House, payments: Wallet, orders: ReceiptText, subscriptions: Repeat, coupons: TicketPercent, courses: GraduationCap, lessons: ListVideo,
@@ -53,16 +53,67 @@ function AdminNav({ pages, waiting, onNavigate }) {
   );
 }
 
+const REFRESH_AFTER = 30000;
+/** New orders show when staff come back to the page. */
+function useFreshAdmin() {
+  useEffect(() => {
+    let last = Date.now();
+    const again = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - last < REFRESH_AFTER) return;
+      last = Date.now();
+      loadAdmin().catch(() => {});
+    };
+    document.addEventListener('visibilitychange', again);
+    window.addEventListener('focus', again);
+    return () => {
+      document.removeEventListener('visibilitychange', again);
+      window.removeEventListener('focus', again);
+    };
+  }, []);
+}
+
+function Loading() {
+  const { t } = useI18n();
+  return <div className="portal__loading" role="status" aria-label={t('common.loading')}><span /><span /><span /></div>;
+}
+
+/** Signing in, then loading, then the pages. Someone without a staff account stops here. */
 export default function AdminLayout() {
+  const session = useStudent((s) => s.session);
+  const { pathname } = useLocation();
+  if (session === undefined) return <Loading />;
+  if (!session) return <Navigate to="/login" replace state={{ from: pathname }} />;
+  return <Gate />;
+}
+
+function Gate() {
   const { t } = useI18n();
   const user = useUser();
+  const { status, retry } = useRequest(loadAdmin);
+  useFreshAdmin();
+  if (user && status === 'ready') return <Admin user={user} />;
+  return (
+    <main id="main" tabIndex={-1} className="login">
+      {status === 'loading' && <Loading />}
+      {status === 'error' && <StatusMessage role="alert" icon={CloudOff} title={t('common.loadFailed')} body={t('common.loadFailedBody')} actionLabel={t('common.retry')} onAction={retry} />}
+      {status === 'ready' && (
+        <div className="box">
+          <h1>{t('login.notStaff')}</h1>
+          <p>{t('login.notStaffBody')}</p>
+          <button type="button" className="btn btn-primary" onClick={signOut}>{t('layout.logout')}</button>
+        </div>
+      )}
+    </main>
+  );
+}
+
+function Admin({ user }) {
+  const { t } = useI18n();
   const can = useCan();
   const { pathname } = useLocation();
-  const { status, retry } = useRequest(respond);
   const { orders } = usePeople();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  if (!user) return <Navigate to="/login" replace state={{ from: pathname }} />;
 
   const pages = PAGES.filter((p) => can(p.needs));
   const tabs = TAB_ORDER.filter((page) => pages.some((p) => p.page === page)).slice(0, 4);
@@ -84,9 +135,7 @@ export default function AdminLayout() {
       </header>
       <aside className="portal__side"><AdminNav pages={pages} waiting={waiting} /></aside>
       <main id="main" tabIndex={-1} className="portal__main">
-        {status === 'loading' && <div className="portal__loading" role="status" aria-label={t('common.loading')}><span /><span /><span /></div>}
-        {status === 'error' && <StatusMessage role="alert" icon={CloudOff} title={t('common.loadFailed')} body={t('common.loadFailedBody')} actionLabel={t('common.retry')} onAction={retry} />}
-        {status === 'ready' && (allowed ? <Outlet /> : <StatusMessage icon={Lock} title={t('layout.noAccess')} body={t('layout.noAccessBody', { role: t(`roles.${user.role}`) })} />)}
+        {allowed ? <Outlet /> : <StatusMessage icon={Lock} title={t('layout.noAccess')} body={t('layout.noAccessBody', { role: t(`roles.${user.role}`) })} />}
       </main>
       <nav className="portal__tabs" aria-label={t('layout.quickMenu')} style={{ gridTemplateColumns: `repeat(${tabs.length + 1}, minmax(0, 1fr))` }}>
         {tabs.map((page) => <PageLink key={page} page={page} short waiting={waiting} />)}

@@ -2,8 +2,8 @@
 
 Online medical education platform for doctors and health professionals in Myanmar, in Burmese and English.
 
-**Status:** design sample. The public pages, student portal and admin dashboard are built with sample data; the backend is not. Nothing typed into either app is sent anywhere, and every change stays in the browser. Course names and prices come from the PHYSIOLOGY101 site; the lessons, exam questions and eBook are samples that a clinician hasn't reviewed.
-Live sample: https://egohub.github.io/drtein-learning/ and https://egohub.github.io/drtein-learning/admin/
+**Status:** in testing. Both apps run on a real database with real accounts. Videos are a stand-in, and the public can't register until an email service is connected. Course names and prices come from the PHYSIOLOGY101 site; the lessons, exam questions and eBook are samples that a clinician hasn't reviewed.
+Live: https://egohub.github.io/drtein-learning/ and https://egohub.github.io/drtein-learning/admin/
 
 ## Run it
 
@@ -16,13 +16,18 @@ npm run dev:admin  # admin app, in a second terminal; open it at /drtein-learnin
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Builds both apps into `apps/student/dist` |
+| `sh supabase/tests/run.sh` | Tries every access rule on a throwaway PostgreSQL (`PG_BIN` is the folder of its programs) |
 | `npm run check:i18n` | Fails if a translation is missing or Burmese text is hardcoded in a component |
 
-A push to `main` publishes to GitHub Pages. Add `?mock=error` or `?mock=slow` to the address to see the error and loading states.
+A push to `main` publishes to GitHub Pages.
 
-To try the portal, open `/login` and choose "Enter as the sample student". **Settings → Start over** clears what you've done.
+The apps use the hosted database unless you name another. To work on a copy, with Docker running:
 
-To try the admin app, choose a member of staff; there is no password. Both apps share their data within one browser, so an order placed as the student can be approved in the admin app, and an edited course changes on the student site. **Settings → Start again** in the admin app resets both.
+```bash
+npx supabase start
+```
+
+Put the address and publishable key it prints in `.env.local` of both apps as `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`. Its emails arrive at http://localhost:54324.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is organised.
 

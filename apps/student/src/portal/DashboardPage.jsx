@@ -1,15 +1,14 @@
 import { Link } from 'react-router';
 import { ChevronRight, Play } from 'lucide-react';
-import { accessibleIds, isRunning, useDemo } from '@drtein/demo';
+import { accessibleIds, isRunning, useCatalog, useStudent } from '@drtein/data';
 import { Curve, PageHead, Progress } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { getPlans } from '../services/courseService.js';
 import { courseProgress, findCourse, getLessons } from '../services/studentService.js';
 import CourseProgressList from './CourseProgressList.jsx';
 
 function ContinueCard({ course, done }) {
   const { t, pick, formatClock } = useI18n();
-  const position = useDemo((s) => s.position);
+  const position = useStudent((s) => s.position);
   const { next, finished, total, percent } = courseProgress(course.id, done);
   const time = position[next.id] ?? 0;
   return (
@@ -30,7 +29,7 @@ function ContinueCard({ course, done }) {
 
 function Activity() {
   const { t, pick, formatDate } = useI18n();
-  const activity = useDemo((s) => s.activity);
+  const activity = useStudent((s) => s.activity);
   const describe = ({ type, courseId, lessonId }) => {
     const lesson = lessonId && getLessons(courseId).find((l) => l.id === lessonId);
     return t(`dashboard.activity.${type}`, { course: pick(findCourse(courseId).title), lesson: lesson ? pick(lesson.title) : '' });
@@ -38,6 +37,7 @@ function Activity() {
   return (
     <section>
       <h2>{t('dashboard.recent')}</h2>
+      {activity.length === 0 && <p className="muted">{t('dashboard.noActivity')}</p>}
       <ul className="activity">
         {activity.slice(0, 5).map((a) => <li key={a.at + a.type}><span>{describe(a)}</span><time dateTime={a.at}>{formatDate(a.at)}</time></li>)}
       </ul>
@@ -47,13 +47,14 @@ function Activity() {
 
 export default function DashboardPage() {
   const { t, formatNumber, formatDate } = useI18n();
-  const name = useDemo((s) => s.name) || t('portal.sampleName');
-  const state = useDemo((s) => s);
-  const done = useDemo((s) => s.done);
-  const attempts = useDemo((s) => s.attempts);
-  const certificates = useDemo((s) => s.certificates);
-  const orders = useDemo((s) => s.orders);
+  const name = useStudent((s) => s.name);
+  const state = useStudent((s) => s);
+  const done = useStudent((s) => s.done);
+  const attempts = useStudent((s) => s.attempts);
+  const certificates = useStudent((s) => s.certificates);
+  const orders = useStudent((s) => s.orders);
 
+  const plans = useCatalog((c) => c.plans);
   const ids = accessibleIds(state);
   const current = ids.find((id) => {
     const { total, finished } = courseProgress(id, done);
@@ -87,7 +88,7 @@ export default function DashboardPage() {
         <section>
           <h2>{t('pricing.plan.name')}</h2>
           <p>{subscribed ? t('dashboard.planUntil', { date: formatDate(state.subscription.endsAt) }) : t('dashboard.noPlan')}</p>
-          {!subscribed && !getPlans() && <p className="muted">{t('pricing.plan.undecidedNote')}</p>}
+          {!subscribed && !plans && <p className="muted">{t('pricing.plan.undecidedNote')}</p>}
         </section>
       </div>
     </>

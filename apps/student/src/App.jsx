@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
+import { useStudent } from '@drtein/data';
 import { useI18n } from '@drtein/i18n';
 import SiteHeader from './components/SiteHeader.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
@@ -10,6 +11,7 @@ import InstructorsPage from './pages/InstructorsPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx';
+import ResetPasswordPage from './pages/ResetPasswordPage.jsx';
 import VerifyPage from './pages/VerifyPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import PortalLayout from './portal/PortalLayout.jsx';
@@ -30,6 +32,7 @@ import NewOrderPage from './portal/NewOrderPage.jsx';
 import OrderPage from './portal/OrderPage.jsx';
 import ProfilePage from './portal/ProfilePage.jsx';
 import SettingsPage from './portal/SettingsPage.jsx';
+import { loadPortal } from './services/studentService.js';
 
 function useScrollToLocation() {
   const { pathname, hash, key, state } = useLocation();
@@ -57,6 +60,28 @@ function useScrollToLocation() {
   }, [pathname, hash, key, keepScroll]);
 }
 
+const REFRESH_AFTER = 15000;
+/** Loads the student's rows on signing in, and again when they come back to the page, so an approval shows. */
+function useFreshStudent() {
+  const session = useStudent((s) => s.session);
+  useEffect(() => {
+    if (!session) return undefined;
+    let last = Date.now();
+    const refresh = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - last < REFRESH_AFTER) return;
+      last = Date.now();
+      loadPortal().catch(() => {}); // What is on screen stays. The portal has its own first load and error.
+    };
+    loadPortal().catch(() => {});
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('focus', refresh);
+    return () => {
+      document.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('focus', refresh);
+    };
+  }, [session]);
+}
+
 function SiteLayout() {
   return (
     <>
@@ -70,6 +95,7 @@ function SiteLayout() {
 export default function App() {
   const { t } = useI18n();
   useScrollToLocation();
+  useFreshStudent();
 
   return (
     <>
@@ -107,6 +133,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/verify" element={<VerifyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

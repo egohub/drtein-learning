@@ -1,33 +1,17 @@
-import { resetCatalog, resetDemo, respond } from '@drtein/demo';
-import { fail, getAdmin, requirePermission, resetAdmin, updateAdmin, writeLog } from './adminStore.js';
+import { call } from '@drtein/data';
+import { loadStaff, refresh, updateAdmin } from './adminStore.js';
 
-/** There must always be one active owner, or nobody could manage the staff. */
-export async function saveStaff(member) {
-  requirePermission('settings');
-  await respond();
-  const { staff } = getAdmin();
-  const email = member.email.trim().toLowerCase();
-  if (staff.some((m) => m.id !== member.id && m.email === email)) throw fail('emailTaken');
-  const saved = { ...member, email, id: member.id ?? `staff-${crypto.randomUUID().slice(0, 8)}` };
-  const next = member.id ? staff.map((m) => (m.id === member.id ? saved : m)) : [...staff, saved];
-  if (!next.some((m) => m.role === 'owner' && m.active)) throw fail('lastOwner');
-  updateAdmin(() => ({ staff: next }));
-  writeLog(member.id ? 'staffChanged' : 'staffAdded', member.name);
+/** Finds the person by the email they registered with. The database keeps at least one active owner. */
+export async function saveStaff({ email, name, role, active }) {
+  await call('save_staff', { staff_email: email, staff_name: name, staff_role: role, is_active: active });
+  await refresh(loadStaff);
 }
-
-export function togglePermission(role, permission) {
-  requirePermission('settings');
-  updateAdmin((s) => {
-    const has = s.permissions[role].includes(permission);
-    return { permissions: { ...s.permissions, [role]: has ? s.permissions[role].filter((p) => p !== permission) : [...s.permissions[role], permission] } };
-  });
-  writeLog('permissionsChanged');
-}
-
-/** Both apps go back to the first state. */
-export function resetEverything() {
-  requirePermission('settings');
-  resetCatalog();
-  resetDemo();
-  resetAdmin();
+/** The box changes at once, and goes back if the change isn't saved. */
+export async function setPermission(role, permission, allowed) {
+  updateAdmin(({ permissions }) => ({ permissions: { ...permissions, [role]: [...permissions[role].filter((p) => p !== permission), ...(allowed ? [permission] : [])] } }));
+  try {
+    await call('set_permission', { for_role: role, for_permission: permission, allowed });
+  } finally {
+    await refresh(loadStaff);
+  }
 }

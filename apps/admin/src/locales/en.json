@@ -1,5 +1,5 @@
 {
-  "sampleNotice": "This is a sample admin app. Your changes stay in this browser.",
+  "sampleNotice": "Still in testing. Changes here are real and show on the student site.",
   "common": {
     "toDark": "Switch to black",
     "toLight": "Switch to white",
@@ -28,7 +28,8 @@
     "lang": {
       "my": "Burmese",
       "en": "English"
-    }
+    },
+    "wait": "Please wait…"
   },
   "layout": {
     "admin": "Admin",
@@ -90,7 +91,7 @@
     "instructors": "Shown on the instructors page of the student site.",
     "questions": "Exams draw their questions at random from here.",
     "exams": "Set the number of questions, the time and the passing score.",
-    "students": "The one marked “this browser” is whoever is trying the sample here. The others are made up.",
+    "students": "Everyone with an account. Open one to see their courses, subscription and results.",
     "certificates": "Checking a cancelled certificate says that it was cancelled.",
     "reports": "Only approved payments count as income.",
     "log": "Who changed what, and when.",
@@ -251,16 +252,13 @@
     "reports": "Reports and activity log",
     "settings": "Staff and settings"
   },
-  "people": {
-    "live": "{name} (this browser)",
-    "sample": "Sample Student"
-  },
   "login": {
     "title": "Open the admin app",
-    "lead": "Try it as a member of staff. Each role sees a different menu.",
-    "choose": "Who do you want to be?",
+    "lead": "Use the same account as on the student site.",
     "enter": "Enter",
-    "note": "The sample needs no password. The real one will open only with a staff account."
+    "forgot": "Forgot your password?",
+    "notStaff": "This account can't use the admin app",
+    "notStaffBody": "Ask the owner to add you to the staff, or log in with another account."
   },
   "dashboard": {
     "hello": "Hello, {name}",
@@ -288,11 +286,11 @@
     "reasonHint": "The student sees this and can send a new receipt.",
     "receipt": "Receipt",
     "receiptAlt": "Receipt for order {id}",
-    "noImage": "This sample order has no photo.",
     "noReceipt": "No receipt sent yet.",
     "sameReference": "Another order uses the same transaction number:",
     "history": "Order history",
-    "next": "Check the next one"
+    "next": "Check the next one",
+    "imageFailed": "The photo didn't load."
   },
   "subscriptions": {
     "prices": "Prices (MMK)",
@@ -423,19 +421,14 @@
   "staff": {
     "permissions": "What each role can do",
     "permissionsNote": "Each tick is saved at once. The owner can always do everything.",
-    "inviteNote": "The sample adds the person to the list but doesn't send an invitation."
+    "inviteNote": "They register on the student site first. Then enter the same email here."
   },
   "settings": {
     "accounts": "Accounts that receive payments",
-    "accountsNote": "Students see these when they order. This is a sample, so don't enter a real account number.",
+    "accountsNote": "Students who are logged in see these when they order.",
     "theme": "Colours",
     "light": "White",
-    "dark": "Black",
-    "reset": "Start the sample again",
-    "resetNote": "Undoes every change in both the admin app and the student site.",
-    "resetButton": "Start again",
-    "resetTitle": "Reset all the sample data?",
-    "resetBody": "Your changes, orders and results will be gone."
+    "dark": "Black"
   },
   "notFound": {
     "title": "Page not found",
@@ -450,8 +443,7 @@
     "reopened": "Account reopened",
     "accessGiven": "Course opened",
     "extended": "Subscription extended",
-    "ended": "Subscription ended",
-    "reset": "Sample data reset"
+    "ended": "Subscription ended"
   },
   "fields": {
     "title": "Title",
@@ -497,7 +489,8 @@
     "wavepayName": "WavePay account name",
     "wavepayNumber": "WavePay number",
     "bankName": "Bank and account name",
-    "bankNumber": "Bank account number"
+    "bankNumber": "Bank account number",
+    "password": "Password"
   },
   "hints": {
     "yearly": "Must cost less than twelve months.",
@@ -525,7 +518,7 @@
     "noRightAnswer": "Mark the right answer.",
     "bankTooSmall": "Choose at least as many questions as each attempt asks.",
     "emailFormat": "This doesn't look like an email address.",
-    "network": "It wasn't saved. Check your connection and try again.",
+    "network": "We couldn't connect. Check your connection and try again.",
     "noPermission": "Your role can't do this.",
     "slugTaken": "Another course uses this link name.",
     "codeTaken": "This code already exists.",
@@ -535,8 +528,13 @@
     "alreadyDecided": "This order has already been decided.",
     "referenceUsed": "An order with this transaction number is already approved, so this one can't be.",
     "alreadyOwned": "The student already has this course.",
-    "emailTaken": "Another member of staff has this email.",
-    "lastOwner": "There must be at least one active owner."
+    "lastOwner": "There must be at least one active owner.",
+    "credentials": "The email or password is wrong.",
+    "emailNotConfirmed": "This email isn't confirmed yet. Click the link we sent first.",
+    "emailInvalid": "That email doesn't look right.",
+    "tooMany": "Too many tries. Wait a while and try again.",
+    "noAccount": "No account has this email. They need to register on the student site first.",
+    "typeFixed": "A question's type can't be changed."
   },
   "months": [
     "Jan",

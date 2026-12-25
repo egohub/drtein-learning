@@ -1,5 +1,4 @@
 import { useI18n } from '@drtein/i18n';
-import { LIVE } from '../services/peopleService.js';
 
 export const STATUS_TONES = {
   available: 'good', soon: 'wait', draft: 'wait', active: 'good', retired: 'wait', suspended: 'bad',
@@ -16,12 +15,6 @@ export function useOptions() {
   };
 }
 
-/** The live student has no name until one is saved on the student site. */
-export function usePersonName() {
-  const { t } = useI18n();
-  return (student) => {
-    if (!student) return '';
-    return student.id === LIVE ? t('people.live', { name: student.name || t('people.sample') }) : student.name;
-  };
-}
+/** Someone who signed up without a name goes by their email. */
+export const personName = (student) => student?.name || student?.email || '';
 export const bothLanguages = (field) => (field && typeof field === 'object' ? `${field.my} ${field.en}` : field ?? '');

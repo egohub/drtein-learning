@@ -1,13 +1,13 @@
 import { Link } from 'react-router';
 import { ClipboardCheck } from 'lucide-react';
-import { useDemo } from '@drtein/demo';
+import { useStudent } from '@drtein/data';
 import { Empty, PageHead, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { findExam } from '../services/examService.js';
 
 export default function ResultsPage() {
   const { t, pick, formatDate, formatNumber } = useI18n();
-  const attempts = useDemo((s) => s.attempts);
+  const attempts = useStudent((s) => s.attempts);
   return (
     <>
       <PageHead title={t('portal.nav.results')} lead={t('results.lead')} />

@@ -1,15 +1,15 @@
 import { Link } from 'react-router';
 import { ClipboardList } from 'lucide-react';
-import { hasAccess, useDemo } from '@drtein/demo';
+import { hasAccess, useStudent } from '@drtein/data';
 import { Empty, PageHead, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { attemptsLeft, listExams } from '../services/examService.js';
 
 export default function ExamsPage() {
   const { t, pick } = useI18n();
-  const state = useDemo((s) => s);
-  const attempts = useDemo((s) => s.attempts);
-  const running = useDemo((s) => s.exam);
+  const state = useStudent((s) => s);
+  const attempts = useStudent((s) => s.attempts);
+  const running = useStudent((s) => s.exam);
   const mine = listExams().filter((e) => hasAccess(state, e.courseId));
   return (
     <>

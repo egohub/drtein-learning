@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from 'react-router';
-import { useCatalog } from '@drtein/demo';
+import { useCatalog } from '@drtein/data';
 import { PageHead } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import NotFoundPage from '../pages/NotFoundPage.jsx';

@@ -1,4 +1,4 @@
-import { findCourse } from '@drtein/demo';
+import { findCourse } from '@drtein/data';
 import { Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { ConfirmButton } from '../components/actions.jsx';
@@ -18,7 +18,7 @@ export default function CertificatesPage() {
       filters={[{ name: 'status', options: options('status', ['valid', 'cancelled']), matches: (c, v) => statusOf(c) === v }]}
       columns={[
         { key: 'number', cell: (c) => c.number },
-        { key: 'student', cell: (c) => c.name || t('people.sample') },
+        { key: 'student', cell: (c) => c.name },
         { key: 'course', cell: (c) => pick(findCourse(c.courseId).title) },
         { key: 'date', cell: (c) => formatDate(c.completedAt) },
         { key: 'status', cell: (c) => <Tag tone={c.revokedAt ? 'bad' : 'good'}>{t(`status.${statusOf(c)}`)}</Tag> },

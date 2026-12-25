@@ -1,10 +1,10 @@
-import { isRunning, useCatalog } from '@drtein/demo';
+import { isRunning, useCatalog } from '@drtein/data';
 import { PageHead, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import DataTable from '../components/DataTable.jsx';
 import RecordForm from '../components/RecordForm.jsx';
 import { notify } from '../components/Toast.jsx';
-import { STATUS_TONES, usePersonName } from '../components/labels.js';
+import { STATUS_TONES, personName } from '../components/labels.js';
 import { useCan } from '../services/adminStore.js';
 import { savePlans } from '../services/contentService.js';
 import { usePeople } from '../services/peopleService.js';
@@ -20,7 +20,6 @@ export default function SubscriptionsPage() {
   const { t, formatDate } = useI18n();
   const plans = useCatalog((c) => c.plans);
   const can = useCan();
-  const nameOf = usePersonName();
   const subscribers = usePeople().students.filter((s) => s.subscription);
   const save = async ({ monthly, yearly }) => {
     await savePlans({ monthly, yearly });
@@ -39,7 +38,7 @@ export default function SubscriptionsPage() {
         <DataTable
           label={t('subscriptions.people')} rows={subscribers} rowTo={can('students') ? (s) => `/students/${s.id}` : undefined}
           columns={[
-            { key: 'student', cell: nameOf },
+            { key: 'student', cell: personName },
             { key: 'plan', cell: (s) => t(`plans.${s.subscription.plan}`) },
             { key: 'ends', cell: (s) => formatDate(s.subscription.endsAt) },
             { key: 'status', cell: (s) => { const status = isRunning(s.subscription) ? 'active' : 'expired'; return <Tag tone={STATUS_TONES[status]}>{t(`status.${status}`)}</Tag>; } },

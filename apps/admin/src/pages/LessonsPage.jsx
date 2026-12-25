@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { ArrowDown, ArrowUp, Pencil, Plus } from 'lucide-react';
-import { getSections, useCatalog } from '@drtein/demo';
+import { getSections, useCatalog } from '@drtein/data';
 import { Dialog, Field, PageHead } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { ConfirmButton } from '../components/actions.jsx';
+import { ConfirmButton, Failure } from '../components/actions.jsx';
 import RecordForm from '../components/RecordForm.jsx';
 import { notify } from '../components/Toast.jsx';
 import { useOptions } from '../components/labels.js';
@@ -50,13 +50,13 @@ function EditDialog({ editing, onClose }) {
   );
 }
 
-function RowTools({ table, record, first, last, onEdit }) {
+function RowTools({ table, record, first, last, onEdit, onMove }) {
   const { t, pick } = useI18n();
   const name = pick(record.title);
   return (
     <span className="row-tools">
-      <button type="button" className="dt-icon-button" disabled={first} aria-label={t('lessons.up', { name })} onClick={() => moveRecord(table, record.id, -1)}><ArrowUp size={18} aria-hidden="true" /></button>
-      <button type="button" className="dt-icon-button" disabled={last} aria-label={t('lessons.down', { name })} onClick={() => moveRecord(table, record.id, 1)}><ArrowDown size={18} aria-hidden="true" /></button>
+      <button type="button" className="dt-icon-button" disabled={first} aria-label={t('lessons.up', { name })} onClick={() => onMove(table, record.id, -1)}><ArrowUp size={18} aria-hidden="true" /></button>
+      <button type="button" className="dt-icon-button" disabled={last} aria-label={t('lessons.down', { name })} onClick={() => onMove(table, record.id, 1)}><ArrowDown size={18} aria-hidden="true" /></button>
       <button type="button" className="dt-icon-button" aria-label={t('lessons.edit', { name })} onClick={() => onEdit({ table, record })}><Pencil size={18} aria-hidden="true" /></button>
     </span>
   );
@@ -68,6 +68,8 @@ export default function LessonsPage() {
   const [params, setParams] = useSearchParams();
   const catalog = useCatalog((c) => c);
   const [editing, setEditing] = useState(null);
+  const [failure, setFailure] = useState(null);
+  const move = (...args) => moveRecord(...args).then(() => setFailure(null), (error) => setFailure(error.code ?? 'network'));
   const course = catalog.courses.find((c) => c.id === params.get('course')) ?? catalog.courses[0];
   const sections = getSections(course.id, catalog);
   return (
@@ -78,18 +80,19 @@ export default function LessonsPage() {
           {records(catalog.courses).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </Field>
       </div>
+      <Failure code={failure} />
       {sections.length === 0 && <p className="muted">{t('lessons.empty')}</p>}
       {sections.map((s, i) => (
         <section key={s.id} className="box lesson-section">
           <div className="lesson-row lesson-row--head">
             <h2>{pick(s.title)}</h2>
-            <RowTools table="sections" record={catalog.sections.find((x) => x.id === s.id)} first={i === 0} last={i === sections.length - 1} onEdit={setEditing} />
+            <RowTools table="sections" record={catalog.sections.find((x) => x.id === s.id)} first={i === 0} last={i === sections.length - 1} onEdit={setEditing} onMove={move} />
           </div>
           <ol>
             {s.lessons.map((l, j) => (
               <li key={l.id} className="lesson-row">
                 <span>{pick(l.title)}<small>{formatClock(l.duration)}</small></span>
-                <RowTools table="lessons" record={l} first={j === 0} last={j === s.lessons.length - 1} onEdit={setEditing} />
+                <RowTools table="lessons" record={l} first={j === 0} last={j === s.lessons.length - 1} onEdit={setEditing} onMove={move} />
               </li>
             ))}
           </ol>

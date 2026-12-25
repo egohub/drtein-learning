@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
-import { PAYMENT_METHODS, hasAccess, useDemo } from '@drtein/demo';
+import { PAYMENT_METHODS, hasAccess, useCatalog, useStudent } from '@drtein/data';
 import { PageHead, SegmentedControl } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { FormFailure } from '../components/AuthPage.jsx';
@@ -14,8 +14,9 @@ export default function NewOrderPage() {
   const { courseId } = useParams();
   const navigate = useNavigate();
   const course = findCourse(courseId);
-  const owned = useDemo((s) => hasAccess(s, courseId));
-  const open = useDemo((s) => openOrderFor(s.orders, courseId));
+  const owned = useStudent((s) => hasAccess(s, courseId));
+  const open = useStudent((s) => openOrderFor(s.orders, courseId));
+  const ready = useCatalog((c) => Object.values(c.accounts).some((a) => a.number));
   const [method, setMethod] = useState(PAYMENT_METHODS[0]);
   const [code, setCode] = useState('');
   const [state, setState] = useState({ sending: false, failure: null });
@@ -49,7 +50,7 @@ export default function NewOrderPage() {
         <FormFailure code={state.failure} />
         <button type="button" className="btn btn-primary" onClick={submit} aria-disabled={state.sending}>{state.sending ? t('auth.sending') : t('orders.create')}</button>
       </div>
-      <p className="notice">{t('orders.noMoney')}</p>
+      {!ready && <p className="notice">{t('orders.noAccount')}</p>}
     </>
   );
 }

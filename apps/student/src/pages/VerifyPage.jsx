@@ -33,13 +33,12 @@ export default function VerifyPage() {
         <h1>{t('verify.title')}</h1>
         <p className="lead-text">{t('verify.lead')}</p>
         <form {...formProps}>
-          <Field {...field('number')} label={t('certificates.number')} placeholder="DT-2026-000000" autoComplete="off" />
+          <Field {...field('number')} label={t('certificates.number')} placeholder="DT-2026-00000000" autoComplete="off" />
           <button type="submit" className="btn btn-primary" aria-disabled={status === 'sending'}>{status === 'sending' ? t('auth.sending') : t('verify.check')}</button>
         </form>
         <FormFailure code={failure} />
         <div role="status">{found && <p className="notice">{t('verify.valid')}</p>}</div>
         {found && <Certificate certificate={found} />}
-        <p className="fine-print">{t('verify.sample')}</p>
       </div>
     </section>
   );

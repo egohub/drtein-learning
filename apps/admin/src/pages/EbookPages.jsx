@@ -1,5 +1,5 @@
 import { useParams } from 'react-router';
-import { useCatalog } from '@drtein/demo';
+import { useCatalog } from '@drtein/data';
 import { Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import EditPage from '../components/EditPage.jsx';

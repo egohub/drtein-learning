@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { useCatalog, useDemo } from '@drtein/demo';
+import { useCatalog, useStudent } from '@drtein/data';
 import { PageHead, Tag, useForm } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { FormFailure } from '../components/AuthPage.jsx';
@@ -51,7 +51,7 @@ function ReceiptForm({ order }) {
 export default function OrderPage() {
   const { t, pick, formatPrice, formatDate } = useI18n();
   const { id } = useParams();
-  const order = useDemo((s) => s.orders.find((o) => o.id === id));
+  const order = useStudent((s) => s.orders.find((o) => o.id === id));
   const account = useCatalog((c) => c.accounts[order?.method]);
   if (!order) return <NotFoundPage />;
   const course = findCourse(order.courseId);
@@ -68,7 +68,6 @@ export default function OrderPage() {
           {order.coupon && <div><dt>{t('orders.coupon')}</dt><dd>{order.coupon}</dd></div>}
           <div><dt>{t('orders.method')}</dt><dd>{t(`payment.${order.method}`)}</dd></div>
           {order.reference && <div><dt>{t('orders.reference')}</dt><dd>{order.reference}</dd></div>}
-          {order.fileName && <div><dt>{t('orders.receipt')}</dt><dd>{order.fileName}</dd></div>}
         </dl>
         {order.status === 'approved' && <Link to={`/learn/course/${course.id}`} className="btn btn-primary">{t('course.open')}</Link>}
       </div>
@@ -84,22 +83,13 @@ export default function OrderPage() {
                 <div><dt>{t('orders.accountNumber')}</dt><dd>{account.number}</dd></div>
               </dl>
             )}
-            <p className="notice">{account?.number ? t('orders.noMoney') : t('orders.noAccount')}</p>
+            {!account?.number && <p className="notice">{t('orders.noAccount')}</p>}
           </section>
           <section className="box">
             <h2>{t('payment.steps.receipt.title')}</h2>
             <ReceiptForm key={order.history.length} order={order} />
           </section>
         </>
-      )}
-
-      {order.status === 'checking' && (
-        <section className="notice admin-stand-in">
-          <p>{t('orders.adminNote')}</p>
-          <div>
-            <a className="btn btn-primary" href={`${import.meta.env.BASE_URL}admin/orders/${id}`} target="_blank" rel="noopener">{t('orders.openAdmin')}</a>
-          </div>
-        </section>
       )}
 
       <h2>{t('orders.history')}</h2>

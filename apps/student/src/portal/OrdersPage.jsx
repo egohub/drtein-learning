@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ReceiptText } from 'lucide-react';
-import { useDemo } from '@drtein/demo';
+import { useStudent } from '@drtein/data';
 import { Empty, PageHead, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { findCourse } from '../services/studentService.js';
@@ -9,7 +9,7 @@ export const STATUS_TONES = { awaiting: 'wait', checking: 'wait', approved: 'goo
 
 export default function OrdersPage() {
   const { t, pick, formatPrice, formatDate } = useI18n();
-  const orders = useDemo((s) => s.orders);
+  const orders = useStudent((s) => s.orders);
   return (
     <>
       <PageHead title={t('portal.nav.orders')} lead={t('orders.lead')} />

@@ -1,8 +1,29 @@
 {
-  "meta": { "title": "DrTein Learning | Online medical courses for doctors" },
-  "sampleNotice": "This is a design sample. Buying and registration aren't open yet.",
-  "common": { "toDark": "Switch to black", "toLight": "Switch to white", "close": "Close", "retry": "Try again", "language": "Language", "skip": "Skip to main content", "backHome": "Back to home" },
-  "nav": { "label": "Main menu", "menu": "Open menu", "courses": "Courses", "lesson": "Sample lesson", "pricing": "Pricing", "payment": "How to pay", "faq": "Questions", "login": "Log in", "register": "Register", "portal": "My learning" },
+  "meta": {
+    "title": "DrTein Learning | Online medical courses for doctors"
+  },
+  "sampleNotice": "We're still testing. The real videos aren't in yet, so please don't send any money.",
+  "common": {
+    "toDark": "Switch to black",
+    "toLight": "Switch to white",
+    "close": "Close",
+    "retry": "Try again",
+    "language": "Language",
+    "skip": "Skip to main content",
+    "backHome": "Back to home"
+  },
+  "nav": {
+    "label": "Main menu",
+    "menu": "Open menu",
+    "courses": "Courses",
+    "lesson": "Sample lesson",
+    "pricing": "Pricing",
+    "payment": "How to pay",
+    "faq": "Questions",
+    "login": "Log in",
+    "register": "Register",
+    "portal": "My learning"
+  },
   "hero": {
     "title": "Medical courses you can use on your next ward round",
     "lead": "Study with video lessons, PDF notes and exams in Burmese and English. Stop on your phone and pick up at the same point on your computer.",
@@ -25,7 +46,11 @@
     "searchPlaceholder": "For example, Respiratory",
     "filter": "Filter by specialty",
     "priceFilter": "Filter by price",
-    "prices": {"all": "All", "free": "Free", "paid": "To buy"},
+    "prices": {
+      "all": "All",
+      "free": "Free",
+      "paid": "To buy"
+    },
     "all": "All",
     "count": "Courses: {count}",
     "loading": "Loading courses",
@@ -46,15 +71,48 @@
     "ctaSubscription": "See subscription prices",
     "ctaPurchase": "Buy this course"
   },
-  "featured": {"title": "Course modules", "lead": "Buy one module at a time and keep it for life.", "all": "See all courses", "free": "Free courses"},
-  "course": {"objectives": "What you'll learn", "start": "Start the course", "open": "Open the course", "startFree": "Start for free", "howToPay": "See how to pay", "back": "All courses", "buyLabel": "Price and access", "taughtBy": "Taught by", "soonNote": "This course opens soon. You can't buy it yet.", "curriculumPending": "The lesson list will appear when the course opens.", "related": "More in {specialty}", "points": {"purchase": ["Pay once, watch for life", "Pay by KBZPay, WavePay or bank transfer", "The course opens once we confirm your receipt"], "free": ["Watch with any account", "No payment needed"], "subscription": ["Watch while your subscription is active", "Your progress stays if it ends"]}},
-  "instructors": {"lead": "Who teaches the courses, and what they teach.", "bioPending": "Biography, degrees and photo still to be added.", "teaches": "Courses taught"},
+  "featured": {
+    "title": "Course modules",
+    "lead": "Buy one module at a time and keep it for life.",
+    "all": "See all courses",
+    "free": "Free courses"
+  },
+  "course": {
+    "objectives": "What you'll learn",
+    "start": "Start the course",
+    "open": "Open the course",
+    "startFree": "Start for free",
+    "howToPay": "See how to pay",
+    "back": "All courses",
+    "buyLabel": "Price and access",
+    "taughtBy": "Taught by",
+    "soonNote": "This course opens soon. You can't buy it yet.",
+    "curriculumPending": "The lesson list will appear when the course opens.",
+    "related": "More in {specialty}",
+    "points": {
+      "purchase": [
+        "Pay once, watch for life",
+        "Pay by KBZPay, WavePay or bank transfer",
+        "The course opens once we confirm your receipt"
+      ],
+      "free": [
+        "Watch with any account",
+        "No payment needed"
+      ],
+      "subscription": [
+        "Watch while your subscription is active",
+        "Your progress stays if it ends"
+      ]
+    }
+  },
+  "instructors": {
+    "lead": "Who teaches the courses, and what they teach.",
+    "bioPending": "Biography, degrees and photo still to be added.",
+    "teaches": "Courses taught"
+  },
   "auth": {
     "google": "Continue with Google",
-    "googlePending": "Google sign-in isn't open in this sample yet.",
     "or": "or with email",
-    "sample": "This is a sample. Nothing you type is sent or saved. Don't use your real password.",
-    "noEmail": "This sample doesn't send any email.",
     "name": "Full name",
     "nameHint": "Your certificates will show this name.",
     "email": "Email",
@@ -63,10 +121,71 @@
     "showPassword": "Show password",
     "sending": "Please wait…",
     "checkEmail": "Check your email",
-    "login": {"demo": "Enter as the sample student", "demoNote": "Try the student portal without typing anything.", "title": "Log in", "lead": "Pick up the lesson where you stopped.", "forgot": "Forgot your password?", "noAccount": "No account yet?"},
-    "register": {"title": "Create an account", "lead": "Any account can watch the free courses.", "haveAccount": "Already have an account?", "doneBody": "We'll send a confirmation link to {email}. Your account opens when you click it.", "existing": "If this email already has an account, we'll send a login link instead of opening a second one."},
-    "forgot": {"title": "Reset your password", "lead": "Enter the email you registered with and we'll send a link to choose a new password.", "send": "Send the link", "doneBody": "If {email} has an account, a link to choose a new password will arrive there.", "back": "Back to log in"},
-    "errors": {"couponUnknown": "That coupon can't be used for this course.", "couponExpired": "That coupon has expired.", "couponUsedUp": "That coupon has been used up.", "certificateRevoked": "This certificate was cancelled.", "receiptMissing": "Choose a photo of the receipt.", "receiptType": "Choose an image file.", "receiptSize": "That image is too large. Choose one under 5 MB.", "referenceMissing": "Enter the transaction number.", "referenceUsed": "Another order already uses that transaction number.", "orderNotAllowed": "This order can't go ahead. Check your list of orders.", "numberMissing": "Enter the certificate number.", "certificateUnknown": "No certificate has that number. Check it and try again.", "nameMissing": "Enter your name.", "emailMissing": "Enter your email.", "emailInvalid": "That email doesn't look right. Example: name@example.com", "passwordMissing": "Enter your password.", "passwordShort": "Use at least 8 characters.", "credentials": "The email or password is wrong. Check them, or reset your password.", "network": "We couldn't connect. Check your internet connection and try again."}
+    "login": {
+      "title": "Log in",
+      "lead": "Pick up the lesson where you stopped.",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?"
+    },
+    "register": {
+      "title": "Create an account",
+      "lead": "Any account can watch the free courses.",
+      "haveAccount": "Already have an account?",
+      "doneBody": "We'll send a confirmation link to {email}. Your account opens when you click it.",
+      "existing": "If this email already has an account, no email will come. Log in, or reset your password."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "lead": "Enter the email you registered with and we'll send a link to choose a new password.",
+      "send": "Send the link",
+      "doneBody": "If {email} has an account, a link to choose a new password will arrive there.",
+      "back": "Back to log in"
+    },
+    "errors": {
+      "couponUnknown": "That coupon can't be used for this course.",
+      "couponExpired": "That coupon has expired.",
+      "couponUsedUp": "That coupon has been used up.",
+      "certificateRevoked": "This certificate was cancelled.",
+      "receiptMissing": "Choose a photo of the receipt.",
+      "receiptType": "Choose an image file.",
+      "receiptSize": "That image is too large. Choose one under 10 MB.",
+      "referenceMissing": "Enter the transaction number.",
+      "referenceUsed": "Another order already uses that transaction number.",
+      "orderNotAllowed": "This order can't go ahead. Check your list of orders.",
+      "numberMissing": "Enter the certificate number.",
+      "certificateUnknown": "No certificate has that number. Check it and try again.",
+      "nameMissing": "Enter your name.",
+      "emailMissing": "Enter your email.",
+      "emailInvalid": "That email doesn't look right. Example: name@example.com",
+      "passwordMissing": "Enter your password.",
+      "passwordShort": "Use at least 8 characters.",
+      "credentials": "The email or password is wrong. Check them, or reset your password.",
+      "network": "We couldn't connect. Check your internet connection and try again.",
+      "emailNotConfirmed": "This email isn't confirmed yet. Click the link we sent you first.",
+      "emailNotOpen": "Registration isn't open for this email yet.",
+      "tooMany": "Too many tries in a short time. Wait a while and try again.",
+      "passwordWeak": "That password is too easy to guess. Use a longer one.",
+      "passwordSame": "Use a password that differs from the old one.",
+      "linkExpired": "The link has expired. Ask for a new one.",
+      "suspended": "This account is suspended. Contact DrTein Learning.",
+      "signedOut": "You've been logged out. Log in again.",
+      "noPermission": "You can't do that.",
+      "noAccess": "You don't have this course yet.",
+      "noAttemptsLeft": "You have no attempts left.",
+      "needsSubscription": "This course needs a subscription.",
+      "examOver": "The time for this exam is up.",
+      "answerTooLong": "That answer is too long.",
+      "required": "Fill this in."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "password": "New password",
+      "save": "Change the password",
+      "doneTitle": "Your password is changed",
+      "doneBody": "Use the new one the next time you log in.",
+      "expiredTitle": "This link doesn't work any more",
+      "expiredBody": "Each link works once and only for a limited time. Ask for a new one."
+    }
   },
   "lesson": {
     "title": "Pick up where you stopped",
@@ -81,13 +200,40 @@
     "done": "Completed",
     "courseProgress": "{done} of {total} lessons completed",
     "reset": "Start the demo over",
-    "demoNote": "This demo runs a clock {rate} times faster than real time in place of a video. Lesson lengths are made up."
+    "demoNote": "This demo runs a clock {rate} times faster than real time in place of a video. Lesson lengths are made up.",
+    "notSaved": "We couldn't save that you finished. Check your connection and play the lesson again."
   },
   "pricing": {
     "title": "Two ways to buy",
     "lead": "Buy once if you want a single course. Subscribe if you plan to keep studying.",
-    "single": { "name": "Single course", "from": "From {price}", "per": "per course, paid once", "points": ["Lifetime access to the course you buy", "Buy only the modules you want", "Yours to keep even if a subscription ends"], "cta": "Choose a course" },
-    "plan": { "name": "Subscription", "undecided": "Price not set yet", "undecidedNote": "Monthly and yearly plans will open later.", "period": "Billing period", "monthly": "Monthly", "yearly": "Yearly", "perMonth": "per month", "perYear": "per year", "saving": "{price} less than paying monthly", "points": ["Opens subscription-only courses", "New subscription courses while you are active", "Your progress is kept if you stop"], "cta": "Register" }
+    "single": {
+      "name": "Single course",
+      "from": "From {price}",
+      "per": "per course, paid once",
+      "points": [
+        "Lifetime access to the course you buy",
+        "Buy only the modules you want",
+        "Yours to keep even if a subscription ends"
+      ],
+      "cta": "Choose a course"
+    },
+    "plan": {
+      "name": "Subscription",
+      "undecided": "Price not set yet",
+      "undecidedNote": "Monthly and yearly plans will open later.",
+      "period": "Billing period",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "perMonth": "per month",
+      "perYear": "per year",
+      "saving": "{price} less than paying monthly",
+      "points": [
+        "Opens subscription-only courses",
+        "New subscription courses while you are active",
+        "Your progress is kept if you stop"
+      ],
+      "cta": "Register"
+    }
   },
   "payment": {
     "title": "Pay with KBZPay, WavePay or bank transfer",
@@ -97,26 +243,77 @@
     "wavepay": "WavePay",
     "bank": "Bank transfer",
     "steps": {
-      "order": { "title": "Choose a course", "body": "You get an order number." },
-      "kbzpay": { "title": "Transfer with KBZPay", "body": "Pay the KBZPay account shown and put your order number in the note." },
-      "wavepay": { "title": "Transfer with WavePay", "body": "Pay the WavePay account shown and put your order number in the note." },
-      "bank": { "title": "Transfer from your bank", "body": "Pay the bank account shown and keep the transaction reference." },
-      "receipt": { "title": "Upload your receipt", "body": "Add the receipt screenshot and the transaction reference." },
-      "access": { "title": "Start once approved", "body": "The course appears in your account on approval. If a payment is rejected, you see the reason." }
+      "order": {
+        "title": "Choose a course",
+        "body": "You get an order number."
+      },
+      "kbzpay": {
+        "title": "Transfer with KBZPay",
+        "body": "Pay the KBZPay account shown and put your order number in the note."
+      },
+      "wavepay": {
+        "title": "Transfer with WavePay",
+        "body": "Pay the WavePay account shown and put your order number in the note."
+      },
+      "bank": {
+        "title": "Transfer from your bank",
+        "body": "Pay the bank account shown and keep the transaction reference."
+      },
+      "receipt": {
+        "title": "Upload your receipt",
+        "body": "Add the receipt screenshot and the transaction reference."
+      },
+      "access": {
+        "title": "Start once approved",
+        "body": "The course appears in your account on approval. If a payment is rejected, you see the reason."
+      }
     }
   },
   "faq": {
     "title": "Common questions",
     "items": [
-      { "q": "How long can I watch a course I bought?", "a": "A course you buy individually is yours for life. Subscription-only courses stay open while your subscription is active." },
-      { "q": "Can I study on my phone?", "a": "Yes. It works in the browser on phones, tablets and computers, and your progress stays with your account." },
-      { "q": "Is the certificate CME accredited?", "a": "No. It is a certificate of completion, not official CME accreditation. Anyone will be able to verify it by its certificate number." },
-      { "q": "Can I retake an exam I didn't pass?", "a": "Yes, up to the number of attempts set for the course. You can review your answers after each attempt." }
+      {
+        "q": "How long can I watch a course I bought?",
+        "a": "A course you buy individually is yours for life. Subscription-only courses stay open while your subscription is active."
+      },
+      {
+        "q": "Can I study on my phone?",
+        "a": "Yes. It works in the browser on phones, tablets and computers, and your progress stays with your account."
+      },
+      {
+        "q": "Is the certificate CME accredited?",
+        "a": "No. It is a certificate of completion, not official CME accreditation. Anyone will be able to verify it by its certificate number."
+      },
+      {
+        "q": "Can I retake an exam I didn't pass?",
+        "a": "Yes, up to the number of attempts set for the course. You can review your answers after each attempt."
+      }
     ]
   },
-  "slides": {"label": "Doctors studying", "show": "Show photo {number}", "pause": "Pause photos", "play": "Play photos", "captions": {"group": "Talk a lesson through with your colleagues.", "phone": "Keep watching on your phone between duties.", "lungs": "Start from the basics and understand the concept."}},
-  "photos": { "group": "Three young doctors studying together at a laptop in a library", "phone": "A young doctor watching a lesson on her phone during a break", "lungs": "Two young doctors discussing a model of the lungs" },
-  "footer": { "photoNote": "Photos on this page are AI-generated and don't show real doctors.", "tagline": "Online medical courses for doctors and health professionals in Myanmar.", "learn": "Learn", "account": "Account", "instructors": "Instructors", "disclaimer": "For education only. Not medical advice for individual patients." },
+  "slides": {
+    "label": "Doctors studying",
+    "show": "Show photo {number}",
+    "pause": "Pause photos",
+    "play": "Play photos",
+    "captions": {
+      "group": "Talk a lesson through with your colleagues.",
+      "phone": "Keep watching on your phone between duties.",
+      "lungs": "Start from the basics and understand the concept."
+    }
+  },
+  "photos": {
+    "group": "Three young doctors studying together at a laptop in a library",
+    "phone": "A young doctor watching a lesson on her phone during a break",
+    "lungs": "Two young doctors discussing a model of the lungs"
+  },
+  "footer": {
+    "photoNote": "Photos on this page are AI-generated and don't show real doctors.",
+    "tagline": "Online medical courses for doctors and health professionals in Myanmar.",
+    "learn": "Learn",
+    "account": "Account",
+    "instructors": "Instructors",
+    "disclaimer": "For education only. Not medical advice for individual patients."
+  },
   "portal": {
     "suspended": "This account is suspended",
     "suspendedBody": "Contact DrTein Learning to have it opened again.",
@@ -126,9 +323,23 @@
     "logout": "Log out",
     "loading": "Loading your lessons",
     "errorTitle": "Your lessons didn't load",
-    "sampleName": "Sample Student",
-    "nav": {"dashboard": "Dashboard", "my-courses": "My courses", "exams": "Exams", "results": "Exam results", "ebooks": "eBooks", "certificates": "Certificates", "orders": "Orders", "profile": "Profile", "settings": "Settings"},
-    "tabs": {"dashboard": "Dashboard", "my-courses": "Courses", "exams": "Exams", "certificates": "Certificates"}
+    "nav": {
+      "dashboard": "Dashboard",
+      "my-courses": "My courses",
+      "exams": "Exams",
+      "results": "Exam results",
+      "ebooks": "eBooks",
+      "certificates": "Certificates",
+      "orders": "Orders",
+      "profile": "Profile",
+      "settings": "Settings"
+    },
+    "tabs": {
+      "dashboard": "Dashboard",
+      "my-courses": "Courses",
+      "exams": "Exams",
+      "certificates": "Certificates"
+    }
   },
   "dashboard": {
     "planUntil": "Active until {date}.",
@@ -139,7 +350,16 @@
     "none": "Not taken yet",
     "recent": "Recent activity",
     "noPlan": "You don't have a subscription.",
-    "activity": {"enrolled": "Started {course}", "lessonDone": "Finished {lesson}, {course}", "examPassed": "Passed the {course} exam", "examFailed": "Took the {course} exam", "ordered": "Ordered {course}", "approved": "Payment confirmed for {course}", "certificate": "Earned the {course} certificate"}
+    "activity": {
+      "enrolled": "Started {course}",
+      "lessonDone": "Finished {lesson}, {course}",
+      "examPassed": "Passed the {course} exam",
+      "examFailed": "Took the {course} exam",
+      "ordered": "Ordered {course}",
+      "approved": "Payment confirmed for {course}",
+      "certificate": "Earned the {course} certificate"
+    },
+    "noActivity": "Nothing yet. Start a course."
   },
   "myCourses": {
     "lead": "The courses you've bought and the free ones you've started.",
@@ -173,7 +393,12 @@
     "resume": "Continue",
     "start": "Start the exam",
     "toResults": "See results",
-    "rules": {"count": "{count} questions are drawn at random from the question bank.", "time": "You have {minutes} minutes. When time runs out, whatever you've answered is handed in.", "pass": "You need {percent}% to pass.", "leave": "Your answers are kept if you leave the page, but the clock keeps running."},
+    "rules": {
+      "count": "{count} questions are drawn at random from the question bank.",
+      "time": "You have {minutes} minutes. When time runs out, whatever you've answered is handed in.",
+      "pass": "You need {percent}% to pass.",
+      "leave": "Your answers are kept if you leave the page, but the clock keeps running."
+    },
     "sampleNote": "These are sample questions. A medical expert must check them before real use.",
     "position": "Question {number} of {total}",
     "oneMinute": "About one minute left.",
@@ -210,7 +435,8 @@
     "toCertificate": "See the certificate",
     "certificateReady": "Your certificate is ready.",
     "toLessons": "Go to the lessons",
-    "lessonsLeft": "Finish every lesson to get your certificate."
+    "lessonsLeft": "Finish every lesson to get your certificate.",
+    "failed": "Your answers didn't load"
   },
   "ebooks": {
     "lead": "Read the books that come with your courses.",
@@ -218,7 +444,8 @@
     "sample": "This eBook is a sample and didn't come from the instructor. The values are approximate, for an adult.",
     "volumes": "Lung volumes",
     "measure": "Measure",
-    "equations": "Equations"
+    "equations": "Equations",
+    "failed": "This eBook didn't load"
   },
   "certificates": {
     "revoked": "Cancelled",
@@ -232,61 +459,65 @@
     "for": "for completing",
     "date": "Completed on",
     "number": "Certificate number",
-    "note": "Sample certificate. Not official CME accreditation.",
+    "note": "Not official CME accreditation.",
     "print": "Print or save as PDF"
   },
   "verify": {
     "title": "Check a certificate",
     "lead": "Enter the number on the certificate to check that it's genuine.",
     "check": "Check",
-    "valid": "This certificate is genuine.",
-    "sample": "This sample can only check certificates made in this browser."
+    "valid": "This certificate is genuine."
   },
   "orders": {
     "coupon": "Coupon code",
     "couponHint": "Only if you have one.",
     "accountName": "Account name",
     "accountNumber": "Account number",
-    "openAdmin": "Check it in the admin app",
-    "reasons": {"unclear": "The photo isn't clear. Please send a new one.", "amount": "The amount transferred doesn't match.", "reference": "The transaction number doesn't match.", "missing": "We can't find this transfer in our account."},
+    "reasons": {
+      "unclear": "The photo isn't clear. Please send a new one.",
+      "amount": "The amount transferred doesn't match.",
+      "reference": "The transaction number doesn't match.",
+      "missing": "We can't find this transfer in our account."
+    },
     "lead": "What you've bought and where each payment stands.",
     "empty": "No orders yet",
     "newTitle": "Order a course",
     "access": "Access",
     "create": "Place the order",
-    "noMoney": "This is a sample. Don't transfer any real money.",
     "title": "Order {id}",
     "method": "Payment method",
-    "noAccount": "The account to pay will be shown here once the site is live. Don't transfer any real money for this sample.",
+    "noAccount": "The account to pay isn't set yet. Please don't transfer any money.",
     "reference": "Transaction number",
-    "referenceHint": "Type anything you like for this sample.",
+    "referenceHint": "It is on your transfer receipt.",
     "receipt": "Photo of the receipt",
-    "receiptHint": "An image up to {size} MB. In this sample it stays in this browser.",
+    "receiptHint": "An image up to {size} MB. Only the staff who check payments can see it.",
     "preview": "The receipt you chose",
     "send": "Send the receipt",
     "history": "Order history",
-    "adminNote": "Sample only: open the admin dashboard and approve this receipt as a member of staff.",
-    "status": {"awaiting": "Waiting for payment", "checking": "Being checked", "approved": "Approved", "rejected": "Rejected"},
-    "message": {"awaiting": "Make the transfer, then send the receipt below.", "checking": "Our staff are checking your receipt. The course opens as soon as it's approved.", "approved": "Your payment is confirmed and the course is open.", "rejected": "We couldn't approve the receipt."}
+    "status": {
+      "awaiting": "Waiting for payment",
+      "checking": "Being checked",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "message": {
+      "awaiting": "Make the transfer, then send the receipt below.",
+      "checking": "Our staff are checking your receipt. The course opens as soon as it's approved.",
+      "approved": "Your payment is confirmed and the course is open.",
+      "rejected": "We couldn't approve the receipt."
+    }
   },
   "profile": {
-    "emailHint": "A sample address. Changing it comes with the real account system.",
+    "emailHint": "The email you log in with.",
     "save": "Save",
-    "saved": "Saved, in this browser only."
+    "saved": "Saved."
   },
   "settings": {
     "theme": "Colour",
     "light": "White",
     "dark": "Black",
     "passwordNote": "We'll email you a link to choose a new one.",
-    "change": "Change",
-    "resetTitle": "Sample data",
-    "resetNote": "Clear your progress, exams, orders and certificates, and try again from the start.",
-    "resetDone": "Everything is back to the start.",
-    "reset": "Start over",
-    "confirmTitle": "Start over?",
-    "confirmBody": "Everything you've done in this sample will be deleted. This can't be undone.",
-    "cancel": "Cancel"
+    "change": "Change"
   },
   "notFound": {
     "title": "We can't find that page",

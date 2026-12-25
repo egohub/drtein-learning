@@ -1,17 +1,16 @@
 import { CircleCheck, CirclePlay, Pause, Play } from 'lucide-react';
-import { useDemo } from '@drtein/demo';
 import { Curve, SegmentedControl } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { useLessonPlayer } from '../hooks/useLessonPlayer.js';
 
 const RATES = [1, 1.5, 2];
 
-/** Screen and controls for one lesson, beside the course's lesson list. `children` goes under the list. */
-export default function LessonPlayer({ lessons, activeId, onSelect, title, curve, children }) {
+/** Screen and controls for one lesson, beside the course's lesson list. `progress` is { position, done, record }. `children` goes under the list. */
+export default function LessonPlayer({ lessons, activeId, onSelect, title, curve, progress, children }) {
   const { t, pick, formatClock, formatNumber } = useI18n();
   const active = lessons.find((l) => l.id === activeId);
-  const { time, playing, rate, setRate, play, pause } = useLessonPlayer(active);
-  const done = useDemo((s) => s.done);
+  const { time, playing, rate, setRate, play, pause, failed } = useLessonPlayer(active, progress);
+  const { done } = progress;
 
   const percent = Math.round((time / active.duration) * 100);
   let playLabel = t('lesson.play');
@@ -36,6 +35,7 @@ export default function LessonPlayer({ lessons, activeId, onSelect, title, curve
           <span className="player__time">{t('lesson.watched', { time: formatClock(time), duration: formatClock(active.duration) })}</span>
           <SegmentedControl size="sm" label={t('lesson.speed')} value={rate} onChange={setRate} options={RATES.map((r) => ({ value: r, label: `${formatNumber(r)}×` }))} />
         </div>
+        <div role="alert">{failed && <p className="player__failed">{t('lesson.notSaved')}</p>}</div>
       </div>
       <div className="player__list">
         <h3>{title}</h3>

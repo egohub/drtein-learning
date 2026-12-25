@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useParams } from 'react-router';
-import { getLessons, isRunning, useCatalog } from '@drtein/demo';
+import { getLessons, isRunning, useCatalog } from '@drtein/data';
 import { Field, PageHead, Progress, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { ConfirmButton, Failure, useAction } from '../components/actions.jsx';
 import ListPage from '../components/ListPage.jsx';
 import OrderLinks from '../components/OrderLinks.jsx';
 import SubscriptionActions from '../components/SubscriptionActions.jsx';
-import { STATUS_TONES, useOptions, usePersonName } from '../components/labels.js';
+import { STATUS_TONES, useOptions, personName } from '../components/labels.js';
 import { useCan } from '../services/adminStore.js';
 import { giveCourse, removeCourse, setSuspended, usePeople } from '../services/peopleService.js';
 import NotFoundPage from './NotFoundPage.jsx';
@@ -17,18 +17,17 @@ const statusOf = (s) => (s.suspended ? 'suspended' : 'active');
 export function StudentsPage() {
   const { t, formatNumber, formatDate } = useI18n();
   const { options, records } = useOptions();
-  const nameOf = usePersonName();
   const { students } = usePeople();
   const courses = useCatalog((c) => c.courses);
   return (
     <ListPage
-      page="students" rows={students} rowTo={(s) => `/students/${s.id}`} searchText={(s) => `${nameOf(s)} ${s.email}`}
+      page="students" rows={students} rowTo={(s) => `/students/${s.id}`} searchText={(s) => `${personName(s)} ${s.email}`}
       filters={[
         { name: 'course', options: records(courses.filter((c) => c.status === 'available')), matches: (s, v) => Boolean(s.enrolled[v]) },
         { name: 'status', options: options('status', ['active', 'suspended']), matches: (s, v) => statusOf(s) === v },
       ]}
       columns={[
-        { key: 'name', cell: nameOf },
+        { key: 'name', cell: personName },
         { key: 'email', cell: (s) => s.email },
         { key: 'joined', cell: (s) => formatDate(s.joinedAt) },
         { key: 'courses', end: true, cell: (s) => formatNumber(Object.keys(s.enrolled).length) },
@@ -86,10 +85,9 @@ export function StudentPage() {
   const { students, orders, attempts, certificates } = usePeople();
   const { exams, courses } = useCatalog((c) => c);
   const { busy, failure, run } = useAction();
-  const nameOf = usePersonName();
   const student = students.find((s) => s.id === id);
   if (!student) return <NotFoundPage />;
-  const name = nameOf(student);
+  const name = personName(student);
   const mine = (list) => list.filter((r) => r.studentId === id);
 
   return (

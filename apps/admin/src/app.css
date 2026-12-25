@@ -144,3 +144,5 @@
 }
 @media (min-width: 992px) { .toast-area { bottom: 2rem; } }
 @media (min-width: 1200px) { .permission-cards { grid-template-columns: repeat(4, 1fr); } }
+.login .field { margin-bottom: 1rem; }
+.login form > p:last-child { margin: 1rem 0 0; }

@@ -94,7 +94,7 @@ begin
 end $$;
 
 -- Exams
-/* Burmese digits, commas, spaces and a trailing "mL/min" make no difference, as in packages/demo/src/shortAnswer.js. */
+/* Burmese digits, commas, spaces and a trailing "mL/min" make no difference, as in packages/data/src/shortAnswer.js. */
 create function private.normalise_short(value text) returns text language sql immutable set search_path = '' as $$
   select regexp_replace(regexp_replace(translate(lower(normalize(value, NFC)), '၀၁၂၃၄၅၆၇၈၉', '0123456789'), '[\s,]', '', 'g'), 'ml(/min(ute)?)?$', '')
 $$;
@@ -138,7 +138,8 @@ begin
   return made;
 end $$;
 
-/* The questions of an attempt. Answers and explanations come only after it is handed in. */
+/* { secondsLeft, questions } of an attempt. Answers and explanations come only after it is handed in,
+   and secondsLeft is null then. The time is counted here because a phone's clock can be wrong. */
 create function public.exam_paper(attempt uuid) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare a public.attempts; paper jsonb;
 begin
@@ -149,8 +150,8 @@ begin
     select * into a from public.attempts where id = attempt;
   end if;
   select questions into paper from public.attempt_papers where attempt_id = attempt;
-  if a.submitted_at is null then select jsonb_agg(q - 'answer' - 'explanation') into paper from jsonb_array_elements(paper) q; end if;
-  return paper;
+  if a.submitted_at is null then select jsonb_agg(q.value - 'answer' - 'explanation' order by q.ordinality) into paper from jsonb_array_elements(paper) with ordinality q; end if;
+  return jsonb_build_object('questions', paper, 'secondsLeft', case when a.submitted_at is null then extract(epoch from a.deadline - now()) end);
 end $$;
 create function public.save_answer(attempt uuid, question text, value jsonb) returns void language plpgsql security definer set search_path = '' as $$
 begin
@@ -311,7 +312,8 @@ create function private.log_change() returns trigger language plpgsql security d
 declare r jsonb := to_jsonb(case when tg_op = 'DELETE' then old else new end);
 begin
   if auth.uid() is null then return null; end if; -- Migrations and seeds.
-  if tg_op = 'UPDATE' and to_jsonb(new) - 'sort' = to_jsonb(old) - 'sort' then return null; end if;
+  -- Reordering isn't worth a line.
+  if tg_op = 'UPDATE' and to_jsonb(new) <> to_jsonb(old) and to_jsonb(new) - 'sort' = to_jsonb(old) - 'sort' then return null; end if;
   if tg_table_name = 'plans' then perform private.log('plansChanged');
   elsif tg_table_name = 'payment_accounts' then perform private.log('accountsChanged');
   else perform private.log(case tg_op when 'INSERT' then 'added' when 'UPDATE' then 'changed' else 'deleted' end, coalesce(r -> 'title', r -> 'name', r -> 'stem', r -> 'code'));
@@ -328,7 +330,7 @@ end $$;
 
 -- Only the functions that a policy calls stay open in `private`; the rest run inside the functions above.
 revoke execute on all functions in schema private from public, anon, authenticated;
-grant execute on function private.can(text), private.is_staff(), private.is_owner(), private.has_access(text), private.course_of_lesson(text), private.owns_open_order(text) to anon, authenticated;
+grant execute on function private.can(text), private.is_staff(), private.is_owner(), private.has_access(text), private.is_mine(text), private.course_of_lesson(text), private.owns_open_order(text) to anon, authenticated;
 revoke execute on all functions in schema public from public, anon, authenticated;
 grant execute on all functions in schema public to authenticated;
 grant execute on function public.verify_certificate(text) to anon;

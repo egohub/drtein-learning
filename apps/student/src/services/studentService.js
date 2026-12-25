@@ -1,43 +1,44 @@
-import { findCourseOfLesson, getCatalog, getLessons, initialProgress, lessonsDone, respond, update, withActivity } from '@drtein/demo';
-import { issueCertificate } from './certificateService.js';
+import { call, getCatalog, getLessons, getState, lessonsDone, loadCatalog, loadStudent, run, supabase, update } from '@drtein/data';
 
-export { findCourse, findCourseOfLesson, getLessons, getSections } from '@drtein/demo';
+export { findCourse, findCourseOfLesson, getLessons, getSections } from '@drtein/data';
 
-/** First load of the portal. In Phase 8 this fetches the student's rows. */
-export const loadPortal = () => respond().then(() => true);
+export const loadPortal = () => Promise.all([loadCatalog('member'), loadStudent()]);
 
-export const startSession = () => update(() => ({ session: true }));
-export const endSession = () => update(() => ({ session: false }));
-export const saveName = async (name) => {
-  await respond();
-  update(() => ({ name: name.trim() }));
-};
+export async function saveName(name) {
+  await run(supabase.from('profiles').update({ name: name.trim() }).eq('id', getState().userId));
+  await loadStudent(); // A certificate may have been waiting for the name.
+}
 
 export const getEbooks = () => getCatalog().ebooks.filter((b) => b.status === 'available');
 
 /** A free course is the student's for good. A subscription course is open while the subscription runs. */
-export function startCourse({ id: courseId, access }) {
-  const place = access === 'subscription' ? 'viaPlan' : 'enrolled';
-  update((s) => (s[place][courseId] ? {} : {
-    [place]: { ...s[place], [courseId]: new Date().toISOString() },
-    activity: withActivity(s, { type: 'enrolled', courseId }),
-  }));
+export async function startCourse({ id }) {
+  await call('start_course', { course: id });
+  await loadStudent();
 }
 
-/** Watched time comes from the player. A finished lesson stays finished when it's watched again. */
-export function recordTime(lesson, time) {
+const SAVE_EVERY = 5000;
+let saved = { lessonId: null, at: 0 };
+
+async function send(lesson, time) {
+  saved = { lessonId: lesson.id, at: Date.now() };
+  const done = await call('record_progress', { lesson: lesson.id, at_second: Math.round(time) });
+  if (done && !getState().done[lesson.id]) await loadStudent(); // Brings a new certificate with it.
+}
+
+/** Called many times a second while a lesson plays. Saves every few seconds, and at the end or on `now`. */
+export async function recordTime(lesson, time, now = false) {
   update((s) => ({ position: { ...s.position, [lesson.id]: time } }));
-  if (time < lesson.duration) return;
-  const course = findCourseOfLesson(lesson.id);
-  if (!course) return; // An admin deleted the lesson while it was playing.
-  update((s) => (s.done[lesson.id] ? {} : {
-    done: { ...s.done, [lesson.id]: new Date().toISOString() },
-    activity: withActivity(s, { type: 'lessonDone', courseId: course.id, lessonId: lesson.id }),
-  }));
-  issueCertificate(course.id);
+  const ended = time >= lesson.duration;
+  if (!ended && !now && saved.lessonId === lesson.id && Date.now() - saved.at < SAVE_EVERY) return;
+  try {
+    await send(lesson, time);
+  } catch (error) {
+    if (!ended) return; // The next save covers this one.
+    await new Promise((resolve) => { setTimeout(resolve, 2000); });
+    await send(lesson, time);
+  }
 }
-
-export const resetProgress = () => update((s) => ({ position: { ...s.position, ...initialProgress().position }, done: initialProgress().done }));
 
 /** Lessons finished, and the one to open next. */
 export function courseProgress(courseId, done) {

@@ -1,6 +1,6 @@
 /** Writes supabase/seed.sql from the sample content, so the database starts with the same catalogue. */
 import { writeFile } from 'node:fs/promises';
-import { categories, courses, ebooks, exams, instructors, lessons, questions, sections, topics } from '../packages/demo/src/content/index.js';
+import { categories, courses, ebooks, exams, instructors, lessons, questions, sections, topics } from '../packages/data/src/content/index.js';
 
 const quote = (v) => {
   if (v === undefined || v === null) return 'null';

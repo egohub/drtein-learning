@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router';
-import { getLessons, useCatalog } from '@drtein/demo';
+import { getLessons, useCatalog } from '@drtein/data';
 import { CURVE_NAMES, Curve, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import EditPage from '../components/EditPage.jsx';
@@ -41,7 +41,7 @@ export function CourseEditPage() {
     <EditPage
       table="courses"
       lead={id !== 'new' && <Link to={`/lessons?course=${id}`}>{t('courses.toLessons')}</Link>}
-      blank={{ access: 'purchase', price: '', status: 'draft', curve: 'ecg', instructorId: instructors[0].id }}
+      blank={{ access: 'purchase', price: '', status: 'draft', curve: 'ecg', instructorId: instructors[0]?.id }}
       toRecord={(c) => ({ ...c, slug: c.slug.toLowerCase(), price: c.access === 'purchase' ? c.price : 0, tone: c.access === 'free' ? 'light' : 'dark' })}
       fields={[
         { name: 'title', type: 'bilingual' },

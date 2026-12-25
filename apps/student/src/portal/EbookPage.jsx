@@ -1,6 +1,8 @@
+import { useCallback } from 'react';
 import { useParams } from 'react-router';
-import { hasAccess, useDemo } from '@drtein/demo';
-import { PageHead } from '@drtein/ui';
+import { CloudOff } from 'lucide-react';
+import { hasAccess, loadEbookContent, useStudent } from '@drtein/data';
+import { PageHead, StatusMessage, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 import { findCourse, getEbooks } from '../services/studentService.js';
@@ -23,19 +25,31 @@ function Tables({ book }) {
   );
 }
 
+function Content({ id }) {
+  const { t, pick } = useI18n();
+  const { status, data, retry } = useRequest(useCallback(() => loadEbookContent(id), [id]));
+  if (status === 'loading') return <div className="portal__loading" role="status" aria-label={t('portal.loading')}><span /><span /><span /></div>;
+  if (status === 'error') return <StatusMessage role="alert" icon={CloudOff} title={t('ebooks.failed')} body={t('courses.errorBody')} actionLabel={t('common.retry')} onAction={retry} />;
+  return (
+    <>
+      {data?.body && <div className="ebook__body">{pick(data.body)}</div>}
+      {data?.volumes && <Tables book={data} />}
+    </>
+  );
+}
+
 export default function EbookPage() {
   const { t, pick } = useI18n();
   const { id } = useParams();
   const book = getEbooks().find((b) => b.id === id);
-  const owned = useDemo((s) => Boolean(book && hasAccess(s, book.courseId)));
+  const owned = useStudent((s) => Boolean(book && hasAccess(s, book.courseId)));
   if (!book) return <NotFoundPage />;
   if (!owned) return <NoAccess course={findCourse(book.courseId)} />;
   return (
     <article className="ebook">
       <PageHead title={pick(book.title)} lead={pick(book.summary)} back={{ to: '/learn/ebooks', label: t('portal.nav.ebooks') }} />
       <p className="notice">{t('ebooks.sample')}</p>
-      {book.body && <div className="ebook__body">{pick(book.body)}</div>}
-      {book.volumes && <Tables book={book} />}
+      <Content id={id} />
     </article>
   );
 }

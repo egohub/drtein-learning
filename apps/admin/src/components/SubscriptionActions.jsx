@@ -1,13 +1,13 @@
-import { isRunning } from '@drtein/demo';
+import { isRunning } from '@drtein/data';
 import { useI18n } from '@drtein/i18n';
 import { endSubscription, extendSubscription } from '../services/peopleService.js';
 import { ConfirmButton, Failure, useAction } from './actions.jsx';
-import { usePersonName } from './labels.js';
+import { personName } from './labels.js';
 
 export default function SubscriptionActions({ student }) {
   const { t } = useI18n();
   const { busy, failure, run } = useAction();
-  const name = usePersonName()(student);
+  const name = personName(student);
   return (
     <>
       <div className="button-row">

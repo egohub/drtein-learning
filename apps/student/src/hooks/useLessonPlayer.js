@@ -1,36 +1,43 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useDemo } from '@drtein/demo';
-import { recordTime } from '../services/studentService.js';
 import { createPlayer } from '../services/video/index.js';
 
-/** Playback of one lesson, with the watched time saved as it plays. No UI in here. */
-export function useLessonPlayer(lesson) {
-  const time = useDemo((s) => s.position[lesson.id]) ?? 0;
-  const done = useDemo((s) => Boolean(s.done[lesson.id]));
+/**
+ * Playback of one lesson. No UI in here. `record(lesson, time, now)` keeps the watched time, and may
+ * return a promise; `failed` is true when the end of the lesson couldn't be saved.
+ */
+export function useLessonPlayer(lesson, { position, done, record }) {
+  const time = position[lesson.id] ?? 0;
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
+  const [failed, setFailed] = useState(false);
   const player = useRef(null);
+  const latest = useRef(time);
 
   const pause = useCallback(() => {
-    player.current?.pause();
+    if (!player.current) return;
+    player.current.destroy();
+    player.current = null;
     setPlaying(false);
-  }, []);
+    if (latest.current < lesson.duration) record(lesson, latest.current, true);
+  }, [lesson, record]);
 
   useEffect(() => player.current?.setRate(rate), [rate]);
   // Changing the lesson or leaving the page stops the old one.
-  useEffect(() => () => {
-    player.current?.destroy();
-    setPlaying(false);
-  }, [lesson.id]);
+  useEffect(() => pause, [lesson.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const play = () => {
-    player.current?.destroy();
+    setFailed(false);
+    latest.current = time >= lesson.duration ? 0 : time;
     player.current = createPlayer({
-      startAt: time >= lesson.duration ? 0 : time,
+      startAt: latest.current,
       duration: lesson.duration,
       onTime: (now) => {
-        recordTime(lesson, now);
-        if (now >= lesson.duration) setPlaying(false);
+        latest.current = now;
+        const saving = record(lesson, now);
+        if (now < lesson.duration) return;
+        setPlaying(false);
+        player.current = null;
+        saving?.catch(() => setFailed(true));
       },
     });
     player.current.setRate(rate);
@@ -38,5 +45,5 @@ export function useLessonPlayer(lesson) {
     setPlaying(true);
   };
 
-  return { time, done, playing, rate, setRate, play, pause };
+  return { time, done: Boolean(done[lesson.id]), playing, rate, setRate, play, pause, failed };
 }

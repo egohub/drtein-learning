@@ -1,9 +1,9 @@
 import { Link } from 'react-router';
+import { signUp } from '@drtein/data';
 import { useForm } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import AuthPage, { AuthResult, FormFailure, GoogleButton } from '../components/AuthPage.jsx';
 import Field from '../components/Field.jsx';
-import { signUp } from '../services/authService.js';
 import { PASSWORD_MIN, checkEmail, checkName, checkNewPassword } from '../services/validation.js';
 
 export default function RegisterPage() {
@@ -20,7 +20,6 @@ export default function RegisterPage() {
         <AuthResult>
           <p>{t('auth.register.doneBody', { email: values.email.trim() })}</p>
           <p>{t('auth.register.existing')}</p>
-          <p className="auth__sample">{t('auth.noEmail')}</p>
           <Link to="/courses" className="btn btn-primary">{t('hero.browse')}</Link>
         </AuthResult>
       </AuthPage>
@@ -30,7 +29,6 @@ export default function RegisterPage() {
     <AuthPage title={t('auth.register.title')} lead={t('auth.register.lead')} photo="group">
       <GoogleButton />
       <form {...formProps}>
-        <p className="auth__sample">{t('auth.sample')}</p>
         <Field {...field('name')} label={t('auth.name')} hint={t('auth.nameHint')} autoComplete="name" />
         <Field {...field('email')} type="email" label={t('auth.email')} autoComplete="email" inputMode="email" />
         <Field {...field('password')} type="password" label={t('auth.password')} hint={t('auth.passwordHint', { count: PASSWORD_MIN })} autoComplete="new-password" />

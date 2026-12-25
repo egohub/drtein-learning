@@ -1,9 +1,9 @@
 import { Link } from 'react-router';
+import { requestPasswordReset } from '@drtein/data';
 import { useForm } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import AuthPage, { AuthResult, FormFailure } from '../components/AuthPage.jsx';
 import Field from '../components/Field.jsx';
-import { requestPasswordReset } from '../services/authService.js';
 import { checkEmail } from '../services/validation.js';
 
 export default function ForgotPasswordPage() {
@@ -19,7 +19,6 @@ export default function ForgotPasswordPage() {
       <AuthPage title={t('auth.checkEmail')} photo="phone">
         <AuthResult>
           <p>{t('auth.forgot.doneBody', { email: values.email.trim() })}</p>
-          <p className="auth__sample">{t('auth.noEmail')}</p>
           <Link to="/login" className="btn btn-primary">{t('auth.forgot.back')}</Link>
         </AuthResult>
       </AuthPage>

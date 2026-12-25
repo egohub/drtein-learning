@@ -1,13 +1,13 @@
 import { Link } from 'react-router';
 import { BookOpen, ChevronRight } from 'lucide-react';
-import { hasAccess, useDemo } from '@drtein/demo';
+import { hasAccess, useStudent } from '@drtein/data';
 import { Empty, PageHead } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { getEbooks } from '../services/studentService.js';
 
 export default function EbooksPage() {
   const { t, pick } = useI18n();
-  const state = useDemo((s) => s);
+  const state = useStudent((s) => s);
   const mine = getEbooks().filter((b) => hasAccess(state, b.courseId));
   return (
     <>

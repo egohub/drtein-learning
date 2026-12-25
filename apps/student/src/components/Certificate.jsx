@@ -10,9 +10,9 @@ export default function Certificate({ certificate }) {
       <Logo />
       <h2>{t('certificates.heading')}</h2>
       <p>{t('certificates.given')}</p>
-      <p className="certificate__name">{certificate.name || t('portal.sampleName')}</p>
+      <p className="certificate__name">{certificate.name}</p>
       <p>{t('certificates.for')}</p>
-      <p className="certificate__course">{pick(findCourse(certificate.courseId).title)}</p>
+      <p className="certificate__course">{pick(certificate.course ?? findCourse(certificate.courseId).title)}</p>
       <dl>
         <div><dt>{t('certificates.date')}</dt><dd>{formatDate(certificate.completedAt)}</dd></div>
         <div><dt>{t('certificates.number')}</dt><dd>{certificate.number}</dd></div>

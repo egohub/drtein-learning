@@ -1,11 +1,9 @@
-import { PAYMENT_METHODS, useCatalog } from '@drtein/demo';
+import { PAYMENT_METHODS, useCatalog } from '@drtein/data';
 import { LanguageSwitcher, PageHead, SegmentedControl, setTheme, useTheme } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { ConfirmButton } from '../components/actions.jsx';
 import RecordForm from '../components/RecordForm.jsx';
 import { notify } from '../components/Toast.jsx';
 import { saveAccounts } from '../services/contentService.js';
-import { resetEverything } from '../services/staffService.js';
 
 /** A method needs both its name and its number, or neither. */
 const checkPairs = (values) => Object.assign({}, ...PAYMENT_METHODS.map((m) => {
@@ -37,10 +35,6 @@ export default function SettingsPage() {
       <ul className="settings">
         <li><div><h2>{t('common.language')}</h2></div><LanguageSwitcher /></li>
         <li><div><h2>{t('settings.theme')}</h2></div><SegmentedControl size="sm" label={t('settings.theme')} value={theme} onChange={setTheme} options={['light', 'dark'].map((value) => ({ value, label: t(`settings.${value}`) }))} /></li>
-        <li>
-          <div><h2>{t('settings.reset')}</h2><p>{t('settings.resetNote')}</p></div>
-          <ConfirmButton label={t('settings.resetButton')} title={t('settings.resetTitle')} body={t('settings.resetBody')} change={async () => resetEverything()} done="reset" />
-        </li>
       </ul>
     </>
   );
