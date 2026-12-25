@@ -1,5 +1,4 @@
 import { ChevronDown } from 'lucide-react';
-import Photo from '../components/Photo.jsx';
 import { useI18n } from '@drtein/i18n';
 
 export default function Faq() {
@@ -7,10 +6,7 @@ export default function Faq() {
   return (
     <section id="faq" className="section section--surface">
       <div className="container-xl faq">
-        <div>
-          <h2>{t('faq.title')}</h2>
-          <Photo name="lungs" sizes="(min-width: 992px) 35vw, 100vw" />
-        </div>
+        <h2>{t('faq.title')}</h2>
         <div>
           {t('faq.items').map(({ q, a }, i) => (
             <details key={i} name="faq">

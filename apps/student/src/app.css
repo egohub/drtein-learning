@@ -27,7 +27,7 @@ main:focus { outline: none; }
 .site-nav a, .site-header__login { color: var(--dt-ink); text-decoration: none; font-weight: 500; font-size: var(--dt-text-sm); padding-block: 0.6rem; white-space: nowrap; }
 .site-nav a:hover, .site-header__login:hover { color: var(--dt-accent); }
 .site-header__actions { display: flex; align-items: center; gap: 0.5rem; }
-.site-header__register { display: none; }
+.site-header__register { display: none; white-space: nowrap; }
 .site-header__login { display: none; margin-left: 0.75rem; font-weight: 600; }
 .drawer { padding: 4.5rem 1.5rem 1.5rem; display: grid; gap: 0.75rem; }
 .drawer nav { display: grid; margin-bottom: 0.75rem; }
@@ -63,7 +63,28 @@ main:focus { outline: none; }
 .case .btn-outline-light { --bs-btn-color: var(--dt-white); }
 .case .btn:focus-visible, .price-panel--dark :focus-visible { outline-color: var(--dt-teal-bright); }
 
-.hero__copy .photo { margin-top: 2.25rem; }
+.slides { margin-top: 2.25rem; }
+.slides__track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--dt-radius-lg); background: var(--dt-line); }
+.slides__track::-webkit-scrollbar { display: none; }
+.slides .photo { flex: 0 0 100%; min-width: 0; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.slides__foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; }
+/* The captions share one grid cell, so the page doesn't shift when a longer one shows. */
+.slides__captions { display: grid; flex: 1; padding-top: 0.5rem; font-size: var(--dt-text-sm); color: var(--dt-ink-muted); }
+.slides__captions p { grid-area: 1 / 1; margin: 0; transition: opacity 0.4s; }
+.slides__captions p[aria-hidden='true'] { opacity: 0; }
+.slides__controls { display: flex; align-items: center; }
+.slides__dot { width: 28px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+.slides__dot::before { content: ''; width: 9px; height: 9px; border-radius: 9px; background: var(--dt-line-strong); transition: width 0.3s, background-color 0.3s; }
+.slides__dot[aria-current]::before { width: 22px; background: var(--dt-accent); }
+
+/* Motion. One short fade upwards, played once. base.css turns it off for people who prefer less motion. */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.hero__copy > * { animation: rise 0.6s ease-out backwards; }
+.hero__copy > :nth-child(2) { animation-delay: 0.08s; }
+.hero__copy > :nth-child(3) { animation-delay: 0.16s; }
+.hero__copy > :nth-child(4) { animation-delay: 0.24s; }
+[data-reveal='waiting'] { opacity: 0; }
+[data-reveal='shown'] { animation: rise 0.6s ease-out; }
 
 /* Courses */
 .course-tools { display: grid; gap: 1.25rem; }
@@ -148,8 +169,6 @@ main:focus { outline: none; }
 .field input[aria-invalid='true'] { border-color: var(--dt-danger); }
 
 /* Lesson demo */
-.lesson-intro { margin-bottom: 2rem; }
-.lesson-intro .section__head { margin-bottom: 1.5rem; }
 .player { display: grid; border: 1px solid var(--dt-line); border-radius: var(--dt-radius-lg); overflow: hidden; }
 .player__main { min-width: 0; }
 .player__screen { position: relative; aspect-ratio: 16 / 9; }
@@ -190,7 +209,6 @@ main:focus { outline: none; }
 
 /* FAQ */
 .faq { display: grid; gap: 1.5rem; }
-.faq .photo { margin-top: 1.25rem; }
 .faq details { border-bottom: 1px solid var(--dt-line-strong); }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; font-weight: 600; color: var(--dt-heading); }
 .faq summary::-webkit-details-marker { display: none; }
@@ -221,8 +239,6 @@ main:focus { outline: none; }
   .site-header .dt-logo__name span { display: none; }
 }
 @media (min-width: 768px) {
-  .lesson-intro { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 3rem; align-items: center; }
-  .lesson-intro .section__head { margin: 0; }
   .pricing { grid-template-columns: 1fr 1fr; }
   .instructor { grid-template-columns: 180px 1fr; gap: 2.5rem; }
   .instructor__photo { width: 180px; height: 180px; }
@@ -248,6 +264,6 @@ main:focus { outline: none; }
   .site-header__login { display: block; }
   .site-header__menu { display: none; }
 }
-@media (min-width: 1280px) {
+@media (min-width: 1400px) {
   .site-header__register { display: inline-flex; margin-left: 0.75rem; }
 }
