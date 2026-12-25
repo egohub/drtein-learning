@@ -1,12 +1,12 @@
 import { Link } from 'react-router';
 import { ChevronRight, ReceiptText } from 'lucide-react';
-import { findCourse } from '@drtein/data';
 import { useI18n } from '@drtein/i18n';
 import { usePeople } from '../services/peopleService.js';
-import { personName } from './labels.js';
+import { personName, useSoldTitle } from './labels.js';
 
 export default function OrderLinks({ orders }) {
-  const { t, pick, formatPrice, formatDate } = useI18n();
+  const { t, formatPrice, formatDate } = useI18n();
+  const soldTitle = useSoldTitle();
   const { students } = usePeople();
   return (
     <ul className="link-list">
@@ -14,7 +14,7 @@ export default function OrderLinks({ orders }) {
         <li key={o.id}>
           <Link to={`/orders/${o.id}`}>
             <ReceiptText size={20} aria-hidden="true" />
-            <span>{personName(students.find((s) => s.id === o.studentId))}<br /><small>{pick(findCourse(o.courseId).title)} · {formatPrice(o.amount)} · {t(`methods.${o.method}`)} · {formatDate(o.history.at(-1).at)}</small></span>
+            <span>{personName(students.find((s) => s.id === o.studentId))}<br /><small>{soldTitle(o)} · {formatPrice(o.amount)} · {t(`methods.${o.method}`)} · {formatDate(o.history.at(-1).at)}</small></span>
             <ChevronRight size={18} aria-hidden="true" />
           </Link>
         </li>

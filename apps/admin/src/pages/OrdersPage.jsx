@@ -1,14 +1,15 @@
 import { CircleCheck } from 'lucide-react';
-import { PAYMENT_METHODS, findCourse } from '@drtein/data';
+import { PAYMENT_METHODS } from '@drtein/data';
 import { Empty, PageHead, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import ListPage from '../components/ListPage.jsx';
 import OrderLinks from '../components/OrderLinks.jsx';
-import { STATUS_TONES, useOptions, personName } from '../components/labels.js';
+import { STATUS_TONES, useOptions, personName, useSoldTitle } from '../components/labels.js';
 import { placedAt, usePeople } from '../services/peopleService.js';
 
 export function OrdersPage() {
-  const { t, pick, formatPrice, formatDate } = useI18n();
+  const { t, formatPrice, formatDate } = useI18n();
+  const soldTitle = useSoldTitle();
   const { orders, students } = usePeople();
   const { options } = useOptions();
   const person = (o) => personName(students.find((s) => s.id === o.studentId));
@@ -18,12 +19,13 @@ export function OrdersPage() {
       searchText={(o) => `${o.id} ${person(o)} ${o.reference ?? ''}`}
       filters={[
         { name: 'status', options: options('status', ['awaiting', 'checking', 'approved', 'rejected']), matches: (o, v) => o.status === v },
+        { name: 'item', options: options('items', ['course', 'plan']), matches: (o, v) => (v === 'plan') === Boolean(o.plan) },
         { name: 'method', options: options('methods', PAYMENT_METHODS), matches: (o, v) => o.method === v },
       ]}
       columns={[
         { key: 'order', cell: (o) => o.id },
         { key: 'student', cell: person },
-        { key: 'course', cell: (o) => pick(findCourse(o.courseId).title) },
+        { key: 'item', cell: (o) => soldTitle(o) },
         { key: 'method', cell: (o) => t(`methods.${o.method}`) },
         { key: 'date', cell: (o) => formatDate(placedAt(o)) },
         { key: 'amount', end: true, cell: (o) => formatPrice(o.amount) },

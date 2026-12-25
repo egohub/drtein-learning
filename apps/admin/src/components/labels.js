@@ -1,3 +1,4 @@
+import { findCourse } from '@drtein/data';
 import { useI18n } from '@drtein/i18n';
 
 export const STATUS_TONES = {
@@ -13,6 +14,12 @@ export function useOptions() {
     options: (group, values) => values.map((value) => ({ value, label: t(`${group}.${value}`) })),
     records: (list) => list.map((r) => ({ value: r.id, label: pick(r.title ?? r.name) })),
   };
+}
+
+/** What was sold: a course or a subscription plan. */
+export function useSoldTitle() {
+  const { t, pick } = useI18n();
+  return (order) => (order.plan ? t(`sold.${order.plan}`) : pick(findCourse(order.courseId).title));
 }
 
 /** Someone who signed up without a name goes by their email. */

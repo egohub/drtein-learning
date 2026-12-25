@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ImageOff, TriangleAlert } from 'lucide-react';
-import { REJECT_REASONS, findCourse, receiptUrl } from '@drtein/data';
+import { REJECT_REASONS, receiptUrl } from '@drtein/data';
 import { Field, PageHead, Tag, useRequest } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { Failure, useAction } from '../components/actions.jsx';
-import { STATUS_TONES, useOptions, personName } from '../components/labels.js';
+import { STATUS_TONES, useOptions, personName, useSoldTitle } from '../components/labels.js';
 import { useAdmin, useCan } from '../services/adminStore.js';
 import { decideOrder, sameReference, usePeople } from '../services/peopleService.js';
 import NotFoundPage from './NotFoundPage.jsx';
@@ -33,7 +33,7 @@ function Decision({ order }) {
         </div>
       ) : (
         <div className="button-row">
-          <button type="button" className="btn btn-primary" aria-disabled={busy} onClick={() => run(() => decideOrder(order.id, true), 'approved')}>{busy ? t('common.saving') : t('order.approve')}</button>
+          <button type="button" className="btn btn-primary" aria-disabled={busy} onClick={() => run(() => decideOrder(order.id, true), 'approved')}>{busy ? t('common.saving') : t(order.plan ? 'order.approvePlan' : 'order.approve')}</button>
           <button type="button" className="btn btn-outline-primary" onClick={() => setRejecting(true)}>{t('order.reject')}</button>
         </div>
       )}
@@ -58,7 +58,8 @@ function Receipt({ order }) {
 }
 
 export default function OrderPage() {
-  const { t, pick, formatPrice, formatDate, formatTime } = useI18n();
+  const { t, formatPrice, formatDate, formatTime } = useI18n();
+  const soldTitle = useSoldTitle();
   const { id } = useParams();
   const { orders, students } = usePeople();
   const staff = useAdmin((s) => s.staff);
@@ -71,7 +72,7 @@ export default function OrderPage() {
   const next = orders.filter((o) => o.status === 'checking' && o.id !== id).at(-1);
   const facts = [
     ['student', can('students') ? <Link to={`/students/${student.id}`}>{personName(student)}</Link> : personName(student)],
-    ['course', pick(findCourse(order.courseId).title)],
+    ['item', soldTitle(order)],
     ['amount', formatPrice(order.amount)],
     ...(order.coupon ? [['coupon', order.coupon]] : []),
     ['method', t(`methods.${order.method}`)],

@@ -6,5 +6,6 @@ import { useI18n } from '@drtein/i18n';
 export default function NoAccess({ course }) {
   const { t, pick } = useI18n();
   usePageTitle(t('meta.title'), pick(course.title));
-  return <Empty icon={Lock} title={t('myCourses.locked')} body={t('myCourses.lockedBody', { course: pick(course.title) })} to={`/courses/${course.slug}`} action={t('myCourses.view')} />;
+  const plan = course.access === 'subscription';
+  return <Empty icon={Lock} title={t('myCourses.locked')} body={t(plan ? 'myCourses.lockedPlan' : 'myCourses.lockedBody', { course: pick(course.title) })} to={plan ? '/learn/subscribe' : `/courses/${course.slug}`} action={t(plan ? 'subscribe.start' : 'myCourses.view')} />;
 }

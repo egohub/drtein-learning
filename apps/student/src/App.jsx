@@ -32,6 +32,7 @@ import NewOrderPage from './portal/NewOrderPage.jsx';
 import OrderPage from './portal/OrderPage.jsx';
 import ProfilePage from './portal/ProfilePage.jsx';
 import SettingsPage from './portal/SettingsPage.jsx';
+import SubscribePage from './portal/SubscribePage.jsx';
 import { loadPortal } from './services/studentService.js';
 
 function useScrollToLocation() {
@@ -118,6 +119,7 @@ export default function App() {
           <Route path="ebooks/:id" element={<EbookPage />} />
           <Route path="certificates" element={<CertificatesPage />} />
           <Route path="certificates/:number" element={<CertificatePage />} />
+          <Route path="subscribe" element={<SubscribePage />} />
           <Route path="orders" element={<OrdersPage />} />
           <Route path="orders/new/:courseId" element={<NewOrderPage />} />
           <Route path="orders/:id" element={<OrderPage />} />

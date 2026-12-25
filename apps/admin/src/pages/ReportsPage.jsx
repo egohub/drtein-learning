@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Download } from 'lucide-react';
-import { findCourse, getLessons, useCatalog } from '@drtein/data';
+import { getLessons, useCatalog } from '@drtein/data';
 import { PageHead, Progress, SegmentedControl } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import MonthlyIncome from '../components/MonthlyIncome.jsx';
-import { personName } from '../components/labels.js';
+import { personName, useSoldTitle } from '../components/labels.js';
 import { decidedAt, usePeople } from '../services/peopleService.js';
 import { completion, downloadCsv, incomeReport, isWithin, lastMonths, passRate, questionDifficulty } from '../services/reportService.js';
 
@@ -18,7 +18,7 @@ function IncomeTable({ title, rows, nameOf }) {
       {rows.length === 0 ? <p className="muted">{t('reports.nothing')}</p> : (
         <table className="plain-table">
           <thead><tr><th scope="col">{t('columns.name')}</th><th scope="col">{t('columns.sales')}</th><th scope="col">{t('columns.income')}</th></tr></thead>
-          <tbody>{rows.map((r) => <tr key={r.id}><th scope="row">{nameOf(r.id)}</th><td>{formatNumber(r.count)}</td><td>{formatPrice(r.income)}</td></tr>)}</tbody>
+          <tbody>{rows.map((r) => <tr key={r.id}><th scope="row">{nameOf(r)}</th><td>{formatNumber(r.count)}</td><td>{formatPrice(r.income)}</td></tr>)}</tbody>
         </table>
       )}
     </section>
@@ -29,6 +29,7 @@ export default function ReportsPage() {
   const { t, pick, formatNumber, formatPrice } = useI18n();
   const [period, setPeriod] = useState(6);
   const people = usePeople();
+  const soldTitle = useSoldTitle();
   const catalog = useCatalog((c) => c);
 
   const months = lastMonths(period);
@@ -44,8 +45,8 @@ export default function ReportsPage() {
   ];
 
   const exportSales = () => downloadCsv(`drtein-sales-${months[0].key}-${months.at(-1).key}.csv`, [
-    ['order', 'student', 'course', 'method', 'reference', 'amount', 'approved'].map((c) => t(`columns.${c}`)),
-    ...report.approved.map((o) => [o.id, personName(people.students.find((s) => s.id === o.studentId)), findCourse(o.courseId).title.en, t(`methods.${o.method}`), o.reference, o.amount, decidedAt(o).slice(0, 10)]),
+    ['order', 'student', 'item', 'method', 'reference', 'amount', 'approved'].map((c) => t(`columns.${c}`)),
+    ...report.approved.map((o) => [o.id, personName(people.students.find((s) => s.id === o.studentId)), soldTitle(o), t(`methods.${o.method}`), o.reference, o.amount, decidedAt(o).slice(0, 10)]),
   ]);
 
   return (
@@ -57,8 +58,8 @@ export default function ReportsPage() {
       <ul className="facts">{facts.map(([label, value]) => <li key={label}><div><span>{label}</span><strong>{value}</strong></div></li>)}</ul>
       <MonthlyIncome monthly={report.monthly} />
       <div className="two-lists">
-        <IncomeTable title={t('reports.byMethod')} rows={report.byMethod} nameOf={(id) => t(`methods.${id}`)} />
-        <IncomeTable title={t('reports.byCourse')} rows={report.byCourse} nameOf={(id) => pick(findCourse(id).title)} />
+        <IncomeTable title={t('reports.byMethod')} rows={report.byMethod} nameOf={(r) => t(`methods.${r.id}`)} />
+        <IncomeTable title={t('reports.byItem')} rows={report.byItem} nameOf={(r) => soldTitle(r.first)} />
       </div>
       <div className="two-lists">
         <section>

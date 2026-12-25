@@ -7,7 +7,7 @@ import { courses, ebooks, exams, lessons, sections } from '@drtein/data/content'
 export const STATIC_ROUTES = [
   '/courses', '/instructors', '/login', '/register', '/forgot-password', '/reset-password', '/verify',
   ...courses.map((c) => `/courses/${c.slug}`),
-  ...['dashboard', 'my-courses', 'exams', 'results', 'ebooks', 'certificates', 'orders', 'profile', 'settings'].map((page) => `/learn/${page}`),
+  ...['dashboard', 'my-courses', 'exams', 'results', 'ebooks', 'certificates', 'orders', 'profile', 'settings', 'subscribe'].map((page) => `/learn/${page}`),
   ...sections.map((s) => `/learn/course/${s.courseId}`),
   ...lessons.map((l) => `/learn/lesson/${l.id}`),
   ...exams.map((e) => `/learn/exams/${e.id}`),

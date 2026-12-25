@@ -175,7 +175,8 @@
       "needsSubscription": "This course needs a subscription.",
       "examOver": "The time for this exam is up.",
       "answerTooLong": "That answer is too long.",
-      "required": "Fill this in."
+      "required": "Fill this in.",
+      "planNotOpen": "Subscriptions aren't open yet."
     },
     "reset": {
       "title": "Choose a new password",
@@ -357,7 +358,9 @@
       "examFailed": "Took the {course} exam",
       "ordered": "Ordered {course}",
       "approved": "Payment confirmed for {course}",
-      "certificate": "Earned the {course} certificate"
+      "certificate": "Earned the {course} certificate",
+      "planOrdered": "Ordered a subscription",
+      "planApproved": "Subscription payment confirmed"
     },
     "noActivity": "Nothing yet. Start a course."
   },
@@ -372,7 +375,8 @@
     "also": "Also in this course",
     "ebook": "eBook",
     "examNote": "Pass mark {percent}%",
-    "certificate": "Certificate of completion"
+    "certificate": "Certificate of completion",
+    "lockedPlan": "{course} opens with a subscription. Your progress is kept."
   },
   "lessonPage": {
     "done": "You've finished this lesson.",
@@ -505,6 +509,10 @@
       "checking": "Our staff are checking your receipt. The course opens as soon as it's approved.",
       "approved": "Your payment is confirmed and the course is open.",
       "rejected": "We couldn't approve the receipt."
+    },
+    "planMessage": {
+      "checking": "Our staff are checking your receipt. Your subscription starts as soon as it's approved.",
+      "approved": "Your payment is confirmed and the time is on your subscription."
     }
   },
   "profile": {
@@ -522,5 +530,23 @@
   "notFound": {
     "title": "We can't find that page",
     "body": "The address may be wrong. Start again from the home page."
+  },
+  "subscribe": {
+    "title": "Subscription",
+    "plan": "Choose a plan",
+    "length": {
+      "monthly": "One month",
+      "yearly": "One year"
+    },
+    "saving": "You save",
+    "noRenewal": "Nothing renews by itself. You pay again only when you choose to.",
+    "included": "Courses it opens now",
+    "extend": "Your subscription runs until {date}. The new time is added after that.",
+    "notOpen": "Subscriptions aren't open yet",
+    "notOpenBody": "You can buy single courses for now.",
+    "change": "Change the plan or payment method",
+    "seeOrder": "See your subscription order",
+    "start": "Subscribe",
+    "renew": "Add more time"
   }
 }

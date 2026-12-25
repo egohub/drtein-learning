@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Check } from 'lucide-react';
-import { loadCatalog, useCatalog } from '@drtein/data';
+import { loadCatalog, useCatalog, useStudent } from '@drtein/data';
 import { SegmentedControl } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { priceRange } from '../services/courseService.js';
@@ -15,6 +15,7 @@ const Points = ({ items }) => (
 export default function Pricing() {
   const { t, formatPrice } = useI18n();
   const [period, setPeriod] = useState('yearly');
+  const signedIn = useStudent((s) => s.session);
   const plans = useCatalog((c) => c.plans);
   const range = priceRange(useCatalog((c) => c.courses));
   // The course list above shows the error if this fails.
@@ -57,7 +58,7 @@ export default function Pricing() {
               </p>
             </div>
             <Points items={t('pricing.plan.points')} />
-            {plans && <Link to="/register" className="btn btn-light">{t('pricing.plan.cta')}</Link>}
+            {plans && <Link to={signedIn ? `/learn/subscribe?plan=${period}` : '/register'} className="btn btn-light">{t(signedIn ? 'subscribe.start' : 'pricing.plan.cta')}</Link>}
           </div>
         </div>
       </div>

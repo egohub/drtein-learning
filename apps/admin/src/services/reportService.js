@@ -17,14 +17,17 @@ const sum = (orders) => orders.reduce((total, o) => total + o.amount, 0);
 export function incomeReport(orders, months) {
   const span = { start: months[0].start, end: months.at(-1).end };
   const approved = orders.filter((o) => o.status === 'approved' && isWithin(decidedAt(o), span));
-  const group = (key) => {
-    const ids = [...new Set(approved.map((o) => o[key]))];
-    return ids.map((id) => ({ id, count: approved.filter((o) => o[key] === id).length, income: sum(approved.filter((o) => o[key] === id)) })).sort((a, b) => b.income - a.income);
+  const group = (keyOf) => {
+    const ids = [...new Set(approved.map(keyOf))];
+    return ids.map((id) => {
+      const orders = approved.filter((o) => keyOf(o) === id);
+      return { id, first: orders[0], count: orders.length, income: sum(orders) };
+    }).sort((a, b) => b.income - a.income);
   };
   return {
     approved, total: sum(approved),
     monthly: months.map((m) => ({ ...m, income: sum(approved.filter((o) => isWithin(decidedAt(o), m))) })),
-    byMethod: group('method'), byCourse: group('courseId'),
+    byMethod: group((o) => o.method), byItem: group((o) => o.plan ?? o.courseId),
   };
 }
 

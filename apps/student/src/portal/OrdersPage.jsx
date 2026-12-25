@@ -3,12 +3,13 @@ import { ReceiptText } from 'lucide-react';
 import { useStudent } from '@drtein/data';
 import { Empty, PageHead, Tag } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
-import { findCourse } from '../services/studentService.js';
+import { useOrderTitle } from '../hooks/useOrderTitle.js';
 
 export const STATUS_TONES = { awaiting: 'wait', checking: 'wait', approved: 'good', rejected: 'bad' };
 
 export default function OrdersPage() {
-  const { t, pick, formatPrice, formatDate } = useI18n();
+  const { t, formatPrice, formatDate } = useI18n();
+  const titleOf = useOrderTitle();
   const orders = useStudent((s) => s.orders);
   return (
     <>
@@ -19,7 +20,7 @@ export default function OrdersPage() {
           <li key={o.id}>
             <Link to={`/learn/orders/${o.id}`}>
               <ReceiptText size={20} aria-hidden="true" />
-              <span>{pick(findCourse(o.courseId).title)}<br /><small>{o.id} · {formatPrice(o.amount)} · {formatDate(o.history[0].at)}</small></span>
+              <span>{titleOf(o)}<br /><small>{o.id} · {formatPrice(o.amount)} · {formatDate(o.history[0].at)}</small></span>
               <Tag tone={STATUS_TONES[o.status]}>{t(`orders.status.${o.status}`)}</Tag>
             </Link>
           </li>

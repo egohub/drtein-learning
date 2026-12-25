@@ -18,7 +18,8 @@ function CourseAction({ course }) {
   const signedIn = useStudent((s) => s.session);
   const owned = useStudent((s) => hasAccess(s, course.id)) && signedIn;
   const subscribed = useStudent((s) => isRunning(s.subscription)) && signedIn;
-  const { cta, to } = useCourseLabels(course);
+  const labels = useCourseLabels(course);
+  const { cta, to } = course.access === 'subscription' && signedIn ? { cta: t('subscribe.start'), to: '/learn/subscribe' } : labels;
   const [state, setState] = useState({ sending: false, failure: null });
 
   if (owned) return <Link to={`/learn/course/${course.id}`} className="btn btn-primary">{t('course.open')}</Link>;

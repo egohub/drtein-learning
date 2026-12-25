@@ -161,7 +161,8 @@
     "month": "Month",
     "income": "Income",
     "sales": "Sales",
-    "approved": "Approved on"
+    "approved": "Approved on",
+    "item": "Bought"
   },
   "filters": {
     "status": "Status",
@@ -169,7 +170,8 @@
     "category": "Category",
     "topic": "Topic",
     "type": "Type",
-    "course": "Course"
+    "course": "Course",
+    "item": "Bought"
   },
   "status": {
     "available": "Open",
@@ -290,7 +292,8 @@
     "sameReference": "Another order uses the same transaction number:",
     "history": "Order history",
     "next": "Check the next one",
-    "imageFailed": "The photo didn't load."
+    "imageFailed": "The photo didn't load.",
+    "approvePlan": "Approve and add the time"
   },
   "subscriptions": {
     "prices": "Prices (MMK)",
@@ -391,11 +394,11 @@
     "download": "Download sales (CSV)",
     "nothing": "Nothing in this period.",
     "byMethod": "By payment method",
-    "byCourse": "By course",
     "completion": "Lessons completed (to date)",
     "students": "{count} students",
     "hardest": "Questions most often missed",
-    "asked": "answered {count} times"
+    "asked": "answered {count} times",
+    "byItem": "By course and plan"
   },
   "log": {
     "empty": "Nothing has been changed yet.",
@@ -549,5 +552,13 @@
     "Oct",
     "Nov",
     "Dec"
-  ]
+  ],
+  "sold": {
+    "monthly": "Subscription, one month",
+    "yearly": "Subscription, one year"
+  },
+  "items": {
+    "course": "Courses",
+    "plan": "Subscriptions"
+  }
 }

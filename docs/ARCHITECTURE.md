@@ -47,7 +47,7 @@ Screens are in `src/portal`. The database owns these rules:
 
 | Area | Rule |
 | --- | --- |
-| Orders | `awaiting → checking → approved`, or `rejected` and back to `checking` with a new receipt. One open order per course, no order for a course already owned, a transaction number is used once, and a decision applies only while the order is being checked |
+| Orders | `awaiting → checking → approved`, or `rejected` and back to `checking` with a new receipt. One open order per course and one for a subscription, whose plan can change until a receipt is sent; no order for a course already owned, a transaction number is used once, and a decision applies only while the order is being checked |
 | Prices | Copied to the order from the course on the server, never sent by the browser |
 | Receipts | Private storage, readable by the student and payment staff only. The page shrinks the photo to a JPEG first, which also removes its location |
 | Exams | Questions are drawn, timed and graded on the server, and answers are sent only after the exam is handed in. The countdown starts from the seconds the server says are left, because a phone's clock can be wrong. Answers wait in the page until the server has them |
@@ -70,7 +70,7 @@ Screens are in `src/portal`. The database owns these rules:
 | Certificates | Cancelled, never deleted, so a check can say so |
 | Staff | At least one active owner. Permissions belong to roles; the owner always has all of them |
 
-Students can't buy a subscription online yet; staff add the time on the student's page.
+A subscription is ordered like a course (`/learn/subscribe`): an order names a course or a plan, never both. Approving it adds a month or a year after the time that's left; nothing renews by itself. It is on sale only when prices are set and at least one subscription course is open. Coupons are for courses only. Staff can also add time on the student's page.
 
 ## Accounts
 

@@ -168,6 +168,34 @@ select public.save_staff('Bob@example.com', 'Bob', 'support', true); select publ
 select t.be('bob'); select t.ok('new permission works', (select count(*) = 2 from public.orders));
 select t.be('owner'); select public.save_staff('bob@example.com', 'Bob', 'support', false);
 select t.be('bob'); select t.ok('switched-off staff lose it', (select count(*) = 1 from public.orders));
+-- Subscription orders
+create function t.plan_order() returns text language sql as $$ select id from public.orders where user_id = auth.uid() and plan is not null order by created_at desc, id desc limit 1 $$;
+create function t.pay_plan(ref text) returns void language plpgsql as $$ begin insert into storage.objects (bucket_id, name) values ('receipts', t.path(t.plan_order())); perform public.submit_receipt(t.plan_order(), ref, t.path(t.plan_order())); end $$;
+select t.no('no prices yet', $$select public.create_plan_order('monthly', 'kbzpay')$$, 'planNotOpen');
+select t.be('money'); insert into public.plans values (true, 10000, 100000);
+select t.be('bob'); select t.no('unknown plan', $$select public.create_plan_order('forever', 'kbzpay')$$, 'planNotOpen');
+select t.ok('one open plan order', public.create_plan_order('monthly', 'kbzpay') = public.create_plan_order('yearly', 'wavepay'));
+select t.ok('plan changed before paying', (select plan = 'yearly' and method = 'wavepay' and amount = 100000 and course_id is null from public.orders where id = t.plan_order()));
+select t.pay_plan('p1');
+select t.ok('fixed once the receipt is in', public.create_plan_order('monthly', 'kbzpay') = t.plan_order() and (select plan = 'yearly' from public.orders where id = t.plan_order()));
+select t.no('student approves a plan', $$select public.decide_order(t.plan_order(), true)$$, 'noPermission');
+select t.no('student adds time', $$select private.add_time(auth.uid(), 'yearly')$$, 'permission denied');
+select t.no('student writes an order', $$insert into public.orders (id, user_id, plan, amount, method) values ('x', auth.uid(), 'yearly', 1, 'bank')$$, 'permission denied');
+select t.ok('no time before approval', (select ends_at <= now() from public.subscriptions));
+select set_config('t.order', t.plan_order(), false);
+select t.be('money'); select public.decide_order(current_setting('t.order'), true);
+select t.no('approve a plan twice', $$select public.decide_order(current_setting('t.order'), true)$$, 'alreadyDecided');
+select t.be('bob'); select t.ok('a year added once', (select ends_at between now() + interval '364 days' and now() + interval '367 days' and plan = 'yearly' from public.subscriptions));
+select public.record_progress('sl', 1);
+select public.create_plan_order('monthly', 'kbzpay'); select t.no('same transfer again', $$select t.pay_plan('p1')$$, 'referenceUsed'); select t.pay_plan('p2');
+select set_config('t.order', t.plan_order(), false);
+select t.be('money'); select public.decide_order(current_setting('t.order'), false, 'amount');
+select t.be('bob'); select t.ok('rejected adds nothing', (select ends_at < now() + interval '367 days' from public.subscriptions));
+insert into storage.objects (bucket_id, name) values ('receipts', auth.uid() || '/' || t.plan_order() || '/r2.jpg'); select public.submit_receipt(t.plan_order(), 'p3', auth.uid() || '/' || t.plan_order() || '/r2.jpg');
+select t.be('money'); select public.decide_order(current_setting('t.order'), true);
+select t.be('bob'); select t.ok('renewal adds to the end', (select ends_at > now() + interval '390 days' from public.subscriptions));
+set role anon; select t.be(''); select t.no('visitor orders a plan', $$select public.create_plan_order('monthly', 'kbzpay')$$, 'permission denied');
 reset role;
+select t.no('an order for nothing', $$insert into public.orders (id, user_id, amount, method) select 'x', id, 1, 'bank' from t.people where name = 'bob'$$, 'course_or_plan');
 select t.ok('every public table has row level security', (select bool_and(rowsecurity) from pg_tables where schemaname = 'public'));
 \echo ALL RULES HOLD

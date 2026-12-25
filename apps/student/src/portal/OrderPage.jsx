@@ -5,9 +5,9 @@ import { PageHead, Tag, useForm } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { FormFailure } from '../components/AuthPage.jsx';
 import Field from '../components/Field.jsx';
+import { useOrderTitle } from '../hooks/useOrderTitle.js';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 import { RECEIPT_MAX_MB, submitReceipt } from '../services/orderService.js';
-import { findCourse } from '../services/studentService.js';
 import { required } from '../services/validation.js';
 import { STATUS_TONES } from './OrdersPage.jsx';
 
@@ -49,12 +49,13 @@ function ReceiptForm({ order }) {
 }
 
 export default function OrderPage() {
-  const { t, pick, formatPrice, formatDate } = useI18n();
+  const { t, formatPrice, formatDate } = useI18n();
+  const titleOf = useOrderTitle();
   const { id } = useParams();
   const order = useStudent((s) => s.orders.find((o) => o.id === id));
   const account = useCatalog((c) => c.accounts[order?.method]);
   if (!order) return <NotFoundPage />;
-  const course = findCourse(order.courseId);
+  const messages = order.plan && ['checking', 'approved'].includes(order.status) ? 'orders.planMessage' : 'orders.message';
   const canSend = order.status === 'awaiting' || order.status === 'rejected';
 
   return (
@@ -62,14 +63,17 @@ export default function OrderPage() {
       <PageHead title={t('orders.title', { id })} back={{ to: '/learn/orders', label: t('portal.nav.orders') }} />
       <div className="box">
         <Tag tone={STATUS_TONES[order.status]}>{t(`orders.status.${order.status}`)}</Tag>
-        <p className="order-message" role="status">{t(`orders.message.${order.status}`)}{order.status === 'rejected' && ` ${t(`orders.reasons.${order.reason ?? 'unclear'}`)}`}</p>
+        <p className="order-message" role="status">{t(`${messages}.${order.status}`)}{order.status === 'rejected' && ` ${t(`orders.reasons.${order.reason ?? 'unclear'}`)}`}</p>
         <dl className="order-sum">
-          <div><dt>{pick(course.title)}</dt><dd>{formatPrice(order.amount)}</dd></div>
+          <div><dt>{titleOf(order)}</dt><dd>{formatPrice(order.amount)}</dd></div>
           {order.coupon && <div><dt>{t('orders.coupon')}</dt><dd>{order.coupon}</dd></div>}
           <div><dt>{t('orders.method')}</dt><dd>{t(`payment.${order.method}`)}</dd></div>
           {order.reference && <div><dt>{t('orders.reference')}</dt><dd>{order.reference}</dd></div>}
         </dl>
-        {order.status === 'approved' && <Link to={`/learn/course/${course.id}`} className="btn btn-primary">{t('course.open')}</Link>}
+        {order.status === 'approved' && (order.plan
+          ? <Link to="/courses" className="btn btn-primary">{t('hero.browse')}</Link>
+          : <Link to={`/learn/course/${order.courseId}`} className="btn btn-primary">{t('course.open')}</Link>)}
+        {order.plan && order.status === 'awaiting' && <Link to="/learn/subscribe" className="btn btn-outline-primary">{t('subscribe.change')}</Link>}
       </div>
 
       {canSend && (

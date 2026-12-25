@@ -4,6 +4,7 @@ import { accessibleIds, isRunning, useCatalog, useStudent } from '@drtein/data';
 import { Curve, PageHead, Progress } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import { courseProgress, findCourse, getLessons } from '../services/studentService.js';
+import { openPlanOrder, subscriptionsOpen } from '../services/orderService.js';
 import CourseProgressList from './CourseProgressList.jsx';
 
 function ContinueCard({ course, done }) {
@@ -32,7 +33,7 @@ function Activity() {
   const activity = useStudent((s) => s.activity);
   const describe = ({ type, courseId, lessonId }) => {
     const lesson = lessonId && getLessons(courseId).find((l) => l.id === lessonId);
-    return t(`dashboard.activity.${type}`, { course: pick(findCourse(courseId).title), lesson: lesson ? pick(lesson.title) : '' });
+    return t(`dashboard.activity.${type}`, { course: courseId ? pick(findCourse(courseId).title) : '', lesson: lesson ? pick(lesson.title) : '' });
   };
   return (
     <section>
@@ -54,7 +55,8 @@ export default function DashboardPage() {
   const certificates = useStudent((s) => s.certificates);
   const orders = useStudent((s) => s.orders);
 
-  const plans = useCatalog((c) => c.plans);
+  const onSale = subscriptionsOpen(useCatalog((c) => c));
+  const planOrder = openPlanOrder(orders);
   const ids = accessibleIds(state);
   const current = ids.find((id) => {
     const { total, finished } = courseProgress(id, done);
@@ -88,7 +90,9 @@ export default function DashboardPage() {
         <section>
           <h2>{t('pricing.plan.name')}</h2>
           <p>{subscribed ? t('dashboard.planUntil', { date: formatDate(state.subscription.endsAt) }) : t('dashboard.noPlan')}</p>
-          {!subscribed && !plans && <p className="muted">{t('pricing.plan.undecidedNote')}</p>}
+          {planOrder && <Link to={`/learn/orders/${planOrder.id}`} className="btn btn-outline-primary">{t('subscribe.seeOrder')}</Link>}
+          {!planOrder && onSale && <Link to="/learn/subscribe" className="btn btn-outline-primary">{t(subscribed ? 'subscribe.renew' : 'subscribe.start')}</Link>}
+          {!subscribed && !onSale && <p className="muted">{t('pricing.plan.undecidedNote')}</p>}
         </section>
       </div>
     </>
