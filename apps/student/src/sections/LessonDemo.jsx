@@ -1,6 +1,7 @@
 import { CircleCheck, CirclePlay, Pause, Play, RotateCcw } from 'lucide-react';
 import { Curve, SegmentedControl } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
+import Photo from '../components/Photo.jsx';
 import { useLessonPlayer } from '../hooks/useLessonPlayer.js';
 import { getSampleLessons } from '../services/courseService.js';
 import { DEMO_CLOCK } from '../services/video/index.js';
@@ -21,9 +22,12 @@ export default function LessonDemo() {
   return (
     <section id="lesson" className="section">
       <div className="container-xl">
-        <div className="section__head">
-          <h2>{t('lesson.title')}</h2>
-          <p>{t('lesson.lead')}</p>
+        <div className="lesson-intro">
+          <div className="section__head">
+            <h2>{t('lesson.title')}</h2>
+            <p>{t('lesson.lead')}</p>
+          </div>
+          <Photo name="phone" sizes="(min-width: 768px) 40vw, 100vw" />
         </div>
         <div className="player">
           <div className="player__main">

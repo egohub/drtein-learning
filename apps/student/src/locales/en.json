@@ -92,6 +92,7 @@
       { "q": "Can I retake an exam I didn't pass?", "a": "Yes, up to the number of attempts set for the course. You can review your answers after each attempt." }
     ]
   },
-  "footer": { "tagline": "Online medical courses for doctors and health professionals in Myanmar.", "learn": "Learn", "account": "Account", "instructors": "Instructors", "disclaimer": "For education only. Not medical advice for individual patients." },
+  "photos": { "group": "Three young doctors studying together at a laptop in a library", "phone": "A young doctor watching a lesson on her phone during a break", "lungs": "Two young doctors discussing a model of the lungs" },
+  "footer": { "photoNote": "Photos on this page are AI-generated and don't show real doctors.", "tagline": "Online medical courses for doctors and health professionals in Myanmar.", "learn": "Learn", "account": "Account", "instructors": "Instructors", "disclaimer": "For education only. Not medical advice for individual patients." },
   "upcoming": { "title": "The {page} page isn't built yet", "body": "Only the home page is ready in this sample. This page comes next, once the design is approved.", "portal": "student portal", "notFoundTitle": "We can't find that page", "notFoundBody": "The address may be wrong. Start again from the home page." }
 }

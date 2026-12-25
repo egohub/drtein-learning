@@ -25,7 +25,7 @@ export default function SiteFooter() {
             <Link to="/#payment">{t('nav.payment')}</Link>
           </nav>
         </div>
-        <p className="site-footer__note">{t('footer.disclaimer')}</p>
+        <p className="site-footer__note">{t('footer.disclaimer')} {t('footer.photoNote')}</p>
       </div>
     </footer>
   );

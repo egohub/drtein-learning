@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { useI18n } from '@drtein/i18n';
+import Photo from '../components/Photo.jsx';
 import CaseQuestion from '../components/CaseQuestion.jsx';
 import { getSampleQuestion } from '../services/courseService.js';
 
@@ -15,6 +16,7 @@ export default function Hero() {
             <Link to="/#courses" className="btn btn-primary">{t('hero.browse')}</Link>
             <Link to="/#pricing" className="btn btn-outline-primary">{t('hero.pricing')}</Link>
           </div>
+          <Photo name="group" eager sizes="(min-width: 992px) 55vw, 100vw" />
         </div>
         <CaseQuestion question={getSampleQuestion()} />
       </div>

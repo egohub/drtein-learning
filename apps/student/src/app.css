@@ -15,6 +15,9 @@ main:focus { outline: none; }
 .check-list li { display: grid; grid-template-columns: 18px 1fr; gap: 0.7rem; }
 .check-list svg { color: var(--dt-accent); margin-top: 0.35em; }
 
+.photo { display: block; width: 100%; height: auto; border-radius: var(--dt-radius-lg); background: var(--dt-line); }
+[data-bs-theme='dark'] .photo { filter: brightness(0.88); }
+
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--dt-bg); border-bottom: 1px solid var(--dt-line); }
 .site-header__bar { min-height: var(--dt-header); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -59,6 +62,8 @@ main:focus { outline: none; }
 .case .btn-outline-light { --bs-btn-color: var(--dt-white); }
 .case .btn:focus-visible, .price-panel--dark :focus-visible { outline-color: var(--dt-teal-bright); }
 
+.hero__copy .photo { margin-top: 2.25rem; }
+
 /* Courses */
 .course-tools { display: grid; gap: 1.25rem; }
 .course-tools__search { max-width: 24rem; }
@@ -96,6 +101,8 @@ main:focus { outline: none; }
 .course-preview__foot div { display: grid; line-height: 1.6; }
 
 /* Lesson demo */
+.lesson-intro { margin-bottom: 2rem; }
+.lesson-intro .section__head { margin-bottom: 1.5rem; }
 .player { display: grid; border: 1px solid var(--dt-line); border-radius: var(--dt-radius-lg); overflow: hidden; }
 .player__main { min-width: 0; }
 .player__screen { position: relative; aspect-ratio: 16 / 9; }
@@ -136,6 +143,7 @@ main:focus { outline: none; }
 
 /* FAQ */
 .faq { display: grid; gap: 1.5rem; }
+.faq .photo { margin-top: 1.25rem; }
 .faq details { border-bottom: 1px solid var(--dt-line-strong); }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; font-weight: 600; color: var(--dt-heading); }
 .faq summary::-webkit-details-marker { display: none; }
@@ -166,6 +174,8 @@ main:focus { outline: none; }
   .site-header .dt-logo__name span { display: none; }
 }
 @media (min-width: 768px) {
+  .lesson-intro { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 3rem; align-items: center; }
+  .lesson-intro .section__head { margin: 0; }
   .pricing { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .site-footer__grid { grid-template-columns: 2fr 1fr 1fr; }

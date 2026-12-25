@@ -45,5 +45,5 @@ Pages can't rewrite addresses. The build copies `index.html` into each fixed rou
 ## Before launch
 
 - Remove the `noindex` tag and the sample notice.
-- Replace the placeholder logo.
+- Replace the placeholder logo, and the AI-generated photos if real ones are available.
 - Have clinicians review all medical content.
