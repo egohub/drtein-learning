@@ -30,7 +30,7 @@ export default function Pricing() {
             <p className="price">{min === max ? formatPrice(min) : t('pricing.single.from', { price: formatPrice(min) })}</p>
             <p className="price-note">{t('pricing.single.per')}</p>
             <Points items={t('pricing.single.points')} />
-            <Link to="/#courses" className="btn btn-outline-primary">{t('pricing.single.cta')}</Link>
+            <Link to="/courses" className="btn btn-outline-primary">{t('pricing.single.cta')}</Link>
           </div>
           <div className="price-panel price-panel--dark">
             <div className="price-panel__head">

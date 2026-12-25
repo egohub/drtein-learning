@@ -79,6 +79,11 @@
   --dt-ink: #ececef;
   --dt-ink-muted: #adadb8;
   --dt-heading: #ffffff;
+  --dt-danger: #ff9c92;
+  /* Bootstrap builds link colours from the RGB numbers, so these repeat the two accents. */
+  --bs-link-color-rgb: 95, 208, 197;
+  --bs-link-hover-color-rgb: 147, 227, 218;
+  --dt-danger-wash: #3a1614;
   --dt-accent: var(--dt-teal-bright);
   --dt-accent-strong: #93e3da;
   --dt-teal-wash: #10312f;

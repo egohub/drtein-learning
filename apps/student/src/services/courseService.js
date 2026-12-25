@@ -1,4 +1,4 @@
-import { categories, courses, plans, sampleLessons, sampleQuestion } from '../mocks/courses.js';
+import { categories, courses, instructors, plans, sampleLessons, sampleQuestion } from '../mocks/courses.js';
 
 /**
  * The only place the UI gets content from. In Phase 8 these bodies become Supabase queries and the
@@ -11,13 +11,36 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let failedOnce = false;
 
-export async function listCourses() {
+async function respond() {
   await wait(mode() === 'slow' ? 5000 : 350);
   if (mode() === 'error' && !failedOnce) {
     failedOnce = true; // The retry succeeds, so the recovery path can be tried too.
     throw new Error('Mock failure');
   }
-  return { categories, courses };
+}
+
+const withCategory = (course) => ({ ...course, categoryName: categories.find((c) => c.id === course.category).name });
+
+export async function listCourses() {
+  await respond();
+  return { categories, courses: courses.map(withCategory) };
+}
+
+/** Resolves to null when no course has this slug. `related` is the rest of the same specialty. */
+export async function getCourse(slug) {
+  await respond();
+  const course = courses.find((c) => c.slug === slug);
+  if (!course) return null;
+  return {
+    course: withCategory(course),
+    instructor: instructors.find((i) => i.courses.includes(course.id)),
+    related: courses.filter((c) => c.category === course.category && c.id !== course.id).map(withCategory),
+  };
+}
+
+export async function listInstructors() {
+  await respond();
+  return instructors.map((i) => ({ ...i, courses: courses.filter((c) => i.courses.includes(c.id)) }));
 }
 
 export const getPlans = () => plans;

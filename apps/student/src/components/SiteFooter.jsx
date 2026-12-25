@@ -14,7 +14,7 @@ export default function SiteFooter() {
           </div>
           <nav aria-labelledby="footer-learn">
             <h2 id="footer-learn">{t('footer.learn')}</h2>
-            <Link to="/#courses">{t('nav.courses')}</Link>
+            <Link to="/courses">{t('nav.courses')}</Link>
             <Link to="/instructors">{t('footer.instructors')}</Link>
             <Link to="/#pricing">{t('nav.pricing')}</Link>
           </nav>

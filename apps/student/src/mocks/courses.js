@@ -66,6 +66,11 @@ export const courses = [
   },
 ];
 
+/** Name only: the biography, degrees and photo have to come from the instructor. */
+export const instructors = [
+  { id: 'drtein', name: { my: 'DrTein', en: 'DrTein' }, courses: courses.map((c) => c.id) },
+];
+
 /** Subscription prices are not decided. Set { monthly, yearly } in MMK and the pricing panel shows them. */
 export const plans = null;
 

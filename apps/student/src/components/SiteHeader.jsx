@@ -5,7 +5,10 @@ import { Dialog, Logo, ThemeToggle } from '@drtein/ui';
 import { useI18n } from '@drtein/i18n';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 
-const SECTIONS = ['courses', 'lesson', 'pricing', 'payment', 'faq'];
+const LINKS = [
+  { to: '/courses', label: 'nav.courses' },
+  ...['lesson', 'pricing', 'payment', 'faq'].map((id) => ({ to: `/#${id}`, label: `nav.${id}` })),
+];
 
 export default function SiteHeader() {
   const { t } = useI18n();
@@ -17,7 +20,7 @@ export default function SiteHeader() {
       <div className="container-xl site-header__bar">
         <Link to="/" className="site-header__logo"><Logo /></Link>
         <nav className="site-nav" aria-label={t('nav.label')}>
-          {SECTIONS.map((id) => <Link key={id} to={`/#${id}`}>{t(`nav.${id}`)}</Link>)}
+          {LINKS.map(({ to, label }) => <Link key={to} to={to}>{t(label)}</Link>)}
         </nav>
         <div className="site-header__actions">
           <LanguageSwitcher />
@@ -33,7 +36,8 @@ export default function SiteHeader() {
         <div className="drawer">
           <h2 id="menu-title" className="visually-hidden">{t('nav.label')}</h2>
           <nav aria-label={t('nav.label')}>
-            {SECTIONS.map((id) => <Link key={id} to={`/#${id}`} onClick={close}>{t(`nav.${id}`)}</Link>)}
+            {LINKS.map(({ to, label }) => <Link key={to} to={to} onClick={close}>{t(label)}</Link>)}
+            <Link to="/instructors" onClick={close}>{t('footer.instructors')}</Link>
           </nav>
           <Link to="/register" className="btn btn-primary" onClick={close}>{t('nav.register')}</Link>
           <Link to="/login" className="btn btn-outline-primary" onClick={close}>{t('nav.login')}</Link>

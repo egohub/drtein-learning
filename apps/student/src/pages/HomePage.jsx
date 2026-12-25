@@ -1,15 +1,19 @@
+import { useI18n } from '@drtein/i18n';
+import { usePageTitle } from '../hooks/usePageTitle.js';
 import Hero from '../sections/Hero.jsx';
-import CourseBrowser from '../sections/CourseBrowser.jsx';
+import FeaturedCourses from '../sections/FeaturedCourses.jsx';
 import LessonDemo from '../sections/LessonDemo.jsx';
 import Pricing from '../sections/Pricing.jsx';
 import PaymentSteps from '../sections/PaymentSteps.jsx';
 import Faq from '../sections/Faq.jsx';
 
 export default function HomePage() {
+  const { t } = useI18n();
+  usePageTitle(t('meta.title'));
   return (
     <>
       <Hero />
-      <CourseBrowser />
+      <FeaturedCourses />
       <LessonDemo />
       <Pricing />
       <PaymentSteps />

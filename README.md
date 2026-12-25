@@ -2,7 +2,7 @@
 
 Online medical education platform for doctors and health professionals in Myanmar, in Burmese and English.
 
-**Status:** design sample. Only the home page is built. Course names and prices come from the PHYSIOLOGY101 site; the exam question and lesson demo are samples.
+**Status:** design sample. The public pages are built (home, courses, instructors, login, registration, password reset); the student portal and admin dashboard are not. Account forms are mock-ups and send nothing. Course names and prices come from the PHYSIOLOGY101 site; the exam question and lesson demo are samples.
 Live sample: https://egohub.github.io/drtein-learning/
 
 ## Run it

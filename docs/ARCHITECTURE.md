@@ -28,6 +28,16 @@ Components call `src/services`, never `src/mocks`. In Phase 8 the service functi
 
 Frontend checks are for convenience only. Course access, prices, exam grading and payment approval must be enforced by the backend (row level security and server functions). The sample question ships with its answer; real exams must not.
 
+## Accounts
+
+`src/services/authService.js` stands in for Supabase Auth. It discards what it receives: nothing typed into the forms is sent, logged or stored. Rules the backend has to keep:
+
+- Login gives one message for an unknown email and a wrong password, and registration and password reset answer the same way whether or not the account exists, so the forms can't be used to look up members.
+- An email belongs to one account. Registering with a known email sends a login link instead of opening a second account, and a Google login joins an existing account only when Google reports the same verified email.
+- The new-password page, opened from the reset email, still has to be built with the backend.
+
+To see the failure states, log in as `wrong@example.com` or add `?mock=error`.
+
 ## Video
 
 `src/services/video/index.js` picks the provider. Each one implements:
@@ -40,10 +50,14 @@ The current provider is a clock that runs faster than real time. Progress moves 
 
 ## Routing on GitHub Pages
 
-Pages can't rewrite addresses. The build copies `index.html` into each fixed route and to `404.html`, so refreshing any address works. Addresses with a parameter, such as `/courses/:slug`, display correctly but return status 404; this goes away on a host with rewrites.
+Pages can't rewrite addresses. The build copies `index.html` into each public route, each course page and `404.html`, so refreshing any address works. Portal addresses with a parameter, such as `/learn/course/:id`, display correctly but return status 404; this goes away on a host with rewrites.
+
+Catalog filters are kept in the address (`/courses?specialty=renal&price=free`), so a filtered list can be shared.
 
 ## Before launch
 
 - Remove the `noindex` tag and the sample notice.
 - Replace the placeholder logo, and the AI-generated photos if real ones are available.
+- Add the instructor's biography, degrees and photo.
+- Write the terms of use and privacy policy, and link them from registration.
 - Have clinicians review all medical content.
